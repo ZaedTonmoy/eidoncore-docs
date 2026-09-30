@@ -25,13 +25,21 @@ Navigate to **Proposals** in the sidebar and click **"New Proposal"** (or press 
 | Field | Description |
 |-------|-------------|
 | **Title** | A descriptive proposal title |
-| **Client** | The client organization this proposal is for |
+| **Client** | The client organization (for private proposals) |
+| **Type** | **Private** (client-specific) or **Public** (open pitch link) |
+| **Reusable Package** | Toggle whether this public proposal can be accepted multiple times by different clients |
 | **Template** | Optionally start from a saved proposal template |
 | **Currency** | Currency for pricing (defaults to USD) |
 | **Expiry** | Number of days the proposal remains valid (default: 30 days) |
 
+### Private vs. Public Reusable Packages
+
+Proposals support two distribution modes:
+- **Private Proposals**: Bound to a specific client organization in your CRM. Only authorized contacts in that organization can review and sign.
+- **Public Reusable Packages**: Evergreen public offers (`isReusable: true`) shared via public URL. When a prospect signs and completes the deposit, EidonCore automatically creates a new client organization, provisions their portal account, clones a child proposal record, and triggers project scaffolding.
+
 <Callout kind="tip">
-Use **proposal templates** to save time on frequently-sent proposals. Templates preserve the full block structure, line items, and settings so you can reuse them.
+Use **Public Reusable Packages** for standardized service packages, discovery audits, or retainer onboarding on your marketing website.
 </Callout>
 
 ---

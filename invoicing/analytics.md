@@ -111,6 +111,63 @@ Use the aging buckets to proactively follow up on overdue invoices before they h
 
 ---
 
+## The Billing Hub (`/billing`)
+
+While `/invoices` serves as the document management workspace for creating, editing, and sending individual invoices, the **Billing Hub** (`/billing`) is the unified financial command center for your agency.
+
+The Billing Hub provides one authoritative place to answer: *"What was paid, what is owed, what renews next, and who cancelled what?"*
+
+```mermaid
+graph TD
+    A["Billing Hub (/billing)"] --> B["Overview (KPIs & Aging)"]
+    A --> C["Receivables (Unpaid & Overdue)"]
+    A --> D["Subscriptions (Retainers & Renewals)"]
+    A --> E["Activity (Live Financial Audit Stream)"]
+```
+
+### Agency Financial Views
+
+Available to agency **Owners**, **Admins**, and **Accountants**:
+
+<ExpandableGroup>
+  <Expandable title="1. Overview Tab" default-open="true">
+    - **Total Receivables** — Live sum of all unpaid and overdue balances across active clients
+    - **Overdue Aging Buckets** — Real-time classification into 0-30 days, 31-60 days, 61-90 days, and 90+ days
+    - **Active Subscriptions MRR** — Real Monthly Recurring Revenue calculated from active client retainers
+    - **Collection Velocity** — Rolling collection rate and average days to payment
+  </Expandable>
+
+  <Expandable title="2. Receivables Tab" default-open="false">
+    - Consolidated ledger of all outstanding invoices
+    - Filter by client organization, age, or payment status
+    - **1-Click Payment Reminder** — Send branded email reminders directly from the receivables table
+    - Direct shortcut to record manual bank transfers or apply credit notes
+  </Expandable>
+
+  <Expandable title="3. Subscriptions Tab" default-open="false">
+    - Complete roster of recurring client service agreements and retainers
+    - Track next renewal date, billing cycle frequency, renewal amount, and payment method
+    - Monitor auto-renewal failures and inspect client cancellation reasons
+  </Expandable>
+
+  <Expandable title="4. Activity Timeline Tab" default-open="false">
+    - Unified, chronological audit stream of all agency monetary events
+    - Records successful Stripe payments, manual receipts, refunds, credit notes issued/applied, and failed renewal attempts
+    - Real-time updates via WebSocket so accountants always see fresh numbers
+  </Expandable>
+</ExpandableGroup>
+
+### Client Portal Billing Hub
+
+Client **Organization Owners** and **Admins** have access to their own self-service Billing Hub in the client portal:
+
+- **Active Retainers & Services** — View their active service plans, included hours/credits, and next renewal dates
+- **Outstanding Invoices** — Direct 1-click Stripe checkout link to pay open balances with card or ACH
+- **Payment Receipts & History** — Download historical PDF receipts and invoices for accounting
+- Organization Members see a restricted, amount-free services overview.
+
+---
+
 ## Related
 
 <Columns cols="2">

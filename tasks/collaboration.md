@@ -5,27 +5,52 @@ description: "Track time on tasks, collaborate through comments, and share tasks
 
 ## Time Tracking
 
-### Live Timer
+EidonCore provides a unified time tracking system that connects tasks, projects, support tickets, monthly retainer quotas, and client invoices.
 
-Start a timer directly from the task drawer. The timer runs until you stop it, at which point a time entry is automatically created.
+### Global Timer Widget
 
-### Manual Entry
+The **Global Timer Widget** lives persistently in the top navigation bar across every page in the workspace:
 
-Log time manually by entering the duration, description, and optionally marking it as billable.
+- **Always Visible** — Monitor elapsed time in real time without keeping a task drawer open
+- **One Active Timer Rule** — Starting a timer on a new task or project automatically pauses or completes your previously active timer
+- **Quick Controls** — Pause, resume, discard, or stop and log with an optional work description directly from the header pill
+- **Cross-Device Continuity** — Timers derive elapsed duration from server timestamps, so your time remains accurate even if you switch browser tabs, close your laptop, or switch to the [Mobile App](../mobile)
 
-For **usage-based** service projects, an **"⏱ Overtime"** checkbox lets you explicitly mark entries as overtime hours.
+### Live Timer on Tasks
 
-Time logged on a task by someone other than the assignee triggers a notification to the assignee.
+Click the **"Start Timer"** button inside any task drawer:
+
+- The timer starts immediately and docks into the Global Timer Widget
+- You can navigate away to other pages, projects, or documents while the timer runs in the background
+- When you click **"Stop"**, the duration is rounded to the nearest minute and logged to the task's time entries list
+
+### Manual Time Logging
+
+Log work done offline or after the fact by clicking **"Log Time"** on any task or project:
+
+- Enter **Duration** (e.g. `1h 30m` or decimal hours)
+- Add a **Work Description** explaining what was done
+- Toggle **"Billable"** (defaults to true for client projects)
+- For **usage-based** services, check **"⏱ Overtime"** to explicitly bill hours beyond the monthly included allowance
+- Assignee Notification: If a team member logs time on a task assigned to someone else, the assignee receives an automatic notification
+
+### Quota & Retainer Deductions
+
+For projects linked to a monthly service retainer:
+
+- Every logged hour is automatically deducted from the organization's monthly quota balance
+- When the monthly balance reaches **80% and 100% utilization**, agency owners and account managers receive proactive alerts
+- Deleting an unbilled time entry automatically restores the consumed quota hours back to the client's balance
 
 ### Billed Entry Protection
 
 <Callout kind="alert">
-Once a time entry is linked to an invoice (billed), it becomes **immutable** — it cannot be edited or deleted. Billed entries display a 🔒 lock icon.
+Once a time entry is imported into an invoice and billed to a client, it becomes **permanently immutable**. It displays a 🔒 lock icon and cannot be edited or deleted.
 </Callout>
 
-Unbilled entries can be deleted, which automatically restores the consumed quota balance.
+To modify a billed entry, the associated invoice line item must first be voided or unlinked.
 
-> **See also:** [Projects](../projects#time-tracking) for project-level time tracking · [Tickets](../tickets/features#time-tracking--billing) for ticket-level time tracking · [Services](../services/pricing#hours--credits-tracking) for service hour deductions · [Clients](../clients/contracts#time--billing) for organization-level time billing · [Reports](../reports) for time reports
+> **See also:** [Projects](../projects#time-tracking) for project budgets · [Tickets](../tickets/features#time-tracking--billing) for support ticket billing · [Invoicing](../invoicing/overview#line-items) for generating invoices from time entries · [Services](../services/pricing#hours--credits-tracking) for quota setup · [Reports](../reports) for team utilization reports
 
 ---
 

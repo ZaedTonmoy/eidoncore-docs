@@ -33,6 +33,16 @@ Send notifications to a Slack channel:
 
 > **See also:** [Notifications](../notifications/integrations#slack-integration) for more on Slack notifications
 
+### Gmail & Email Capture
+
+Turn client emails into workspace tasks, tickets, and CRM logs:
+
+1. Go to **Settings → Agency → Integrations → Gmail & Email Capture**
+2. Enable the **Gmail Add-on** and retrieve your agency's dedicated **inbound capture addresses**
+3. Configure **support mailbox forwarding** and privacy redaction settings
+
+> **See also:** [Email & Gmail Integration](../email-integration) for full setup instructions
+
 ---
 
 ## Roles & Permissions

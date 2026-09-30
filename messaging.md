@@ -164,9 +164,25 @@ Hover over any message to see the action bar with quick buttons:
 |--------|-------------|
 | **React** | Add an emoji reaction |
 | **Reply** | Start a threaded reply |
-| **More** | Edit (own, within 5 min), Delete, Forward, Pin/Unpin |
+| **More** | Edit (own, within 5 min), Delete, Forward, Pin/Unpin, Create Ticket |
 
 On mobile, **swipe right** on a message to reply.
+
+### Draft Recovery on Send Failures
+
+If a network interruption prevents a message from sending:
+- The failed message remains visible with a distinct warning tone.
+- **Retry**: Reattempts sending the message with attachments and reply targets intact.
+- **Edit**: Restores the message and attachments into your composer draft.
+- **Discard**: Removes the failed attempt.
+
+---
+
+## Create Ticket from Message
+
+Agency staff can convert any message into a formal support ticket directly from chat:
+- Click **"⋮ More"** on the message and select **"Create Ticket"** (or select the **+ Create new ticket** action in the `/` slash popover).
+- The ticket form automatically pre-fills with the message text, links the client organization, and establishes a direct reference back to the conversation thread.
 
 ---
 
@@ -224,11 +240,12 @@ Type `/` in the message editor to **search and mention** platform entities direc
 | Entity | Icon | What Happens When Clicked |
 |--------|------|--------------------------|
 | **Tasks** | 📋 | Opens the task drawer inline |
+| **Tickets** | 🎫 | Opens the ticket drawer inline |
 | **Projects** | 📁 | Navigates to the project page |
 | **Clients** | 🏢 | Navigates to the client page |
 | **Proposals** | 📄 | Navigates to the proposal page |
 
-Entity mentions appear as **color-coded clickable chips** in the message, making it easy to reference and jump to related work items during conversations.
+Entity mentions appear as **color-coded clickable chips** in the message, making it easy to reference and jump to related work items during conversations. You can also select the **+ Create new ticket** action directly within the popover.
 
 <Callout kind="info">
 Entity mentions respect your role permissions — you'll only see entities you have access to in the search results.

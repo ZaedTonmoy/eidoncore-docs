@@ -88,6 +88,12 @@
             "expandable": true,
             "pages": [
               {
+                "title": "AI Copilot",
+                "path": "ai-copilot",
+                "icon": "sparkles",
+                "badge": "New"
+              },
+              {
                 "title": "Projects",
                 "path": "projects",
                 "icon": "briefcase"
@@ -250,6 +256,18 @@
             "icon": "hard-drive",
             "expandable": true,
             "pages": [
+              {
+                "title": "Email & Gmail",
+                "path": "email-integration",
+                "icon": "mail",
+                "badge": "New"
+              },
+              {
+                "title": "Mobile App",
+                "path": "mobile",
+                "icon": "smartphone",
+                "badge": "New"
+              },
               {
                 "title": "Files",
                 "path": "files",

@@ -88,8 +88,8 @@ Client accepts and signs the proposal.
 <Step title="Invoices created" icon="file-text">
 Two invoices are generated — deposit invoice (due now) and balance invoice (due on completion).
 </Step>
-<Step title="Payment" icon="credit-card">
-If auto-conversion is enabled, the client is directed to pay the deposit invoice via Stripe immediately.
+<Step title="Payment & Project Kickoff" icon="credit-card">
+If auto-conversion is enabled, the client is directed to pay the deposit invoice via Stripe immediately. Upon successful payment, they are redirected to the project workspace with the **Project Kickoff celebration modal** and 5-step workspace tour.
 </Step>
 </Steps>
 

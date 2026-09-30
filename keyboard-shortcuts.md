@@ -12,9 +12,10 @@ Speed up your workflow with keyboard shortcuts available throughout the platform
 | Shortcut | Action |
 |----------|--------|
 | `⌘K` / `Ctrl+K` | Open Command Palette — search tasks, projects, clients, invoices, and navigate anywhere |
-| `⌘\` / `Ctrl+\` | Toggle sidebar collapse |
-| `⌘⇧P` | Create new project |
-| `?` | Open keyboard shortcuts help overlay |
+| `⌘J` / `Ctrl+J` | Toggle AI Copilot modal with composer auto-focus |
+| `⌘\` / `Ctrl+\` | Toggle sidebar collapse on desktop or slide-in drawer on mobile |
+| `⌘⇧P` | Create new project (requires `PROJECTS_CREATE`) |
+| `?` | Open keyboard shortcuts help overlay (role-filtered) |
 
 <Callout kind="info">
 Navigation commands in the Command Palette are **role-filtered** — client users only see pages they can access. When focused inside the rich text editor, `⌘K` opens the insert link dialog instead.
@@ -37,8 +38,10 @@ Press `G`, then a second key within 800ms to jump directly to a page:
 | `G` → `D` | Dashboard |
 | `G` → `T` | Tasks |
 | `G` → `P` | Projects |
+| `G` → `K` | Tickets (Support Desk) |
 | `G` → `M` | Messages |
-| `G` → `I` | Invoices |
+| `G` → `I` | Invoices & Billing |
+| `G` → `O` | Organizations / Clients |
 | `G` → `S` | Settings |
 
 ---

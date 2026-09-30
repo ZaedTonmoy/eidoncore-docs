@@ -66,14 +66,27 @@ Every new workspace starts with a **14-day free trial** of the Pro plan. You'll 
 
 ---
 
-## Onboarding Checklist
+## Onboarding & Setup Guide
 
-After your first login, a **personalized setup checklist** appears at the top of your dashboard. It's tailored to your role and guides you through the most important first steps.
+When you log in for the first time, Eidoncore welcomes you with a multi-surface onboarding experience:
+
+<Steps>
+<Step title="First-Run Welcome Dialog" icon="sparkles">
+A role-aware greeting outlining key capabilities and offering an immediate quick tour or setup guide launch.
+</Step>
+<Step title="Header Progress Ring" icon="check-circle">
+A persistent launcher in the top header tracking completed steps (`done/total`) with auto-detected progress across 10 structured sections.
+</Step>
+<Step title="Contextual Page Tours" icon="compass">
+Interactive spotlight walkthroughs on your first visit to any of 19 workspace modules.
+</Step>
+</Steps>
+
 <Callout kind="info">
-Steps are **auto-detected**: when you complete an action (e.g., add a team member), the corresponding step is automatically checked off. You can skip the checklist at any time, or re-show it later from your profile settings.
+Progress is **auto-detected**: when you complete an action (e.g., invite a team member, create a project, connect Stripe), the step automatically marks complete. You can access the guide anytime from the header ring or the account menu.
 </Callout>
 
-> **See also:** [Onboarding](./onboarding) for the full checklist details by role
+> **See also:** [Onboarding](./onboarding) for the full guide across all role groups and module tours
 
 ---
 
@@ -101,42 +114,50 @@ For security, you can only request 3 resets per 10 minutes. Password requirement
 
 ## Understanding Your Dashboard
 
-The dashboard you see depends on your role in the agency.
+Your dashboard is built on the **Mission Ops** framework, adapting to your role and effective permissions:
+
 <Tabs>
-<Tab title="Executive" icon="crown">
+<Tab title="Executive Mission Control" icon="crown">
 
-**For Owners, Admins, and Project Managers** — Your command center for agency operations:
+**For Owners, Admins, and Financial Leaders** — A compact dark command deck monitoring operational vitals:
 
-| Section | What It Shows |
-|---------|--------------|
-| **Revenue KPIs** | Total revenue, outstanding invoices, monthly recurring revenue (MRR) |
-| **Project Health** | Overview of active projects by health status (on track, at risk, off track) |
-| **Team Workload** | Task distribution across team members |
-| **Recent Activity** | Latest actions across the workspace |
-| **Alerts** | Actionable banners for overdue invoices, at-risk projects, failed automations, and more |
+| Component | What It Shows |
+|-----------|--------------|
+| **Command Band** | Master status summary line (`ALL SYSTEMS NOMINAL` or active anomaly counts), Mission Clock (local + UTC), elapsed reporting window, and `OpsLive` sync pill |
+| **Subsystem Status Board** | 5 real-time telemetry cells (**FINANCE**, **DELIVERY**, **CLIENTS**, **SUPPORT**, **AUTOMATION**) with live health states and mini-trend sparklines |
+| **Revenue PFDs** | Calibrated flight displays for total revenue, month-end projection, pacing bar, and recurring revenue (MRR/ARR) with Renewal Watch |
+| **SYS & Master Caution** | Centralized attention queue surfacing overdue items, failed automations, and AI Operational Health Pulse diagnostics |
+| **DLV & Flight Plan** | Active project portfolio velocity, milestone roadmap progress, and sprint throughput |
+| **CRW & COM** | Team workload distribution benchmark and support comms ticket queue |
+
 <Callout kind="tip">
-Alerts are computed in real time from your workspace data. Dismiss them with the × button — they'll reappear on your next visit if the underlying issue hasn't been resolved.
+Clicking any headline revenue or invoice reading opens a deep breakdown modal with granular transaction audit trails.
 </Callout>
 
-The dashboard also features a **daily motivational quote** that rotates every day — drawn from a curated collection of 345 quotes across leadership, creativity, resilience, and more.
+The dashboard also features a **daily motivational quote** rotating every 24 hours across 345 curated perspectives.
 </Tab>
-<Tab title="Team Member" icon="user">
+<Tab title="Staff My Day" icon="user">
 
-A focused view showing:
+**For Team Members & Project Managers** — An execution-first cockpit:
 
-- Your assigned tasks and their statuses
-- Projects you're a member of
-- Your recent activity
-- Upcoming deadlines
+- **Prime Objective**: Prominent card highlighting your top active task with 1-click timer launch.
+- **7-Day Launch Window**: Chronological timeline of upcoming task and milestone deadlines.
+- **Searchable Work Queue**: Filterable assignment list across To Do, In Progress, and In Review.
+- **Work-in-Motion Companion**: Sidebar tracking active timer, recent completions, assigned support tickets, and unread mentions.
+
+<Callout kind="info">
+Project Managers can toggle between Staff My Day and the permitted **Management Overview** (`/dashboard?view=management`) anytime.
+</Callout>
 </Tab>
-<Tab title="Client" icon="building">
+<Tab title="Client Organization Portal" icon="building">
 
-If you're a client with portal access, you'll see:
+**For Client Stakeholders** — A clean, deliverable-focused portal:
 
-- Your projects and their progress
-- Task breakdown by status
-- Recent invoices and payment status
-- Assigned services
+- **Mission Status Band**: Overall project completion rate and next-delivery countdown timer.
+- **Project Workspace Navigator**: Milestone roadmap progression and completed phases.
+- **Next Steps & Approvals**: Deliverables awaiting sign-off, open file requests, and unsigned proposals.
+- **Team Notes & Agenda**: Announcements and meeting schedules published by your agency team.
+- **Account & Invoices**: Unpaid balance summary with 1-click Stripe online payments.
 </Tab>
 </Tabs>
 

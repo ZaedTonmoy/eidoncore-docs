@@ -43,6 +43,27 @@ stateDiagram-v2
 
 ---
 
+## Projects Portfolio Orchestrator
+
+The main Projects page (`/projects`) acts as a high-density portfolio command deck:
+
+<Columns cols="2">
+<Card title="AI Delivery Pulse Banner" icon="sparkles">
+Collapsible summary strip surfacing cross-project velocity, delivery risks, and recommended actions, with 1-click AI strategic briefing prompts.
+</Card>
+<Card title="4-Tile KPI Metrics Strip" icon="activity">
+Live counter cards for Total Projects, Active Delivery, At-Risk Health, and Total Hours, with thin completion bars and role-aware financial shielding.
+</Card>
+<Card title="Three View Modes" icon="layout">
+Toggle instantly between Card View (visual project cards with health pills), Table Matrix (dense sortable spreadsheet with sticky columns), and Kanban Board (stage progression by status).
+</Card>
+<Card title="AI Intelligence Drawer" icon="cpu">
+A 420px slide-out diagnostics panel featuring a 0–100 Delivery Health Score ring, underlying operational signals, and 1-click Copilot remediation triggers.
+</Card>
+</Columns>
+
+---
+
 ## Project Budget
 
 Each project can have a budget to track spending:
@@ -110,15 +131,16 @@ Each user can have only one role per project. When members are added or removed,
 
 ---
 
-## Milestones
+## Milestones & Deliverable Approvals
 
-Milestones mark key deliverables or checkpoints within a project. You can:
+Milestones mark critical project phases and client sign-off gates. 
 
-- Create milestones with names and target dates
-- Assign tasks to specific milestones
-- Track milestone completion
-
-When a milestone is completed, all project members are notified.
+- **Adaptive Roadmap Layout**: Displays as a horizontal timeline on desktop or a vertical progression on mobile, highlighting the `Current milestone`.
+- **Client Approvals Workflow**: Milestones can link to key deliverables. When submitted for client review:
+  - **Organization Owners & Admins**: Inspect deliverables and click **"Approve Deliverable"** (`APPROVED`) or **"Request Changes"** (`CHANGES_REQUESTED`) with feedback notes.
+  - **Organization Members**: Can review deliverables with clear informational indicators that approval is reserved for client admins.
+- **Task Linkage**: Assign deliverable tasks to specific milestones to monitor completion percentages.
+- **Completion Notifications**: All project members receive a notification when a milestone is completed or approved.
 
 > **See also:** [Notifications](./notifications/overview) for milestone and project notifications
 
@@ -130,6 +152,7 @@ Create rich text documents directly within a project (e.g., briefs, meeting note
 
 - Documents can be **pinned** to appear at the top of the list
 - Requires the **Manage Docs** permission
+- Preserves draft content automatically if network issues interrupt document creation
 - Intake form submissions are automatically saved as pinned documents in the project
 
 ---
@@ -145,14 +168,16 @@ Leave comments directly on a project to discuss scope, share updates, or ask que
 
 ---
 
-## Project Files
+## Project Files & File Requests
 
-Upload files to a project for easy sharing with the team. Files can also be attached to specific tasks.
+Upload deliverables and request essential assets from clients directly within the project:
 
-- Drag and drop upload supported
-- Files are stored securely and scoped to the project
-- **Pinned files** appear on the project overview
-- Project members are notified when files are uploaded
+- **Drag-and-Drop Upload**: Fast file uploads with automatic virus scanning and Supabase cloud storage.
+- **Pinned Deliverables**: Star key deliverables (`isPinned: true`) to display them prominently on the project overview tab.
+- **Client File Request System**: Agency staff can create formal **File Requests** (with title, description, and due date).
+  - Open requests display a warning-toned **"N pending"** badge in the project workspace, sidebar, and project cards.
+  - Clients fulfill requests by uploading files directly to the request card.
+  - Staff and client users receive instant notifications when deliverables are requested or fulfilled.
 
 > **See also:** [File Management](./files) for the agency-wide file browser and storage limits
 

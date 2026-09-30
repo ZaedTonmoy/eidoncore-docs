@@ -131,13 +131,43 @@ Log time via **"Log Time"** or start a **live timer** from the ticket drawer.
 
 > **See also:** [Tasks](../tasks/collaboration#time-tracking) for task-level time tracking · [Projects](../projects#time-tracking) for project-level time tracking · [Clients](../clients/contracts#time--billing) for organization-level time billing · [Services](../services/pricing#hours--credits-tracking) for service hour deductions · [Reports](../reports) for time reports
 
+## ✨ AI Draft Reply
+
+Speed up ticket resolution with context-grounded AI reply generation inside the TicketDrawer:
+
+- **Context Grounding** — The AI analyzes the ticket conversation, client history, linked service agreements, and internal notes
+- **Tone Selection** — Choose between **Professional**, **Friendly**, **Technical**, or **Concise** depending on the client relationship
+- **Draft Composer** — The generated reply populates directly into your reply editor so you can review, edit, and approve before sending
+- **Never Auto-Sent** — AI replies are always drafts requiring human review
+
+## Inbound Email Replies
+
+Clients and stakeholders can collaborate on tickets directly from their email inboxes:
+
+- Notification emails include a signed cryptographic header and formatted reply address
+- Clients simply hit "Reply" in Outlook, Gmail, Apple Mail, or any standard mail app
+- EidonCore validates DKIM signatures for spoof prevention and appends the reply as a public comment
+- Email signatures and quoted reply chains are stripped automatically to keep threads clean
+
+## Ticket Form Mapping
+
+Connect custom client intake questionnaires directly to your support desk:
+
+- Map specific form fields to ticket **Type**, **Priority**, and **Target Assignee**
+- When a client submits the form, a ticket is created with mapped fields pre-populated
+- Eliminates manual triage for repetitive service inquiries or structured bug reports
+
 ## Automation integration
 
-5 triggers and 3 actions integrate with the automation engine:
+5 triggers and 4 actions integrate with the automation engine:
 
 **Triggers:** `ticket_created`, `ticket_status_changed`, `ticket_assigned`, `ticket_resolved`, `ticket_sla_breached`
 
-**Actions:** `assign_ticket`, `update_ticket_status`, `create_ticket`
+**Actions:** `assign_ticket`, `update_ticket_status`, `create_ticket`, `ai_triage_ticket`
+
+<Callout kind="tip">
+  Use `ai_triage_ticket` to automatically evaluate inbound ticket sentiment and escalate urgent issues without human delay.
+</Callout>
 
 ## Notifications
 

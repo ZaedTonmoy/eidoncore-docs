@@ -65,16 +65,23 @@ Notifications are categorized by priority to help you focus on what matters:
 | ● **Action Required (P3)** | You need to do something specific | Normal delivery, respects digest settings |
 | ○ **Informational (P4)** | Lifecycle updates and context | Collapsible, digestable, low visual weight |
 
-### Critical Events (Always Instant)
+### Critical Events (Always Instant — P1)
 
-These events bypass all batching and quiet hours:
-- Payment failed
-- Automation failed
-- Project delayed
-- Invoice overdue
-- Task overdue batch
-- Budget threshold reached
-- Contract expiring
-- Client health changed to Churn Risk
+These events bypass all digest schedules and quiet hours, delivering immediately to both bell and instant email:
+
+- **Payment Failed** — Stripe subscription or invoice charge failed
+- **Ticket SLA Warning & Breached** — Client support response/resolution target near or past deadline
+- **Automation Failed** — Workflow action encountered an unhandled exception
+- **Project Delayed** — Milestone or project deadline passed without completion
+- **Invoice Overdue** — Client invoice unpaid past due date
+- **Budget Alert** — Project budget utilization reached 80% or 100%
+- **Contract Expiring** — Retainer agreement expiring within 30 days
+- **Churn Risk** — Client health score dropped into Churn Risk tier
+
+### Intelligent Cooldown & Deduplication
+
+To prevent alert fatigue, non-critical notifications automatically de-duplicate within a **23-hour window** on the same entity and type. Repeating low-severity events will not spam your bell or inbox.
 
 ---
+
+> **See also:** [Configuration](./config) for quiet hours and categories · [Integrations & Extras](./integrations) for Slack and push notifications · [Mobile](../mobile) for native push alerts

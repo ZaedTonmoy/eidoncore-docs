@@ -48,10 +48,19 @@ Tickets can be created from multiple sources:
     Clients can submit tickets from the portal in three ways:
 
     - **Tickets page** — dedicated page in the portal sidebar
-    - **"Need Help?" button** — floating action button on every portal page
+    - **"Need Help?" FAB** — floating action button present on every portal page
     - **"Report an Issue"** — button on project detail pages (pre-fills the project context)
 
     The submission form includes: Subject, Description (rich text with file upload), Type, Priority (default: Normal), and optional Project.
+  </Tab>
+
+  <Tab title="Inbound Email" icon="mail">
+    Turn incoming client emails into support tickets automatically:
+
+    - Point your agency's support email to your dedicated support mailbox (e.g. `support+org@mail.agency.com`)
+    - When a client sends an email, a ticket is created instantly with status **Open** or **Triaged**
+    - Email attachments are uploaded and linked directly to the ticket
+    - See [Email Integration](../email-integration) for full setup details
   </Tab>
 
   <Tab title="Messaging" icon="message-circle">

@@ -61,65 +61,95 @@ Toggle automations on/off at any time without deleting them.
 
 ## Available Triggers
 
-| Trigger | Fires When |
-|---------|-----------|
-| **Task Status Changed** | A task moves to a new status |
-| **Task Created** | A new task is created |
-| **Task Completed** | A task is marked as Done |
-| **Invoice Created** | A new invoice is created |
-| **Invoice Paid** | An invoice receives full payment |
-| **Invoice Overdue** | An invoice passes its due date |
-| **Project Created** | A new project is created |
-| **Project Completed** | A project is marked as Completed |
-| **Comment Added** | A new comment is posted |
-| **Client Created** | A new client organization is added |
-| **Client Status Changed** | A client's pipeline status changes |
-| **Member Joined** | A new team member joins the workspace |
+EidonCore's automation engine monitors events across 10 distinct workspace domains:
+
+| Category | Trigger | Fires When |
+|----------|---------|-----------|
+| **Tasks** | `task_created` | A new task is created |
+| | `task_status_changed` | A task moves to a new status |
+| | `task_completed` | A task is marked as Done |
+| **Invoices** | `invoice_created` | A new invoice is issued |
+| | `invoice_paid` | An invoice receives full payment |
+| | `invoice_overdue` | An invoice passes its due date (daily scan) |
+| **Projects** | `project_created` | A new project is created |
+| | `project_completed` | A project status changes to Completed |
+| **CRM & Clients** | `client_created` | A new client organization is added |
+| | `client_status_changed` | A client moves stages in your CRM pipeline |
+| | `deal_value_above` | Client expected value exceeds a configured threshold |
+| | `health_changed_to_churn_risk` | Health score drops into Churn Risk |
+| | `followup_overdue` | Scheduled CRM follow-up passes its due date |
+| | `contract_expiring_soon` | Client contract approaches expiry (e.g. 30 days left) |
+| | `client_inactive_30d` | No client activity recorded for 30 consecutive days |
+| **Tickets** | `ticket_created` | A client or staff member opens a support ticket |
+| | `ticket_status_changed` | Ticket moves status (e.g. to Waiting on Client) |
+| | `ticket_assigned` | Ticket assigned or reassigned to a team member |
+| | `ticket_resolved` | Ticket marked as Resolved |
+| | `ticket_sla_breached` | First response or resolution SLA target breached |
+| **Proposals** | `proposal_sent` | Proposal delivered to client contacts |
+| | `proposal_accepted` | Client digitally signs and accepts a proposal |
+| | `proposal_declined` | Client formally declines proposal |
+| | `proposal_expired` | Proposal validity deadline passes |
+| **Email** | `email_linked` | Inbound or Gmail add-on email converted to a record |
+| | `email_received` | Inbound email arrives at a support mailbox |
+| **Commerce** | `digital_product_purchased` | Successful payment for a digital product |
+| **Team & Chat** | `comment_added` | Comment or internal note posted |
+| | `member_joined` | New team member joins workspace |
 
 ---
 
 ## Conditions
 
-Add conditions to make automations more precise. All conditions must pass (**AND logic**) for the automation to fire.
+Conditions filter when your automation executes. Rules support nested boolean groups (**ALL**, **ANY**, and **NOT**):
 
 ### Supported Operators
 
-| Operator | What It Does |
-|----------|-------------|
-| **Equals** | Exact match on a field value (e.g., status = "In Review") |
-| **Not Equals** | Exclude specific values |
-| **Contains** | A text field contains a keyword |
-| **In** | Value exists in a list |
+| Operator | What It Does | Example |
+|----------|-------------|---------|
+| `equals` / `not_equals` | Exact match on a field value | `priority equals URGENT` |
+| `contains` / `not_contains` | Substring match or array membership | `subject contains "Billing"` |
+| `starts_with` / `ends_with` | String prefix or suffix | `email ends_with "@acme.com"` |
+| `in` / `not_in` | Value exists inside a configured list | `type in [BUG, INCIDENT]` |
+| `gt` / `gte` / `lt` / `lte` | Numerical or ISO date comparison | `dealValue gte 5000` |
+| `exists` / `is_empty` | Field presence check | `assigneeId is_empty` |
 
 ---
 
 ## Available Actions
 
-| Action | What It Does |
-|--------|-------------|
-| **Send Notification** | Send an in-app notification to a specific user |
-| **Send Email** | Send a branded email to a specified address |
-| **Create Task** | Create a new task with specified details |
-| **Update Task Status** | Change the triggering task's status |
-| **Update Project Status** | Change a project's status |
-| **Create Comment** | Add an automated comment to a task or project |
-| **Log Activity** | Create an activity feed entry |
+Configure up to 20 sequential actions per automation rule:
 
-### Using Variables
+| Action | What It Does | Key Configuration |
+|--------|-------------|-------------------|
+| **Send Notification** | In-app bell notification (mandatory system tier) | Message, optional Title and Recipient |
+| **Send Email** | Branded email delivery to specified address | To, Subject, HTML Body |
+| **Create Task** | Generates a new task in a project | Title, Description, Project, Assignee, Priority |
+| **Update Task Status** | Moves the event task to a new status | Target Status |
+| **Update Project Status** | Updates the event project phase | Target Status |
+| **Create Comment** | Adds a comment or internal note to the record | Content, Internal Only flag |
+| **Log Activity** | Posts an entry to the workspace activity audit feed | Message |
+| **Send Slack** | Sends a Block Kit card to a Slack webhook | Webhook Target, Message |
+| **Create Ticket** | Opens a client support ticket | Organization, Subject, Priority, Type |
+| **Assign Ticket** | Assigns ticket to a specific team member | Target Assignee |
+| **Update Ticket Status** | Moves ticket status | Target Status |
+| **✨ AI Triage Ticket** | Runs AI sentiment analysis and auto-escalates urgent issues | Auto-Escalate flag, Diagnostic Note |
+| **Update Client Status** | Moves organization to a new CRM pipeline stage | Target Status |
+| **Create Follow-Up** | Schedules a CRM follow-up with due date | Title, Notes, Days from now, Assignee |
 
-Actions support **dynamic variables** that insert data from the triggering event using `{{variable}}` syntax:
+### Dynamic Variables
+
+Action text fields support `{{variable}}` interpolation directly from the event payload:
 
 | Variable | Inserts |
 |----------|---------|
-| `{{title}}` | The task, invoice, or project title |
-| `{{status}}` | The current status |
-| `{{newStatus}}` | The new status (for status change triggers) |
-| `{{assigneeId}}` | The assigned person's ID |
-| `{{invoiceNumber}}` | The invoice number |
-| `{{companyName}}` | The client company name |
-| `{{role}}` | The team member's role (for member joined) |
+| `{{title}}` / `{{subject}}` | Name of the task, project, or ticket |
+| `{{companyName}}` | Client organization name |
+| `{{priority}}` | Priority level (Low, Medium, High, Urgent, Critical) |
+| `{{status}}` | Current status label |
+| `{{invoiceNumber}}` | Invoice identifier (e.g. `INV-00104`) |
+| `{{fromEmail}}` | Inbound email sender address |
+| `{{assigneeName}}` | Assigned team member's full name |
 
-Any key from the trigger payload can be used as a variable.
+Dot-notation is also supported (e.g. `{{client.name}}`, `{{project.budget}}`).
 
 ---
 

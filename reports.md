@@ -1,154 +1,173 @@
 ---
-title: "Reports & Dashboards"
-description: "Revenue analytics, client reports, project health, task completion trends, time tracking breakdowns, and client-facing report tabs."
+title: "Reports & Analytics"
+description: "Agency and client reporting workspace: financial performance, profitability, delivery velocity, team utilization, client growth, and export tools."
 ---
 
-Monitor your agency's performance with real-time dashboards and detailed reports across revenue, clients, projects, tasks, and time tracking.
-
-> **See also:** [Dashboard](./dashboard) for full details on executive, team member, and client dashboards — including KPIs, alerts, and role-specific views
-
----
-
-## Reports
-
-Navigate to **Reports** in the sidebar to access detailed analytics.
-
-### Overview KPIs
-
-The overview tab provides a cross-cutting summary of all key metrics:
-
-| KPI | Description |
-|-----|-------------|
-| **Total Revenue** | Sum of all payments received |
-| **Total Invoiced** | Sum of all invoice totals |
-| **Outstanding** | Unpaid amount across all active invoices |
-| **Collection Rate** | Revenue collected as a percentage of total invoiced |
-| **Active Projects** | Count of projects currently in progress |
-| **Total Tasks** | Task count and completion rate |
-| **Total Hours** | Logged hours with billable/non-billable split |
-| **Utilization Rate** | Billable hours as a percentage of total hours |
+The **Reports** workspace (`/reports`) delivers deep, factual operational and financial intelligence across your agency. Organized into dedicated analytical views with accessible charts, date-range controls, and flexible export capabilities, it ensures leaders and client stakeholders stay fully aligned on progress, profitability, and utilization.
 
 ---
 
-### Revenue Report
+## Workspace Navigation & Architecture
 
-| Metric | Description |
-|--------|-------------|
-| **Revenue Over Time** | Monthly/quarterly revenue trends |
-| **Revenue by Client** | Which clients generate the most revenue |
-| **Revenue by Service** | Which services are most profitable |
-| **Outstanding vs. Collected** | Revenue collection efficiency |
-| **Forecast** | Projected revenue for upcoming periods |
-| **Payment Methods** | Breakdown by payment method (Manual, Stripe, Bank Transfer, etc.) |
-| **Average Days to Payment** | Mean time from invoice issue to payment |
-| **Average Days Late** | Mean time past due for late payers |
+Navigation adapts automatically based on viewer role and financial permissions:
 
-### Client Report
-
-| Metric | Description |
-|--------|-------------|
-| **Total Clients** | Active client count |
-| **Client Acquisition** | New clients over time |
-| **Client Revenue Distribution** | Revenue breakdown by client |
-| **Client Health Overview** | Health status across all clients |
-| **Top Clients** | Highest revenue clients |
-
-### Project Report
-
-| Metric | Description |
-|--------|-------------|
-| **Active Projects** | Current project count by status |
-| **Project Health** | Health distribution across all projects |
-| **Completion Rate** | Percentage of projects completed on time |
-| **Budget Utilization** | How projects are tracking against their budgets |
-| **Projects by Client** | Project distribution across clients |
-
-### Task Report
-
-| Metric | Description |
-|--------|-------------|
-| **Task Completion** | Tasks completed over time |
-| **Tasks by Status** | Distribution across statuses |
-| **Overdue Tasks** | Count and age of overdue tasks |
-| **Tasks by Assignee** | Workload per team member |
-| **Average Completion Time** | How long tasks take to complete |
-
-### Time Tracking Report
-
-| Metric | Description |
-|--------|-------------|
-| **Hours Logged** | Total time logged over a period |
-| **Billable vs. Non-Billable** | Ratio of billable to non-billable time |
-| **Time by Project** | Where time is being spent |
-| **Time by Team Member** | Individual contribution breakdown |
-| **Utilization Rate** | Billable hours as a percentage of total hours |
-
-### Date Range Filtering
-
-All reports support date range filtering:
-- Preset ranges: **7 days**, **30 days**, **90 days**, **12 months**, **All time** (default: 30 days)
-- Period-over-period comparisons
-
-<Callout kind="tip">
-Use period-over-period comparisons to quickly spot trends. For example, compare last 30 days vs. the previous 30 to see whether revenue is growing or shrinking.
-</Callout>
-
----
-
-## Client Reports (Organization Owner)
-
-Organization Owners see a separate set of 3 report tabs, automatically scoped to their organization:
-
-### Overview Tab
-
-| Element | Type |
-|---------|------|
-| Active Projects | KPI — count of active projects |
-| Task Completion | KPI — completion percentage |
-| Overdue Tasks | KPI — count of overdue tasks |
-| Avg Turnaround | KPI — average days from task creation to completion |
-| Hours Invested | KPI — total hours logged by agency team |
-| Outstanding | KPI — outstanding invoice amount |
-| Total Spent | KPI — combined invoice payments + service purchases |
-| Project Health | Donut chart — On Track, At Risk, Off Track |
-| Task Status | Donut chart — Done, In Progress, To Do, In Review |
-
-### Projects & Tasks Tab
-
-| Element | Type |
-|---------|------|
-| Total / Active / Completed Projects | KPIs |
-| Total Tasks / Completion Rate / In Progress | KPIs |
-| Project Status | Donut chart — Not Started, In Progress, Completed |
-| Task Priority | Donut chart — High, Medium, Low, Urgent |
-| Task Completion Trend | Bar chart — monthly completed tasks |
-| Project Health | Donut chart |
-| Tasks by Agency Member | Table — member, total, done, in progress, overdue, completion % |
-
-### Team Activity Tab
-
-| Element | Type |
-|---------|------|
-| Team Members | KPI — count of agency members on your projects |
-| Total Hours | KPI — hours logged by agency team |
-| Avg Turnaround | KPI — average task completion time |
-| Hours by Team Member | Bar chart |
-| Task Priority Distribution | Donut chart |
-| Agency Team Performance | Table — member, tasks, completed, in progress, overdue, completion % |
+| Audience | Navigation Group | Analytical Views |
+|----------|------------------|------------------|
+| **Agency** | **Overview** | Cross-cutting agency overview (revenue, projects, tasks, hours) |
+| **Agency (Financial Access)** | **Financial Performance** | **Revenue & Payments**, **Profitability**, **Expenses**, **Time & Utilization** |
+| **Agency** | **Delivery & Support** | **Projects & Tasks**, **Support** (tickets & SLA metrics) |
+| **Agency** | **Clients & Growth** | **Organizations**, **Proposals**, **Client Reports** |
+| **Organization (Client)** | **Overview** | Client organization executive summary |
+| **Organization (Client)** | **Delivery & Support** | **Projects & Tasks**, **Team Contribution**, **Support** |
+| **Organization (Client)** | **Shared with You** | **Your Reports** (archived custom reports shared by the agency) |
 
 <Callout kind="info">
-Organization Members do not have access to Reports. Only Organization Owners can view the report tabs scoped to their organization.
+Financial views (Profitability, Expenses, and Revenue breakdowns) require effective financial reporting permissions (`REPORTS_VIEW` + financial access). Team members without financial access see only operational delivery and support views.
 </Callout>
+
+---
+
+## Agency Reports
+
+### 1. Agency Overview
+
+A high-level briefing summarizing the core pillars of agency operations:
+
+| Metric | What It Measures |
+|--------|------------------|
+| **Total Revenue** | Cumulative payments received within the active period |
+| **Total Invoiced** | Gross invoice value issued within the period |
+| **Outstanding & Overdue** | Total unpaid receivables requiring collection |
+| **Collection Rate** | Percentage of invoiced amounts successfully collected |
+| **Active Projects** | Projects currently in delivery |
+| **Task Completion Rate** | Proportion of deliverable tasks closed vs. created |
+| **Utilization Rate** | Billable hours as a percentage of total hours logged |
+
+---
+
+### 2. Financial Performance
+
+<Columns cols="2">
+<Card title="Revenue & Payments" icon="dollar-sign">
+Historical revenue trends across 7 days, 30 days, 90 days, or 12 months, with breakdown by payment method (Stripe, bank transfer, manual) and client revenue concentration.
+</Card>
+<Card title="Profitability" icon="trending-up">
+Comprehensive profit-and-loss analytics comparing gross revenue against project expenses, subcontractor costs, and logged hours.
+</Card>
+<Card title="Expenses" icon="credit-card">
+Granular breakdown of operational expenses categorized by vendor, client attribution, and tax-deductible status.
+</Card>
+<Card title="Time & Utilization" icon="clock">
+Team-wide billable vs. non-billable ratio, individual capacity benchmarks, and hours logged per project.
+</Card>
+</Columns>
+
+---
+
+### 3. Delivery & Support
+
+<Tabs>
+<Tab title="Projects & Tasks" icon="briefcase">
+
+- **Velocity & Completion**: Track tasks completed over time and identify delivery bottlenecks.
+- **Health Distribution**: Portfolio breakdown across **On Track**, **At Risk**, and **Off Track** projects.
+- **Budget Tracking**: Monitor hours and financial budget consumption against initial estimates.
+- **Turnaround Time**: Measure average time elapsed from task creation to sign-off.
+
+</Tab>
+<Tab title="Support & SLA" icon="life-buoy">
+
+- **Ticket Volume**: Inbound vs. resolved support ticket velocity.
+- **Resolution Velocity**: First response time and mean time to resolution (MTTR).
+- **SLA Compliance**: Percentage of tickets resolved within guaranteed service-level agreements.
+- **CSAT Ratings**: Customer satisfaction score distributions (on supported plans).
+
+</Tab>
+</Tabs>
+
+---
+
+### 4. Clients & Growth
+
+- **Organizations**: Client acquisition velocity, lifetime value (LTV), active contracts, and client health scoring.
+- **Proposals**: Win rates, average deal size, proposal cycle time (issue to signature), and pipeline conversion velocity.
+- **Client Reports Library**: Build, schedule, and publish branded client summary reports.
+
+---
+
+## Client Organization Reports
+
+Client portal users (Organization Owners and Admins) access transparent, organization-scoped reporting:
+
+<Tabs>
+<Tab title="Overview" icon="pie-chart">
+
+- **Active Projects & Progress**: High-level completion rates and deliverable statuses.
+- **Investment Summary**: Total spent, open invoices, and payment history.
+- **Workload Summary**: Active tasks in progress, completed deliverables, and hours invested by the agency.
+
+</Tab>
+<Tab title="Delivery & Team Contribution" icon="users">
+
+- **Projects & Tasks**: Deliverable status donuts, priority distributions, and completion velocity.
+- **Team Contribution**: Agency team members active on your account and hours dedicated to each project.
+
+</Tab>
+<Tab title="Shared Reports" icon="file-text">
+
+- Access formal PDF or web summaries published and shared directly by your agency account team.
+
+</Tab>
+</Tabs>
+
+---
+
+## Filtering, Search & Export Tools
+
+### Reporting Periods
+
+Filter any report across standard or custom date windows using the period toolbar:
+- **Presets**: `7 Days`, `30 Days` (default), `90 Days`, `This Month`, `Last Month`, `12 Months`, or `All Time`.
+- **Custom Range**: Pick explicit start and end dates with the integrated date picker.
+
+### Interactive Data Tables
+
+Detailed tabular breakdowns feature:
+- Instant text search across rows.
+- Multi-column ascending and descending sorting.
+- 15-row accessible pagination controls.
+
+### Export Capabilities
+
+Users with the **Export Reports** permission (`REPORTS_EXPORT`) can download data anytime:
+- **CSV Export**: Clean spreadsheet export of all matching records, including active filters and visible columns. Formula injection protections are enforced automatically.
+- **Print View**: Formatted, print-ready document view optimized for saving as a presentation-grade PDF.
 
 ---
 
 ## Permissions
 
-| Permission | What It Allows |
-|-----------|---------------|
-| **View Reports** | Access all report pages |
-| **Export Reports** | Download reports as CSV or PDF |
+| Permission | What It Allows | Default Roles |
+|------------|---------------|---------------|
+| **View Reports** | Access general operational and delivery reports | Owner, Admin, PM, Accountant |
+| **Financial Reports** | Access revenue, profitability, expenses, and utilization | Owner, Admin, Accountant |
+| **Export Reports** | Download CSV spreadsheets and print-ready PDF views | Owner, Admin, Accountant |
 
-Available to: Owner, Admin, Project Manager, and Accountant by default. Team Members have limited access.
+---
 
-> **See also:** [Invoicing](./invoicing/analytics#finance-analytics-dashboard) for the detailed finance dashboard · [Projects](./projects#project-health) for health scoring · [Tasks](./tasks/collaboration#time-tracking) for task-level time tracking · [Tickets](./tickets/features#time-tracking--billing) for ticket-level time tracking · [Clients](./clients/contracts#time--billing) for organization-level time billing · [Clients](./clients/crm#client-health-scoring) for client health analytics
+## Related Guides
+
+<Columns cols="2">
+<Card title="Mission Control Dashboard" icon="layout" href="/dashboard">
+Explore the executive command deck, real-time alerts, and subsystem status board.
+</Card>
+<Card title="Billing Hub" icon="credit-card" href="/invoicing/analytics#billing-hub">
+Manage centralized cash flow, receivables aging, and subscription renewals.
+</Card>
+<Card title="Projects" icon="briefcase" href="/projects">
+Manage deliverable tasks, budgets, milestones, and client approvals.
+</Card>
+<Card title="Team Capacity" icon="users" href="/team#team-workspace-views">
+Schedule resource allocations and monitor team bandwidth utilization.
+</Card>
+</Columns>

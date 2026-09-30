@@ -31,7 +31,7 @@ Accessible to all users under **Settings → Account**.
 | **Display Name** | Your name as it appears across the workspace |
 | **Avatar** | Profile picture (drag-and-drop upload) |
 | **Timezone** | Your local timezone for timestamps and scheduling |
-| **Locale** | Language and formatting preferences |
+| **Language (Locale)** | Choose from 6 supported languages: **English**, **Español**, **Français**, **Deutsch**, **日本語**, or **বাংলা**. Applies across all workspace pages, notifications, and emails |
 
 ### Display Preferences
 
@@ -48,15 +48,17 @@ Changes apply instantly and persist across sessions. Your display preferences do
 
 ### Password & Security
 
-- **Change Password** — Requires your current password. New password must meet strength requirements (minimum 8 characters, including uppercase, lowercase, and digit)
-- **Two-Factor Authentication (2FA)** — Add an extra layer of security using an authenticator app
- - Scan the QR code with your authenticator app (Google Authenticator, Authy, etc.)
- - Enter the 6-digit code to verify
- - Save your **8 recovery codes** in a safe place — these are your backup if you lose access to your authenticator
- - Disable 2FA with your password and a verification code
-- **Active Sessions** — View all devices where you're logged in
- - See device type, browser, location, and last activity
- - Revoke individual sessions or all other sessions at once
+- **Passkeys (Passwordless)** — Register biometric credentials (Touch ID, Face ID, Windows Hello, or YubiKey) for fast, phishing-resistant logins.
+- **Change Password** — Requires your current password. New password must meet strength requirements (minimum 8 characters, including uppercase, lowercase, and digit).
+- **Two-Factor Authentication (2FA)** — Add an extra layer of security using an authenticator app:
+  - Scan the QR code with your authenticator app (Google Authenticator, Authy, etc.)
+  - Enter the 6-digit code to verify
+  - Save your **8 recovery codes** in a safe place — these are your backup if you lose access to your authenticator
+  - Disable 2FA with your password and a verification code
+- **Active Sessions** — View all devices where you're logged in:
+  - See device type, browser, location, and last activity
+  - Automatic **Session Expiry Recovery** ensures that expired sessions safely preserve form input and redirect back to your active work after re-authentication
+  - Revoke individual sessions or all other sessions at once
 
 ### Notification Preferences
 

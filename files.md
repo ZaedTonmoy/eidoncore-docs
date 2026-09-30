@@ -56,60 +56,62 @@ graph LR
 
 ---
 
-## Agency Files Page
+## Agency Files Manager
 
-The **Files** page (accessible from the sidebar) provides an agency-wide file browser.
+The **Files** page (`/files`, available under Tools in the sidebar) provides a centralized, agency-wide file management console.
 
-### Stats Dashboard
+### Storage Quota & Stats Strip
 
-At the top of the page, four stat cards show:
+Four KPI metric tiles monitor organization-wide storage at a glance:
 
-| Stat | What It Shows |
+| Tile | What It Shows |
 |------|--------------|
-| **Total Files** | Count of all files across the workspace |
-| **Total Size** | Combined storage used |
-| **Images** | Number of image files |
-| **Documents** | Number of PDF, DOC, and spreadsheet files |
+| **Total Files** | Total file count across projects, tasks, tickets, and direct uploads |
+| **Documents** | Count of PDF, Word, and spreadsheet documents |
+| **Images** | Count of image files across the workspace |
+| **Storage Quota Bar** | Live usage vs. plan capacity (`usedMB / limitMB`) with a progress bar that shifts from brand accent to warning (>70%) and danger (>90%) |
 
-### View Modes
+### View Modes & Lightbox
 
-Toggle between three view modes at the top right:
+Toggle between three viewing formats using the segmented view switcher:
+- **List View**: Compact rows displaying thumbnail, name, extension badge, context, size, upload date, and quick action icons.
+- **Detail View**: Medium preview cards with uploader identity and timestamps.
+- **Grid View**: Large visual thumbnail cards ideal for image galleries and creative assets.
 
-| Mode | Best For |
-|------|----------|
-| **List** | Compact view — file name, type, size, date, context |
-| **Detail** | Thumbnail previews with uploader info |
-| **Grid** | Large thumbnail grid for visual browsing |
+<Callout kind="tip">
+Clicking any image thumbnail opens a **full-resolution lightbox overlay**. Press `Escape` or click outside to dismiss.
+</Callout>
 
-### Features
+### Virtual Folders
 
-| Feature | Description |
-|---------|-------------|
-| **File list** | All files across projects and tasks |
-| **Context breadcrumb** | Shows where each file lives: `Client › Project › Task` or *Direct upload* |
-| **Owner info** | Who uploaded each file |
-| **File details** | Name, type badge, size, and upload date |
-| **Image thumbnails** | Real previews for image files |
-| **Download** | Download individual files via signed URLs |
-| **Delete** | Remove files (with confirmation dialog) |
-| **Bulk delete** | Select multiple files with checkboxes and delete at once |
-| **Select all** | Checkbox to select all visible files |
+Organize files with custom **Virtual Folders** in the left sidebar:
+- **Create Folders**: Add custom folders anytime to organize assets across multiple projects or clients.
+- **Move Files**: Select files and use the **"Move to Folder"** action in the fixed bottom bulk action bar.
+- **Rename & Delete**: Rename or delete folders without deleting the underlying files (files revert to root).
 
-### Filter Sidebar
+### 420px File Details Panel
 
-The left sidebar provides three filter dimensions:
+Clicking any file row opens a dedicated slide-out details panel:
+- **Inline Rename**: Click the filename in the header to edit it directly—saves on Enter or blur without altering storage keys.
+- **Context Breadcrumb**: Traces the file's lineage (e.g., `Client › Project › Task`, `Service › Offering`, or `Direct upload`).
+- **Activity & Telemetry**: Displays uploader name, total download count, last accessed timestamp, and file size.
+- **Direct Actions**: Download signed URL, toggle star pin/favorite, or permanently delete.
+
+### Filter Dimensions & Search
+
+The left sidebar provides multi-dimensional filtering:
 
 | Filter | Options |
 |--------|---------|
-| **Source** | All, Project files, Task attachments, Direct uploads |
-| **Type** | All, Images, PDFs, Documents |
-| **Client** | All, or filter by specific client |
+| **Source** | All, ⭐ Pinned, Project files, Task attachments, Ticket attachments, Offering files, Intake uploads, 📁 User folders |
+| **Type** | All, Images, PDFs, Documents, Spreadsheets, Archives |
+| **Client** | Filter files by client organization |
 
-Combine filters with the **search bar** to find files by name.
+Combine filters with instant name search to locate any asset across your agency in seconds.
 
-### Permissions
+### Access & Permissions
 
-The Files page is **Owner-only** — accessible through the Tools section of the sidebar.
+The Files console is restricted to the **Agency Owner** by default to maintain privacy across all client accounts. Project-level and task-level files remain accessible to team members with project access.
 
 ---
 

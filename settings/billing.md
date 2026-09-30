@@ -26,11 +26,18 @@ Manage your subscription under **Settings → Plan & Billing** (Owner only).
 | Open Tickets | 100 | 500 | Unlimited |
 | Custom Roles | 0 | 5 | Unlimited |
 | File Storage | 500 MB | 10 GB | 100 GB |
-| **Communication** | | | |
+| **Communication & Email** | | | |
 | Chat Channels | 10 | 50 | Unlimited |
 | Members per Channel | 10 | 30 | Unlimited |
 | Message Retention | 30 days | 90 days | Unlimited |
 | Max Attachment Size | 5 MB | 10 MB | 25 MB |
+| Inbound Captured Emails | 200 / mo | 5,000 / mo | Unlimited |
+| Support Mailboxes | 0 | 1 | Unlimited |
+| Email Retention | 90 days | 365 days | Unlimited |
+| **AI Subsystem** | | | |
+| AI Copilot Runs | 25 / mo | 1,000 / mo | Unlimited |
+| AI Email & Triage Runs | 25 / mo | 1,000 / mo | Unlimited |
+| 1-Click Workspace Actions | ✓ | ✓ | ✓ |
 | **Core (All Plans)** | | | |
 | Projects & Tasks | ✓ | ✓ | ✓ |
 | Invoicing | ✓ | ✓ | ✓ |
@@ -39,6 +46,7 @@ Manage your subscription under **Settings → Plan & Billing** (Owner only).
 | Messaging | ✓ | ✓ | ✓ |
 | Invoice Reminders (in-app) | ✓ | ✓ | ✓ |
 | Basic Ticketing | ✓ | ✓ | ✓ |
+| Gmail Add-on (Core) | ✓ | ✓ | ✓ |
 | Slack Integration (single channel) | ✓ | ✓ | ✓ |
 | **Pro Features** | | | |
 | Recurring Invoices | ✗ | ✓ | ✓ |
@@ -57,6 +65,7 @@ Manage your subscription under **Settings → Plan & Billing** (Owner only).
 | Advanced CRM (pipeline, saved views, bulk actions) | ✗ | ✓ | ✓ |
 | Client Reports | ✗ | ✓ | ✓ |
 | AI Connector (Claude, Cursor, Windsurf) | ✗ | ✓ | ✓ |
+| Ticket AI Draft Reply & AI Triage | ✗ | ✓ | ✓ |
 | Slack Multi-Channel Routing | ✗ | ✓ | ✓ |
 | Slack Executive Digests | ✗ | ✓ | ✓ |
 | Ticket SLA & CSAT | ✗ | ✓ | ✓ |
@@ -68,11 +77,12 @@ Manage your subscription under **Settings → Plan & Billing** (Owner only).
 | **Enterprise Only** | | | |
 | Custom SMTP | ✗ | ✗ | ✓ |
 | Custom Domains | ✗ | ✗ | ✓ |
-| White Label | ✗ | ✗ | ✓ |
+| White Label (Web & Native Mobile) | ✗ | ✗ | ✓ |
 | Security Policies | ✗ | ✗ | ✓ |
+| Enforced Email Privacy Policies | ✗ | ✗ | ✓ |
 | Impersonation (View As) | ✗ | ✗ | ✓ |
 | Ticket Auto-Assignment | ✗ | ✗ | ✓ |
-| Email-to-Ticket Inbound | ✗ | ✗ | ✓ |
+| Email-to-Ticket Inbound Routing | ✗ | ✗ | ✓ |
 
 > Annual billing discounts available: Pro at $23/mo, Enterprise at $63/mo.
 
