@@ -1,89 +1,90 @@
 ---
 title: "Contracts & Services"
-description: "Track contract renewals, manage client service subscriptions, monitor time entries, and generate invoices."
+description: "Track agreement dates and renewals, manage a client's contracts and purchases, bill tracked time, and post client announcements."
 ---
 
-## Contract & Renewal Tracking
+## Agreement Dates and Renewals
 
-For active clients, track contract details:
+Each organization's facts panel has an **Agreement** group:
 
 | Field | Description |
 |-------|-------------|
-| **Contract Start/End Date** | Active contract period |
-| **Renewal Type** | Auto-renew, manual, etc. |
-| **Notice Period** | Days before contract end to flag for renewal |
-| **SLA Tier** | Service level agreement tier |
+| **Start** / **End** | The agreement period |
+| **Renewal** | Automatic or Manual |
+| **Notice** | Days of notice needed before the end date |
+| **SLA tier** | Basic, Standard, Premium or Enterprise |
 
-When a contract is approaching expiry (within the notice period), agency owners are notified.
+When the end date falls within the notice period, the organization shows it under **Needs attention**, and agency owners and the account manager are notified before the notice deadline. The Organizations list shows upcoming dates in the **Next renewal** and **Agreement end** columns and the **Renewing** preset.
 
 ---
 
-## Client Services
+## Contracts
 
-View and manage services assigned to each client under the **Services** tab. This shows:
+Open **Delivery › Contracts** on an organization to see the services it has with you. Switch between **Current**, **Ended** and **All**, and use **Assign offering** to give the client a service.
 
-- Active, paused, and cancelled service assignments
-- Remaining hours and credits
-- Billing period tracking
+Click a contract to open its panel:
 
-> **See also:** [Services](../services/overview) for managing your service catalog · [Invoicing](../invoicing/overview) for billing clients
+- Hours, credits or tasks left, and the overtime rate
+- Time used this period, and earlier periods
+- **Top-up requests** from the client, to **Approve** or **Decline**
+
+From **Manage** you can:
+
+| Action | What It Does |
+|--------|-------------|
+| **Add hours** / **credits** / **tasks** | Add to the balance |
+| **Pause** | Stops timers on the contract and tells the client |
+| **Resume** | Restarts a paused contract |
+| **Cancel contract…** | Ends the contract |
+
+Agency owners and people who can edit offerings manage contracts.
+
+> **See also:** [Services](../services/overview) for your service catalog · [Invoicing](../invoicing/overview) for billing clients
+
+---
+
+## Products & Services
+
+**Commercial › Products & services** lists what the client has bought, with each purchase's status and the files and licence keys handed over. You need permission to view services; changing a purchase needs permission to edit offerings.
 
 ---
 
 ## Time & Billing
 
-The client detail page includes a **Time & Billing** tab that aggregates all time entries across every project and ticket belonging to the client organization. This provides a centralized view for billing teams to review tracked time and generate invoices.
+**Commercial › Time & billing** brings together every time entry across the client's projects and tickets. It's shown to people with financial access.
 
-### Stats Bar
+### Figures
 
-Four metrics displayed at the top of the tab:
-
-| Metric | What It Shows |
+| Figure | What It Shows |
 |--------|--------------|
-| **Total Hours** | All tracked time across the organization |
-| **Billable Hours** | Time marked as billable |
-| **Billed Hours** | Time already included on an invoice |
-| **Unbilled Hours** | Billable time not yet invoiced |
+| **Total hours** | All tracked time |
+| **Billable hours** | Time marked billable |
+| **Unbilled** | Billable time not yet invoiced |
+| **Billed** | Time already on an invoice |
 
-### Filters
+### Entries
 
-- **Billable Status** — All Entries, Billable Only, or Non-Billable
-- **Project/Ticket** — Filter by specific project or ticket
+Filter by status (**All**, **Unbilled**, **Billed**) and by project or ticket. Each entry shows its **Source**, **Who**, **Duration**, **Description**, **Billable** and **Status**, and the date. Entries already on an invoice can't be billed again.
 
-### Time Entry Table
+### Bill Time
 
-Each entry shows:
-
-| Column | What It Shows |
-|--------|--------------| 
-| **Source** | Project name (bold) + task or ticket reference |
-| **Who** | Team member who tracked the time |
-| **Duration** | Time spent |
-| **Description** | Entry description |
-| **Billable** | Whether the entry is billable |
-| **Invoice Status** | Lock icon if already linked to an invoice |
-
-Locked entries (linked to an existing invoice) cannot be re-billed.
-
-### Generate Invoice
-
-Click the **"Generate Invoice"** button (shows an unbilled entry count badge) to create a DRAFT invoice from time entries:
+Click **Bill time** to create a draft invoice from unbilled time:
 
 <Steps>
-<Step title="Select date range" icon="calendar">
-Choose a preset (Last Month, This Month) or set a custom date range.
+<Step title="Pick the period" icon="calendar">
+Choose Last Month, This Month, or a custom range.
 </Step>
 <Step title="Choose grouping" icon="layers">
-Select how to organize line items on the invoice.
+Decide how entries become invoice lines.
 </Step>
-<Step title="Set hourly rate" icon="dollar-sign">
-Enter the hourly rate to apply to all entries.
+<Step title="Tidy short entries" icon="scissors">
+Optionally combine entries shorter than a number of minutes into one Miscellaneous line.
 </Step>
-<Step title="Review preview" icon="eye">
-See a live preview showing entry count, line items, total hours, and estimated total — updates dynamically as you change settings.
+<Step title="Set the hourly rate" icon="dollar-sign">
+Enter the rate to apply. It's required.
 </Step>
-<Step title="Generate draft" icon="file-plus">
-Click "Generate Draft" to create the invoice and redirect to the invoice detail page.
+<Step title="Generate" icon="file-plus">
+Check the live estimate and click **Generate Draft Invoice**.
 </Step>
 </Steps>
 
@@ -91,26 +92,37 @@ Click "Generate Draft" to create the invoice and redirect to the invoice detail 
 
 | Mode | How It Groups |
 |------|--------------|
-| **Per Project** | Each project becomes its own line item |
-| **Per Task & Ticket** | Each task or ticket becomes a line item |
-| **Per Entry** | Each individual time entry gets its own line |
-| **Per Team Member** | Entries grouped by the person who tracked them |
-| **Single Line** | All entries combined into one line item |
+| **Per Project** | One line per project |
+| **Per Task & Ticket** | One line per task or ticket |
+| **Per Entry** | One line per time entry |
+| **Per Member** | One line per person who tracked time |
+| **Single Line** | Everything on one line |
+
+### Client Billing Settings
+
+The same tab holds the client's billing settings: reminders, autopay, credit, tax ID and tax defaults, late fees, document defaults and billing address.
 
 <Callout kind="info">
-Project-level time tracking and per-project invoice generation is also available on the **Project Detail → Budget** tab. Use the organization-level view here for consolidated cross-project billing.
+Each project's **Budget** tab also tracks time and creates invoices for that project. Use the organization view for billing across projects.
 </Callout>
 
-> **See also:** [Tasks](../tasks/collaboration#time-tracking) for task-level time tracking · [Tickets](../tickets/features#time-tracking--billing) for ticket-level time tracking · [Projects](../projects#time-tracking) for project-level time tracking · [Reports](../reports) for time tracking reports
+> **See also:** [Tasks](../tasks/collaboration#time-tracking) · [Tickets](../tickets/features#time-tracking--billing) · [Projects](../projects#time-tracking) · [Reports](../reports)
 
 ---
 
-## Organization Announcements
+## Organization Settings
 
-The client Settings tab includes a **Portal Announcements** section for creating announcements visible only to this specific client's portal users:
+The organization's **Settings** tab controls what this client sees in the portal.
 
-- Create announcements with a title, message, and optional pin
-- Organization-specific announcements display alongside global announcements in the client portal
-- Pinned announcements always appear first
+| Setting | What It Does |
+|---------|-------------|
+| **Welcome message** | A note from you on the client's portal Home |
+| **Announcements** | Title, message, an optional **Show until** date, and **Pin to top**. You can see how many people dismissed each one |
+| **Portal seats** | How many portal seats the organization uses |
+| **Client requests by email** | Lets the client open requests by email |
+| **Email domains** | Emails from these domains are linked to this organization |
+| **Organization URL** | The address of the record |
 
-> **See also:** [Settings](../settings/branding) for global portal announcements · [Client Portal](../client-portal/overview) for the portal experience
+Organization announcements show beside your workspace-wide announcements in the client's portal, pinned ones first. The **Danger zone** archives or deletes the organization.
+
+> **See also:** [Branding](../settings/branding) for workspace-wide portal announcements · [Client Portal](../client-portal/overview) for the portal experience

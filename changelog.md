@@ -5,6 +5,703 @@ description: "All notable changes, new features, improvements, and bug fixes acr
 
 All notable changes to the EidonCore platform.
 
+<Update label="2026-11-30" description="v9.16.1 — Phone Notifications Follow the Phone" tags={["Mobile", "Notifications"]}>
+
+> After an iPhone is reinstalled or a phone is handed to someone else, its notifications move to the account now signed in, once the updated app confirms the phone.
+
+### 🐛 Fixed
+- Phone app: a phone's notifications can only be moved or switched off by its own account, and after a reinstall they follow the account now signed in once the updated app confirms the phone
+
+</Update>
+
+<Update label="2026-11-30" description="v9.16.0 — Fair Limits for New Workspaces, Clients' AI Share & A Grace Period After Downgrades" tags={["Plans", "AI", "Email"]}>
+
+> New workspaces send a limited number of emails in their first two weeks, clients have their own share of the AI, push and Slack volumes have sensible caps, and a downgrade gives you 14 days before features above your new plan switch off.
+
+### ✨ Improved
+- After a downgrade, custom email server, white label and full branding keep working for 14 days with a notice, then switch off; nothing is deleted, and upgrading again brings them back at once
+- Clients using AI in the portal have their own share (20% of your plan's monthly AI runs), shown on Settings › Plan, so they can never use up your team's AI
+- New workspaces send up to 50 emails a day to people outside the workspace during their first 14 days (sign-in and invitation emails never count; your own email server is exempt), and the send drawer shows what is left
+- Push notifications and Slack messages are capped at 1,000 and 200 an hour per workspace to stop runaway automations; the in-app bell is never capped
+- Invoices: the send drawer flags a `{{name}}` that is not a merge field while you type it
+
+### 🐛 Fixed
+- Project documents count toward your plan's storage, and a client report is sent only once even when Send is pressed twice
+
+</Update>
+
+<Update label="2026-11-30" description="v9.15.0 — One AI Allowance, AI Usage by Feature & Refunds That Say How" tags={["AI", "Plans", "Billing"]}>
+
+> Every AI feature, email AI included, now draws on one monthly AI allowance, Settings › Plan shows where your AI went this month, and recording a refund says how the money went back.
+
+### ✨ Improved
+- AI: every AI feature, the email AI included (email analysis, reply drafts, invoice-reply triage), now counts toward your plan's monthly AI token allowance; past it, email triage and reply drafts fall back to their rules and templates
+- Settings › Plan shows this month's AI tokens by feature, largest first, for owners and anyone who can view the plan
+
+### 🐛 Fixed
+- Refunds: recording a refund asks how the money went back (through Stripe, bank transfer, cash or other), and only a refund through Stripe is matched with one made in your Stripe Dashboard
+
+</Update>
+
+<Update label="2026-11-30" description="v9.14.0 — Client Screens in Formal German & Sturdier Sign-Outs" tags={["Localization", "Security"]}>
+
+> The screens your clients see now speak formal or neutral German, and signing people out keeps working even when a step fails or the live-updates service is slow.
+
+### ✨ Improved
+- German: the client portal, pay and shared pages, a client's billing and the parts of the app clients share with your team now use the formal Sie or neutral wording; your team's own screens keep their voice
+
+### 🐛 Fixed
+- Signing someone out or removing them still ends their open live connections when an earlier step fails, and adding people to a project's chats stays quick when the live-updates service is slow
+- Paused seats and account deletions end live connections within their job's time, even for many people at once
+
+</Update>
+
+<Update label="2026-11-29" description="v9.13.0 — Faster Sign-Outs, Friendlier German Emails & Exact AI Summaries" tags={["AI", "Localization", "Tasks"]}>
+
+> Removing client users now ends their live connections within seconds even when the live-updates service is slow, more German notifications suit clients, a single overdue task reads in the singular in every language, and AI Connector repeats your approval summaries word for word.
+
+### ✨ Improved
+- German notification titles a client can receive, the notification bell and the unsubscribe pages use neutral wording, and clients always see the bell's plain wording whatever your workspace's notification voice
+- AI Connector: the summary your AI tool repeats before you approve an action matches the words you approve exactly, and long answers never cut an emoji in half
+
+### 🐛 Fixed
+- Removing client portal users or changing a project's client ends their live connections within seconds, even when the live-updates service is slow to answer
+- Overdue task emails say "1 overdue task" in the singular in every language, and project status changes are translated in non-English emails, push notifications and digests
+
+</Update>
+
+<Update label="2026-11-29" description="v9.12.0 — Safer Password Resets, Invoice Emails in Your Name & Clearer Automation Errors" tags={["Email", "Billing", "Security"]}>
+
+> A password reset always signs your AI tools and add-ons out, signing out of every device closes open live connections, invoice emails name your company like every other client email, more German client emails use the formal Sie, and an automation with invalid steps is refused with what to fix.
+
+### ✨ Improved
+- Phone app: Sign out of all devices also closes live connections that are already open
+- Invoice emails name your company the same way as every other client email (your brand name when your plan includes custom branding, otherwise your workspace's name); your legal name stays on the invoice and its PDF
+- More German client emails use the formal Sie or neutral wording
+
+### 🐛 Fixed
+- Password resets and sign-outs: your AI tools and add-ons are always signed out, even when the live-updates service is slow to answer, and the security alert is always sent
+- Automations: a workflow with invalid steps is refused with the list of what to fix instead of a server error, and AI Connector shows every issue it found
+
+</Update>
+
+<Update label="2026-11-28" description="v9.11.0 — Steadier Sign-Out, One Name in Every Email & Lighter Background Work" tags={["Billing", "Email", "Mobile"]}>
+
+> Signing out or removing someone now ends their phone access everywhere within seconds, every client email names your company the same way, refunds round the way each currency does, long billing lists say when they are cut, and the app's background work uses far less of its shared services.
+
+### ✨ Improved
+- Phone app: signing out, a password change or removing a team member ends that sign-in on every server within 5 seconds, and a signed-out phone can no longer reconnect to live chat updates
+- Client emails name your company the same way on every line (your brand name when your plan includes custom branding, otherwise your workspace's name); your From name appears only as the sender
+- The work list, Reports › Financial and the Billing hub say when a very long list shows only part of your work
+- Typing indicators stay steady, and bulk task changes say plainly which tasks may not have been sent
+- AI Connector: what your AI tools write is checked faster and more safely, automations it builds are checked against your workflow rules before you approve them, and long styled emails are kept
+- Background jobs (console) shows this month's count of the app's rate-limit and job service use against its free allowance
+
+### 🐛 Fixed
+- Refunds: the amount is rounded once in the invoice's currency (whole yen, for example), and an amount too small to pay back is refused with a clear message
+- Fixes across email wording (German client emails now speak consistently), the phone app's task status, the sending-domain check and notifications
+
+</Update>
+
+<Update label="2026-11-27" description="v9.10.0 — Team Notices, Faster Reports & Safer Refunds" tags={["Billing", "Reports", "Tasks"]}>
+
+> Notices meant for your team reach everyone with the right access again, reports load with far less waiting, refunds made in Stripe and in the app are counted once, bulk task changes arrive, long lists are searched and paged on the server, and more of the app speaks your clients' language.
+
+### 🚀 New
+- Work: change the status, priority, assignee, milestone or list of up to 25 tasks, or delete them, in one step; each task follows the same rules as when you change it alone, and the board accepts any status your workspace uses
+
+### ✨ Improved
+- Reports: Financial, Proposals, Expenses and the support charts are worked out in one pass and load much faster; Invoices › To bill tells you when it shows only part of a very long list
+- A paid order that cannot be fulfilled now alerts your team instead of waiting silently, and contract time left unbilled at a cancellation is noted on the draft for your team only
+- Paid notices and account-deletion emails use the reader's language and your agency's branding; invoice PDFs name your agency as their creator; a written-off late fee shows as open and a refunded one is hidden
+- AI approvals: a person's name is shown as a mention only when it displays in full, automation notices show your rule's whole message in the bell, and large task descriptions (long checklists, big tables) from your AI tools are kept
+- Automation run history, the client report library and the triage queue are searched and paged on the server, so long histories open quickly
+- Your clients' language: proposal PDFs, the proposal page and its email, and portal invitation, welcome and password-reset emails follow the client's language; the audit log and notification history name every action and notice type in your language
+- Clearer messages when something cannot be done (creating a project, accepting a proposal, timers, AI features), in every language
+
+### 🐛 Fixed
+- Notices meant for your team (new tickets, invoices to approve, payments and refunds, proposals, plan and integration alerts) reach every teammate whose role gives them access again, not only the workspace owner
+- Refunds: a refund made in the Stripe Dashboard and the same refund recorded in the app count once, in either order, and the client is told once; an amount too small to pay back is refused with a clear message
+- Fixes across invoices, pay pages, late fees, statements, the AI Connector and notifications
+
+</Update>
+
+<Update label="2026-11-27" description="v9.9.0 — Safer AI Connector, VS Code Sign-In & Smoother Messaging" tags={["AI", "Messaging", "Billing"]}>
+
+> What your AI tools write now uses your editor's formatting, every tool tells your AI which formatting it can use, edits to a published offering wait for your approval, AI tools in VS Code can connect, messaging and invoices update with less waiting, and money rounds the way each currency does.
+
+### 🚀 New
+- AI approvals: an AI change to an offering that is live in your store, or switching one back on, now waits for your approval and shows every changed field in full
+- AI tools in VS Code (and VS Code Insiders) can now connect to the AI Connector, alongside Cursor and Windsurf
+
+### ✨ Improved
+- AI Connector: what your AI tool writes (messages, ticket replies, proposal sections, task text, automation emails) is kept to the formatting your own editor uses, so nothing in it can be hidden from the person approving it; your AI is told which formatting each field supports and is told when something was simplified
+- AI mentions use the person's name as stored in EidonCore, and automation notices keep your rule's own words in every copy (bell, email, push and Slack), however long the filled-in values are
+- Messaging: on the phone, the chat list and badge update as soon as you read a conversation; the people pickers search on the server, so you find the right teammate even with hundreds of client contacts
+- An open invoice refreshes when something changes instead of re-reading everything every 20 seconds, and the task board shows 60 cards per column at a time with Show more
+- Branded emails follow your plan's branding the same way your pages do, and password-reset and sign-in emails always go out
+
+### 🐛 Fixed
+- Amounts round the way each currency does (for example whole yen), and screens no longer fall back to "USD" or "$" when your workspace uses another currency
+- Tasks and proposals the Copilot creates follow the same rules as the ones you create on the page, and new tasks start in your workflow's open status
+- Fixes across messaging, invoices, the phone app, notifications and the AI Connector
+
+</Update>
+
+<Update label="2026-11-26" description="v9.8.1 — Clearer AI Approvals" tags={["AI"]}>
+
+> AI approvals now point out anything your client won't be able to read, list every link with the site it really opens, and the automatic clean-up announced in 9.8.0 starts running.
+
+### ✨ Improved
+- AI approvals point out text your client won't be able to read, such as words in the colour of their background, too small to read, pushed off the page or covered by something else, so you approve exactly what they'll see
+- Links in an AI approval are listed after the message, each with the site it really opens, and your client's words are shown quoted, so nothing in the message can pass as the app's own notes
+- An AI request whose formatting browsers would show differently is declined with a note asking for plainer text
+
+### 🐛 Fixed
+- The automatic clean-up of old notifications, activity and records announced in 9.8.0 now runs
+
+</Update>
+
+<Update label="2026-11-26" description="v9.8.0 — AI Approvals, Advanced CRM, Read-Only &quot;View As&quot; & Safer Payments" tags={["AI", "Billing", "CRM"]}>
+
+> The AI Connector now asks you before it deletes or sends anything, Advanced CRM gathers the pipeline board, saved views, bulk changes and forecasts, "view as" shows exactly what a teammate sees without changing anything, scheduling later payments needs the client to sign in, a clearer guide to what each plan includes, faster background work, and automatic clean-up of old activity.
+
+### 🚀 New
+- AI approvals: before the AI Connector deletes something or sends anything to a client, you approve it in EidonCore (Approve / Deny in the bell, or Settings › AI Connector). Each request says exactly what will happen, including the record, the recipients, the total, the full message and where every link goes, and works once, within 10 minutes
+- Chat by email: a new setting in Settings › Messaging lets clients read and answer conversations by email (off by default for new workspaces)
+- A clearer plan page: Settings › Plan says what each plan includes, area by area, with what Advanced CRM covers
+
+### ✨ Improved
+- Advanced CRM (Pro and up) now covers the pipeline board and summary, saving new views, bulk changes and forecasts, alongside follow-ups, call and email logs. The client list, one-at-a-time edits, notes, tags, health, import, export, merging duplicates and custom fields stay on every plan, and views you saved keep working
+- Advanced reports cover the projection, run rate, pipeline value and profitability; the revenue trend, period comparison and cash flow are on every plan
+- "View as" is read-only: see exactly what a teammate or client sees, with nothing changed while you look
+- Automations act with their author's permissions: a rule stops when its author can no longer do what it does, and the owners are told
+- Payment links: anyone with the link can pay now; scheduling a later payment, turning on autopay or saving a card for later needs the client to sign in
+- A partly refunded invoice becomes due again while money is still owed, and access to digital products follows what is paid
+- Client emails on plans without branding show your agency's name
+- Email captures (web, .eml, the extension and the add-on) count toward your monthly inbound emails; stored email doesn't count toward storage
+- Permanent public file links can be published by members who manage files (pictures and proposal attachments excepted)
+- Faster background work: notifications and reminders reach every workspace on time, even on busy days
+- Automatic clean-up: notifications and activity older than 180 days, security events older than a year, automation history older than 90 days, older AI records and ended phone sessions are removed
+
+### 🐛 Fixed
+- Fixes across the AI Connector, the client portal, automations, file uploads and email
+
+</Update>
+
+<Update label="2026-11-25" description="v9.7.0 — Plans, Lifetime Deals, Custom Domains & a Faster, Safer Platform" tags={["Plans", "AI", "Performance"]}>
+
+> Lifetime plans you can redeem with a licence code, every monthly allowance shown clearly on your plan page, your own domain for your client portal on Enterprise, uploaded files checked for viruses before clients see them, your installable app under your own name, faster pages and background jobs, and a long list of reliability and security improvements across the web, the phone and the AI Connector.
+
+### 🚀 New
+- Lifetime plans: redeem a licence code at the redeem page and your workspace moves to its lifetime tier, with the licence shown in Settings › Plan
+- Clear monthly allowances: Settings › Plan shows what your plan includes and how much you've used this month (AI, platform emails, PDFs, file scans, chat messages, AI Connector calls and automation runs), and you're told when one runs out
+- Custom domains (Enterprise): serve your client portal and store from your own domain, with a guided DNS check and secure HTTPS
+- File safety: new uploads are checked for viruses, and a file stays hidden from clients until it's confirmed clean
+- Your app, your name: the installable app carries your agency's name and icon, and your clients see your brand and your own terms and privacy links everywhere they look
+- Team and portal seats follow each person's role, so the right people count toward the right seats
+
+### ✨ Improved
+- Plans now work exactly as the plan page describes, the same on the web, the phone app and the AI Connector
+- Faster pages and fairer background work: busy workspaces no longer slow down everyone else, and accounting sync, reminders, digests and scheduled sends keep pace with large accounts
+- Payment receipts are retried automatically if sending one fails, and proposal share links end on the same rule as pay links, with staff able to extend them
+- Phone app: the new organization records, project workspace, client screens and conversations; sign-in survives a weak connection, and a plan change confirms the price you saw
+- Security: longer recovery codes, a second factor that locks after repeated wrong codes, and clearer suspended-account handling
+- A public account-deletion page lets anyone request their account's deletion without the app
+
+### 🐛 Fixed
+- Hundreds of fixes across invoices, proposals, offerings, files, chat and the phone app found in a full platform review
+
+</Update>
+
+<Update label="2026-11-13" description="v9.6.0 — Organizations 2.0, Projects 2.0, Client Portal 2.0 & Messaging 2.0" tags={["Projects", "Messaging", "CRM"]}>
+
+> Rebuilt organization and project records with AI briefs you can trust, a project workspace with milestones, time and budget, Calendar and Timeline views, a new client portal built around what clients need to do, ticket triage, and a new messaging experience with Needs reply, Send later, email replies for clients, translation and Turn into work.
+
+### 🚀 New
+- Organizations 2.0: a new record page with tabs for everything about a client, what needs attention, health with the reasons behind it, and Ask AI briefs that cite their sources
+- List workspace: organization and project lists remember your filters, let you choose columns, save views, preview a record without leaving the list, switch to a board and act on many at once
+- Projects 2.0: a project workspace with Work (lists, tasks and milestones), Time & budget, status updates with comments and reactions, and billing time straight from the work
+- Calendar and Timeline views for tasks, and a portfolio timeline across all your projects
+- Client portal 2.0: a Home that shows clients what needs them, one Requests list for everything they've asked for, and a Company page for their people, services and billing
+- Preview the portal as a client sees it, read-only, before you share it
+- AI for client work: a monthly client summary to review and publish, and reply drafts in tickets and chat
+- Ticket triage: every incoming request in one place, matched to the right project and person
+- Messaging 2.0: new conversation screens with Needs reply and owners, Mark handled, Waiting on client and Send later
+- Clients can read and answer your messages by email, and the reply lands back in the conversation
+- Translate a message, mark a decision, ask for an acknowledgement, turn a message into tasks, and ask the Copilot about a whole conversation
+
+### ✨ Improved
+- Every 2.0 feature is now on for every workspace
+- Authenticator codes are accepted for a few seconds after they roll over, and each code works only once
+
+</Update>
+
+<Update label="2026-11-03" description="v9.5.0 — Offerings 2.0, Shareable Cart Links & Complete Translations" tags={["Offerings", "Localization", "Plans"]}>
+
+> A rebuilt offerings catalog and storefront with plan families, add-ons and package choice in proposals, a My services hub where clients see usage, request work and change plans, shareable cart links with a price lock, and every screen translated in all six languages.
+
+### 🚀 New
+- Offerings 2.0: offering families with tiers, family pages in your store, and package choice in proposals so clients pick one tier
+- Add-ons are sold only with the offering they belong to, at checkout and on renewal
+- Plan changes a client schedules take effect at the end of the current period
+- My services: one place for clients to see usage, request work with the cost shown first, top up, and change plan, with request limits you set per offering
+- Shareable cart links: send a ready-made cart with a locked price, shown on a branded storefront page
+
+### ✨ Improved
+- AI help on every Offerings page, and a store order you control in Storefront settings
+- Every screen, email and document is translated in all six languages: English, Spanish, German, French, Japanese and Bengali
+- The phone app has the new offering pages, buy box, add-ons and My services
+
+### 🐛 Fixed
+- Hours on contracts without a set quota are recorded and invoiced correctly
+- Checkout fixes for guest carts and prices shown on shared carts
+
+</Update>
+
+<Update label="2026-10-31" description="v9.4.0 — Invoicing 2.0: Payment Schedules, Discounts, Refunds & Notifications 2.0" tags={["Billing", "Notifications", "Plans"]}>
+
+> Split invoices into instalments and milestones, agree payment plans with clients, reward early payment, charge late fees only when you opt in, refund Stripe payments from the app, let clients pay with wallets and bank debit, send statements with Pay all, and a rebuilt notification inbox with actions right in the bell.
+
+### 🚀 New
+- Payment schedules: split an invoice into instalments or milestones, and agree a payment plan with a client after it's issued, including plan requests from the client
+- Early-payment discounts: reward clients who pay before a date you choose
+- Late fees, opt-in and disclosed to the client before the due date (turn them on in Settings › Invoices)
+- Refund Stripe payments from the invoice, fully or in part
+- Autopay for instalments, client-chosen payment dates, and bank-debit and Link mandates
+- A faster online payment page with Apple Pay, Google Pay, Link and bank payments built in
+- Statements of account and Pay all, so a client can settle every open invoice at once
+- Design rules choose the right invoice design per client or document automatically
+- Notifications 2.0: read, snooze and act on notifications right from the bell, with a new email design
+
+### ✨ Improved
+- These new payment documents flow into QuickBooks and Xero, and work on the phone app
+
+### 🐛 Fixed
+- Notifications that could silently fail to send now always arrive or report why
+
+</Update>
+
+<Update label="2026-10-23" description="v9.3.0 — Invoicing 2.0: Tax, Compliance & Xero" tags={["Billing"]}>
+
+> Invoice numbers assigned on issue from your own number series, pro forma, advance and final invoices, tax on every line with exemption reasons and service periods, country packs, Revise for issued invoices, an invoice archive, and Xero sync alongside QuickBooks.
+
+### 🚀 New
+- Number series: choose how invoice numbers look, and numbers are assigned when an invoice is issued, never skipped
+- Pro forma, advance and final invoices, with advances deducted on the final invoice
+- Tax on every line: named rates, exemption reasons, service periods, HSN / SAC codes, tax-inclusive prices and place of supply
+- Country packs set the right invoice wording and tax rules for your country
+- Revise: an issued invoice changes only through Revise or an adjustment, with a clear record of what changed
+- Xero sync, next to QuickBooks Online, with the same accounting rules for both
+- An invoice archive you can download
+
+### ✨ Improved
+- Sharper invoice documents: new fonts, long statements split over pages, and US Letter credit notes on one page
+
+</Update>
+
+<Update label="2026-10-20" description="v9.2.0 — Invoicing 2.0: Collections, Credit Notes, Autopay & QuickBooks" tags={["Billing", "AI"]}>
+
+> A collections workspace that shows who owes what, credit notes as real documents with client credit, deposit requests, card autopay, more invoice designs, AI reply suggestions for client replies, and QuickBooks Online sync with Stripe fees captured.
+
+### 🚀 New
+- Collections: see what's overdue and who owes what, with collections metrics and reminder policies
+- Credit notes are proper documents, with an Adjust wizard and client credit you can apply to future invoices
+- Deposit requests before work starts
+- Card autopay: clients save a card and invoices are paid automatically
+- QuickBooks Online sync, with Stripe fees recorded
+- AI reply suggestions when a client answers an invoice email
+
+### ✨ Improved
+- More invoice designs, new money emails (receipts, reminders, credit notes), and invoices sent from your own address on higher plans
+- Everything new here also works in the phone app
+
+</Update>
+
+<Update label="2026-10-15" description="v9.1.0 — Invoicing 2.0: A New Look & More Ways to Get Paid" tags={["Billing", "AI", "Mobile"]}>
+
+> A redesigned invoice workspace and pay page, bank transfer and "I've paid" claims, receipts, a true Viewed status that link scanners can't trigger, smarter reminders, invoice AI, and an upgraded phone app.
+
+### 🚀 New
+- The new invoice workspace: list, detail, draft and design screens rebuilt, with keyboard shortcuts and ⌘K sections
+- A new pay page and client invoice portal, in six languages
+- More ways to get paid: bank transfer, an option to hide card payment, and "I've paid" claims you can confirm
+- Receipts sent automatically when an invoice is paid
+- A Viewed status you can trust: only a real person opening the invoice counts, never an email link scanner
+- Invoice AI: draft invoices and lines from your work, with numbers checked
+
+### ✨ Improved
+- Reminders rebuilt, and new clients inherit your invoice defaults
+- Project managers and team members can edit and send the invoices they created
+- Recurring invoices use the same schedules, units and invoice types as one-off invoices
+- Phone app upgraded to the latest platform, with invoice PDFs you can share
+
+### 🐛 Fixed
+- Sign-in reliability fixes
+
+</Update>
+
+<Update label="2026-09-27" description="v9.0.0 — A New EidonCore: Redesigned Workspace, AI Copilot, Gmail & Smarter Onboarding" tags={["AI", "Email", "Notifications"]}>
+
+> A redesigned workspace from top to bottom, an AI Copilot you can talk to that acts across 18 modules, guided onboarding on every page, rebuilt notifications with branded emails, Gmail integration with an add-on, capture addresses and a browser extension, profitability reports, capacity planning, a client credentials vault and a rebuilt automation studio.
+
+### 🚀 New
+- A redesigned workspace: organizations, projects and proposals rebuilt as command centers, with a new page header for global search, shortcuts, language and your account
+- AI Copilot: a conversational assistant that knows where you are, works across 18 modules, runs actions in one click and keeps your conversation history
+- Guided onboarding on every page, with walkthroughs you can replay from your profile settings
+- Gmail integration: a Gmail add-on, personal capture addresses, a browser extension and a Capture inbox that turn emails into tasks and tickets, privacy-safe
+- Notifications rebuilt: smarter delivery, links straight to the right place, branded emails and new notifications for what matters
+- Profitability reports per client and project, expense tracking and team hourly rates
+- Resource capacity planning and a secure client credentials vault
+- The automation studio, rebuilt, with duplicate events handled for you
+- Proposals can be private or public, and an accepted proposal always becomes a project
+
+### ✨ Improved
+- A live operations board on the dashboard with trends, and renewal dates in the MRR breakdown
+- A refreshed phone app with an action-first Home, gestures, search and drafts
+- Security hardening across the platform, and the new EidonCore logo
+
+</Update>
+
+<Update label="2026-08-31" description="v8.10.0 — The Phone App, Complete" tags={["Mobile", "Billing", "Messaging"]}>
+
+> The EidonCore phone app now covers the whole platform: projects, tasks, invoices, proposals with e-signatures, tickets, time tracking, offerings, forms, reports, messaging and settings, with push notifications, offline drafts, light and dark themes and instant updates.
+
+### 🚀 New
+- Every module on the phone: organizations, projects and milestones, tasks and checklists, invoices, proposals with e-signatures, tickets, time and timesheets, offerings, intake forms, reports and automations
+- Push notifications, grouped and colour-coded by priority
+- Work offline: changes are queued and sent when you're back online
+- Signature pad, document previews and live activity updates
+- The client portal on the phone, adapted to each role
+
+### ✨ Improved
+- Light and dark themes, profile pictures in messaging, and a refreshed design on every screen
+- Messaging on the phone: pinned messages, search inside a channel and channel details
+- Instant updates: improvements reach the app without a store update
+
+</Update>
+
+<Update label="2026-07-09" description="v8.9.0 — Full Platform Localization, Observability Stack & Invoice Overhaul" tags={["Billing", "Localization", "AI"]}>
+
+> 6-language localization with next-intl across all modules, 4-tier observability stack with Sentry SDK v10 and structured logging, atomic invoice numbering with self-healing retry, consolidated InvoiceEditor, multi-contact CSV import, interactive dashboard donut charts, AI Connector expanded to 112 tools with role-aware consent, Emailit rate limiting with retry-on-429, and 16 bug fixes for cron reliability, MCP sessions, and Turnstile compatibility.
+
+### 🚀 New
+- Full platform localization — 6 languages via next-intl with translated auth, cart, invoices, proposals, tickets, account, offerings, timer, PWA, onboarding, command palette, and email modules
+- Observability stack — 4-tier structured logging (financial → communication → infrastructure → auxiliary) with Sentry SDK v10 migration, 18 formerly-silent catch blocks instrumented with logger.error
+- Sentry Cron Monitors — all 15 cron jobs report heartbeat check-ins with maxRuntime synced to route maxDuration for automatic failure detection
+- Atomic invoice numbering — centralized utility with self-healing retry (withInvoiceNumberRetry) across all 12 invoice creation paths, eliminating duplicate invoice numbers under concurrent load
+- Multi-contact CSV import — import contacts in bulk with template download, validation preview, and contactsAdded tracking per organization
+- Unified time & billing modals — consolidated time entry and billing interfaces with compact date pickers and contextual InfoPopovers
+- Interactive dashboard donut charts — clickable chart segments with shared Tooltip component for revenue, project, and cash flow breakdowns
+- AI Connector update_proposal — create and update proposals with structured blocks via MCP, expanding tool catalog to 112 across 19 modules
+- AI Connector role-aware consent — consent page now filters scopes by user role with padlock icons on inaccessible modules in the Module Reference
+- Resend Email action — resend previously sent invoices with one click from the invoice action bar
+- Unified time entries view — cross-project time entry list with role-based access control and CSV export in Reports
+- Premium invoice email template — standardized billing contact resolution across 9 invoice delivery paths with branded email layout
+- CI security guards — automated vulnerability scanning and security guard checks in the CI pipeline
+- Ticket reply visual differentiation — Organization and Team replies now have distinct colors derived from branding variables, with labeled badges and a redesigned original description section
+
+### ✨ Improved
+- InvoiceEditor consolidation — merged invoice create and edit flows into a single shared component, reducing code duplication
+- Dashboard cash flow — merged Outstanding into Upcoming segment for clearer financial forecasting
+- Emailit rate limiter — added retry-on-429 with inter-email throttling to prevent API rate limit exhaustion during bulk operations
+- Bank details on invoices — bank/wire transfer details now render on invoice print view, PDF export, and HTML email surfaces
+- MCP session display — sessions now show correct tool count (based on granted scope types) and session expiry date instead of access token expiry
+- MCP revoke endpoint — now accepts form-urlencoded request bodies per RFC 7009 for broader client compatibility
+- Startup environment validation — degraded security variables (ENCRYPTION_KEY_V2, Upstash, Turnstile, VirusTotal) now log warnings instead of blocking startup
+- Ticket drawer expanded — wider drawer (680px), extracted CSS to dedicated stylesheet, fixed missing translation key
+
+### 🐛 Fixed
+- Cron timeout failures — added maxDuration export to all 15 cron routes and Sentry.flush() to cron monitor, resolving false-positive timeout check-in failures
+- CSP nonce propagation — fixed blank page and hydration mismatch caused by missing nonce in Content-Security-Policy headers
+- Invoice numbering collisions — wrapped all 4 proposal conversion mutations and convertMultiInvoice in withInvoiceNumberRetry to prevent duplicate numbers
+- Ticket SLA cron — corrected stale field name (responseMinutes → firstResponseMinutes) that was silently skipping SLA deadline calculations
+- Service Worker stale data — removed API response cache from SW to ensure mutations immediately reflect in the UI without manual refresh
+- Turnstile on custom domains — bypassed Cloudflare Turnstile for custom domain workspaces (free tier hostname limit), updated security whitepaper to v2.2
+- Proposals share page — exempted /proposals/share/* from middleware fast auth gate, fixing blank page for unauthenticated proposal recipients
+- MCP scope alignment — fixed permission key mismatches between OAuth scopes and actual PERMISSIONS constants, preventing 403 errors on valid tools
+- MCP update_proposal registration — registered update_proposal in tier-filter WRITE_TOOLS and MODULE_MAP for proper plan-gated access
+- i18n Turbopack compatibility — switched message JSON imports to relative paths to resolve Turbopack module resolution failures
+- i18n TypeScript errors — synced package-lock, fixed type errors in localized modules, and updated stale test expectations
+- Reports type error — typed reduce accumulator as number in reports/page.tsx, resolving TS2365 build error
+- Invoice collision log level — downgraded invoice number collision logs from error to warn since they self-heal via retry
+- Database migrations — added missing migration files for MCP, inbound email, portal, and Sprint 2 tables with 6 remaining columns
+
+</Update>
+
+<Update label="2026-04-23" description="v8.8.0 — Email Replies, Credit Notes, Ticketing Upgrades & Security Hardening" tags={["Billing", "Email", "AI"]}>
+
+> Reply to tickets and tasks directly from email, credit notes on invoices, AI Connector expanded to 111 tools across 19 modules, portal announcements for client communication, overhauled Roles & Permissions editor, premium portal invite emails, Turnstile bot protection, Plan page with resource usage and billing history, and 20+ bug fixes for caching, notifications, and email reliability.
+
+### 🚀 New
+- Inbound email replies — reply to ticket notifications and task comments directly from your email client without logging in. Replies are automatically threaded back to the correct ticket or task
+- Email threading — unique reply-to addresses per conversation with Message-ID/References headers for proper email thread grouping in all mail clients
+- Credit Notes — create, apply, and track credit notes on invoices with remaining balance, applied allocations, and contextual tooltips
+- AI Connector Phase 5–6 — expanded from 66 to 111 tools across 19 modules with admin-configurable write modules per plan
+- Portal announcements — agency-wide or per-client announcements with dismissible banners, scheduling via DatePicker, and admin CRUD management
+- Ticket @mentions — mention team members in ticket replies with autocomplete, triggering in-app and email notifications
+- Default ticket responders — configure automatic assignees for new tickets, plus assignee dropdown in TicketDrawer
+- TicketDrawer actions — delete tickets, change priority, update SLA, and edit descriptions with Rich Text Editor directly from the drawer
+- Roles & Permissions editor — split into Agency Roles and Organization Roles sections, sorted by power level, with all 85 permissions visible across 15 groups and assigned member counts per role
+- Premium portal invite emails — redesigned welcome and account setup email templates with distinct visual layouts for new contacts vs. invited users
+- Plan page — resource usage dashboard, cancel/reactivate subscription, billing history, and data export all on a single settings page
+- Proposal bulk action bar — multi-select proposals with floating action bar for bulk status updates
+- Proposal extension banner — notification banner for proposals nearing expiry with quick-extend action
+- Cloudflare Turnstile — bot protection on login, registration, and forgot-password forms
+- Centralized HMAC utility — unified token signing and verification for password resets, impersonation, and email unsubscribe links
+- Session enforcement on all API routes — consistent authentication checks across all 20+ REST endpoints
+- Settings template tabs — Project Templates and Proposal Templates split into dedicated tab components for cleaner navigation
+
+### ✨ Improved
+- AI Connector module reference — replaced bulky accordion layout with compact searchable grid and slide-out drawer for detailed tool information
+- Invoice action bar — all action buttons (edit, send, void, refund, record payment, delete) now permission-gated per role with proper visibility controls
+- Service Worker v4 — improved real-time cache invalidation with Pusher task event listeners and cross-query invalidation for ticket and task data
+- Ticket settings typography — replaced hardcoded font sizes with design system variables for consistent branding
+- Session section descriptions — clearer wording on Security and AI Connector pages explaining active session management
+- Notification delivery — all delivery channels (in-app, email, push, Slack) now run in parallel via Promise.allSettled for faster, more reliable delivery
+- PWA push subscription auto-healing — automatically re-subscribes to push notifications when the subscription expires or is lost
+- Mobile bottom nav badges — unread notification and message count badges now appear on mobile tab bar items
+- Dead code cleanup — removed 4 unused backend procedures (updateStripeKeys, getInvoicePrintSettings, updateInvoicePrintSettings, searchForMention) reducing codebase size
+
+### 🐛 Fixed
+- Case-insensitive login — email addresses are now normalized to lowercase on login, preventing 'user not found' errors for mixed-case emails
+- Double email on contact invite — prevented duplicate welcome + notification emails when adding a contact to an organization
+- Inbound email sender detection — replies from client contacts now correctly identified as client replies using role-aware detection instead of treating all replies as staff
+- TicketDrawer cache flickering — fixed stale data flashing by using gcTime instead of placeholderData for cache hydration
+- Ticket edit button visibility — edit button now shows label + border instead of icon-only, positioned closer to description text
+- Ticket description editing — upgraded from plain textarea to Rich Text Editor for consistent formatting
+- InfoPopover nested button error — resolved DOM nesting violation by rendering as span when inside button contexts
+- Pusher live updates on tickets — TicketDrawer now receives real-time updates via Pusher instead of requiring manual refresh
+- PWA auto re-fetch on focus — app data now refreshes when returning to a backgrounded PWA tab or waking from screen lock
+- MobileBottomNav useEffect — removed unnecessary window guard that could cause hydration mismatches
+- Email delivery reliability — Emailit HTTP API routing with correct per-agency API keys and 10-second timeout for custom SMTP
+- Webhook signature verification — corrected Svix-format HMAC verification for inbound email webhooks
+- Connection pool stability — removed non-default pool option causing TypeScript errors, restored default non-pooled behavior
+- Roles page sort order — roles now display sorted by power level (most powerful first) in both Agency and Organization sections
+- Hidden internal markers — org:* internal permission markers no longer visible in the Roles & Permissions editor
+- Resource usage counts — Plan page now counts resources directly instead of going through checkLimit, showing accurate current usage
+
+</Update>
+
+<Update label="2026-04-15" description="v8.7.0 — AI Connector, Client Portal, PWA & Mobile Overhaul" tags={["AI", "Mobile", "Tickets"]}>
+
+> Landmark release — AI Connector with 66 MCP tools and OAuth 2.1 for Claude/Cursor/Windsurf integration, Client Portal Sprints 1-3 (action-first dashboard, approval workflows, file requests, milestone celebrations), PWA with Web Push notifications and offline support, Ticketing Phase 4 (intake forms, message-to-ticket, merge, convert to proposal), Client Reports with branded PDF delivery, CRM Tiers 1-5 with Docs & Files tab, comprehensive mobile responsiveness sweep, Settings restructured into 5 role-based sections, edge middleware for instant auth, and 30+ critical bug fixes including Stripe webhook reliability, timer race conditions, and connection pool exhaustion.
+
+### 🚀 New
+- AI Connector (MCP) — connect Claude, Cursor, Windsurf, and any MCP client to your workspace via OAuth 2.1. 66 tools across 15 modules: tasks, projects, invoices, proposals, clients, tickets, reports, messaging, services, files, search, dashboard, team, automations, and client reports
+- MCP OAuth 2.1 — industry-standard authentication with PKCE, dynamic client registration, RFC 9728/8414 discovery endpoints, single-use refresh token rotation with reuse detection, and branded consent screen
+- AI Connector settings — master toggle, exposed modules control, eligible roles, configurable rate limits (10/25/60 per min), workspace-level AI instructions, active session management, audit trail, and Module Reference with example prompts
+- Client Portal Sprint 1 — action-first dashboard transformation with task-centric widgets and streamlined client experience
+- Client Portal Sprint 2 — approval workflows with Approve/Request Changes email buttons, file requests, project timeline, and work requests
+- Client Portal Sprint 3 — per-client welcome messages, quiet hours with timezone support, and milestone celebration animations
+- PWA foundation — installable Progressive Web App with app shell caching, background sync, Web Push notifications via VAPID, share target, and badging API
+- Service Worker v3 — navigation preload for instant page loads, cache-first statics, LRU image cache, stale-while-revalidate API responses, and offline fallback
+- PWA install banner — mobile install prompt encouraging users to add the app to their home screen
+- Ticketing Phase 4 — settings page with status pipeline management, canned response template picker, ticket merge modal, and convert ticket to proposal
+- Intake forms on tickets — dynamic form mapping to ticket types with field configuration
+- Create ticket from message — convert chat messages into support tickets directly from the messaging interface
+- Client Reports — generate, send, and track branded client reports with milestone queries, PDF delivery, and CLIENT_REPORT_SENT notifications
+- CRM Tiers 1-5 — Docs & Files tab with file upload, link creation, rich text documents, type-specific icons, image thumbnails, lightbox preview, file pinning, and PDF inline preview
+- Organization Member role expansion — project-work permissions added for Org Members to participate in assigned projects
+- Last Worked By column — see who last worked on each task in list views
+- Last month & custom date range filters — new time period options for dashboard and reports
+- Health endpoint — /api/health keep-alive to prevent Vercel cold starts
+- InfoPopover shared component — platform-wide contextual help tooltips with portal rendering
+- Refundable badge — info popover on tasks showing refund eligibility, gated behind TASKS_DELETE permission
+- Unviewed report badge — sidebar notification badge for org users when new client reports arrive
+- Project file request badges — visual indicators in sidebar, project sidebar, and list page for pending file requests
+
+### ✨ Improved
+- Settings restructured into 5 role-based sections — Account, Agency Settings, Workspace, Billing, and About with per-item permission filtering
+- AI Connector read-only mode — non-admin users see Module Reference, Connection Details, Compatible Tools, and Security sections without admin controls
+- Reports sidebar navigation — collapsible sidebar replacing tab bar for better navigation across report types
+- Comprehensive mobile responsiveness — platform-wide sweep across all pages with proper KPI cards, filter dropdowns, action buttons, and table layouts on small screens
+- Edge middleware fast auth — skip cold start for unauthenticated users, root redirect moved to edge layer
+- Login page renders immediately — no longer blocks on branding API call
+- Page layout standardization — Automations, Intake Forms, and Bug Reports modernized to consistent layout pattern
+- ProjectSidebar nav grouping — organized into TASKS, PROJECT, and ADMIN sections with visual dividers
+- SVG icon migration — replaced all remaining emoji icons (CRM, locks, badges) with consistent SVG icons
+- Collapsed OrgSidebar dividers — visual separators between icon groups when sidebar is collapsed
+- Ticket UI branding compliance — branded fonts, display preference support, and SLA audit fixes
+- Dark logo on auth pages — better contrast on dark backgrounds for login and signup
+- PWA skyline logo — new icon design with maskable variants to remove Chrome badge overlay on Android
+
+### 🐛 Fixed
+- Stripe webhook notifications never fired — critical FK crash on audit log prevented all webhook-triggered notifications
+- Connection pool exhaustion — lastActiveAt fire-and-forget updates causing deadlocks, fixed with 5s timeout and pool increase (2 → 5)
+- Login timeout — idle_in_transaction_session_timeout added to prevent abandoned transaction locks
+- Timer vanishing on start — use mutation response instead of refetch to eliminate race conditions
+- Timer widget positioning — now renders above chat bubble to prevent overlap
+- PWA navigation preload — cancelled preload causing false offline page on resume from screen lock
+- PWA HTML page caching reverted — was causing auth/session failures after login
+- Financial data gating — Total Spent/Outstanding stripped from client insights for PM role, Activity Timeline invoice data gated behind canViewFinancials
+- Tenant scoping — agencyId added to all Sprint 2 queries to prevent cross-tenant data access
+- React hydration mismatches — fixed #418, #310 (Decimal object), viewMode localStorage read, and dashboard quote
+- Org switcher and project switcher dropdowns no longer clipped on mobile phones
+- Filter dropdowns no longer overflow off-screen on mobile
+- Chat line breaks preserved — white-space: pre-wrap applied to message content
+- System user ID lookups — replaced all userId: 'system' with real user lookups to prevent FK constraint violations
+- Client Report milestone query — use COMPLETED status instead of nonexistent completedAt, correct field names
+- MobileBottomNav clearance — fixed across 4 pages where fixed elements were overlapping the bottom navigation
+
+</Update>
+
+<Update label="2026-04-03" description="v8.6.0 — Project Sidebar, Task Lists, Messaging Upgrades & Column Resizing" tags={["Messaging", "Tasks", "Projects"]}>
+
+> Major update — project sidebar with collapsible task hierarchy tree, sections and lists with drag-and-drop reordering, 12+ messaging upgrades (floating chat widget, pinned messages, message search, forwarding, slash commands, personal notes), task column resizing with sticky frozen columns, project templates, URL unfurling, task bulk actions, and proposal auto-checkout with PDF export.
+
+### 🚀 New
+- Project sidebar — collapsible sidebar with task hierarchy tree, section views, list navigation, project switcher, and URL state management
+- Task lists & sections — organize tasks into lists within sections, drag-and-drop reorder, cross-container drag from kanban/list view to sidebar lists
+- Floating chat widget — Messenger-style floating chat bubble with channel search, message actions, optimistic sending, and display preferences compliance
+- Message search — server-side full-text search across all channels with results list and jump-to-message
+- Pinned messages — pin important messages to channels for quick reference
+- Message forwarding — forward messages to other channels via picker modal
+- Slash command entity mentions — /task, /project, /org, /proposal commands to link entities in chat
+- Personal notes per channel — private notes with RichTextEditor, per-channel storage, and confirm-before-clear
+- Notification sound & mute toggle — audio alerts for new messages with per-channel mute control
+- Channel info side-drawer — unified channel info panel with member list, accessible via ⓘ button
+- Task column resizing — drag column headers to resize widths with per-group independent sizing and localStorage persistence
+- Sticky frozen columns — drag handle, checkbox, and title columns stay fixed during horizontal scroll with shadow indicator
+- Task bulk action bar — multi-select tasks with floating action bar for bulk status change, assignment, priority, and deletion
+- Project templates — save and reuse project structures with task lists, sections, and custom statuses for consistent project setup
+- URL unfurling — link preview cards with title, description, and thumbnail for URLs shared in chat and rich text editors
+- Proposal auto-checkout — automatic Stripe checkout on proposal acceptance with deferred service provisioning
+- Proposal PDF — download, print, and email proposals as PDF with smart date labels, recurring badges, and cursive signature font
+- Proposal auto-save — optimistic debounced auto-save in proposal builder with visual save indicator
+- 11 proposal transactional emails — dedicated email templates for sent, viewed, accepted, declined, expired, counter-proposal, review, and reminder events
+- HIDDEN service visibility — mark service templates as internal-only, invisible on the public catalog
+- Dashboard lifetime filter — view all-time KPI stats with new Lifetime period option
+- Auto-linkify URLs — URLs in chat messages are automatically converted to clickable links
+
+### ✨ Improved
+- Project name initials — replaced project lead avatar with project name initials and hashed accent colors for consistent project identification
+- Sidebar collapse/expand — single chevron toggle in header, hidden back-to-projects link when collapsed, standardized 56px rail width
+- Configurable invoice defaults — set default payment terms, notes, and footer text in branding settings for all new invoices
+- Cross-section list dragging — drag lists between sections in the project sidebar
+
+### 🐛 Fixed
+- Org-role users seeing 0 projects — fixed project query scoping for Organization Owner/Admin/Member roles
+- Proposal-generated invoices now support the full payment flow and recurring billing
+- OrgService provisioning via webhook when proposal invoice is paid through Stripe fallback path
+- YouTube/Vimeo embeds — added to CSP frame-src for video embed support
+- RTE upload hang + click-to-open links in rich text editor
+- DnD conflict resolution — fixed dnd-kit vs native drag conflicts for task and list dragging
+
+</Update>
+
+<Update label="2026-04-03" description="v8.5.5 — PM Role Restrictions, Billing Fixes & Email Reliability" tags={["Email", "Billing", "Tasks"]}>
+
+> Comprehensive PM/Team Member financial data gating across all pages, Stripe renewal fixes for all payment method types, signed URL expiry fix for avatars and branding, email digest deduplication, task assignment email refactor, and multiple UX improvements.
+
+### 🚀 New
+- Keyboard shortcuts expanded — added shortcuts to Projects, Invoices, and Organizations pages with G→O quick navigation
+- File details panel — view file metadata, download history, and tracking in the file manager
+- File Browser Picker — browse and select from existing uploaded files (owner-only)
+- File manager bulk actions — floating action bar for multi-select file operations
+
+### ✨ Improved
+- PM financial data gating — hide financial KPIs, revenue columns, invoices tab, time tracking data, and Generate Invoice button from PM/Team Member roles across dashboard, reports, projects, and organizations pages
+- Backend time entry filtering — enforce server-side filtering for non-financial roles to prevent data leaks
+- PM team management restricted — removed MANAGE_TEAM_MEMBERS from PM role defaults
+- PM/Team Member own-invoice access — PMs and Team Members can only view invoices they personally created
+- Role rename — Owner → Agency Owner, Team Member → Agency Member for clarity
+- CSS architecture — split features.css (5,951 lines) into 7 focused domain-specific stylesheets
+- Task Status vs Column Settings buttons visually differentiated for clarity
+- Email branding — role-aware wording, enriched digests, and consistent proposal email formatting
+
+### 🐛 Fixed
+- Signed URL expiry breaking avatars and branding images — switched to permanent public URLs
+- Renewals cron now supports all Stripe payment method types (card, link, etc.) — not just card
+- Catalog checkout now saves card for recurring renewals and persists stripeCustomerId
+- Chat digest emails — only notify about NEW messages since last digest, fixed dedup and subject count
+- Task assignment email refactor — moved to server-side fire-at-assignment, prevents duplicate emails, respects user email preferences
+- Upload placeholder text no longer persists to database
+- Org owner can now view invoices correctly — fixed requireAnyPermission OR logic
+- Payment link uses correct relation name and centers agency logo
+- Workload view filtered to agency staff only — org-role members excluded
+- MRR KPI now uses active subscriptions instead of catalog prices
+- OverviewTab audit — pinned notes priority, field dropdowns, and other corrections
+- Chat digest cron SQL error — ungrouped column in subquery
+- Custom domain support in chat-digest, Slack deep links, and top-up checkout
+- Collapsed sidebar logo area height aligned to match expanded state
+- Reaction swap, reply buttons on replies, RTE drag-drop upload fixes
+- Replace native confirm() with styled useConfirm hook in proposal detail
+- Stripe customer ID saved on proposal conversion payment
+- Line item billing badges and custom domain redirect for proposal auto-checkout
+
+</Update>
+
+<Update label="2026-03-23" description="v8.5.0 — Proposals — Block-Based Proposal Builder & Client Delivery" tags={["Proposals", "Billing", "Projects"]}>
+
+> Complete proposal management system — create professional proposals with an 18-block visual builder, send to clients for review, track views and engagement, accept signatures, and convert accepted proposals to projects or invoices.
+
+### 🚀 New
+- Proposal builder — drag-and-drop block editor with 18 content types: headings, rich text, images, pricing tables, deliverables, timeline, terms, signature, testimonials, case studies, attachments, video embeds, team bios, and interactive pricing configurator
+- Proposal lifecycle — full status workflow from Draft → Pending Review → Sent → Viewed → Accepted/Declined/Expired with withdraw, revise, and counter-proposal support
+- Client acceptance — clients can review proposals via a branded public share link, accept with e-signature, decline with reason, or submit counter-proposals
+- Proposal-to-project/invoice conversion — convert accepted proposals to projects, invoices, or both with a single click
+- Proposal analytics — track view counts, unique viewers, average view duration, completion rate, device breakdown, and time-to-decision
+- Internal review workflow — submit proposals for team review before sending, with approve/reject feedback loop
+- Version history — track changes across proposal revisions with total difference comparison
+- Proposal templates — save and reuse proposal structures for consistent client communications
+
+### ✨ Improved
+- Proposals tab on organization detail page — view all proposals for a client with status, amount, and quick-create button
+- Proposal notifications — new 'Proposal activity' category in notification settings for sent, viewed, accepted, declined, and expired events
+
+### 🐛 Fixed
+- Fixed organization list not loading in create proposal modal — limit parameter exceeded backend maximum
+
+</Update>
+
+<Update label="2026-03-21" description="v8.4.0 — Keyboard Shortcuts, Command Palette & Smart Invoicing" tags={["Billing", "Tasks", "Email"]}>
+
+> Power-user productivity with ⌘K Command Palette and 20+ keyboard shortcuts, partial invoice payments, time-to-invoice generation, email-first guest checkout with inline login, Slack integration, intake form nudges, deferred task creation, and display preferences.
+
+### 🚀 New
+- ⌘K Command Palette — universal search across pages, tasks, projects, invoices, and settings with instant navigation
+- Keyboard shortcuts — J/K to navigate lists, X to complete tasks, E to edit, G→ for quick navigation, ⌘⇧N new task, ⌘D duplicate, ⌘\\ toggle sidebar
+- Shortcuts help overlay — press ? to see all available shortcuts for your role, with OS-aware modifier keys (⌘ on Mac, Ctrl+ on Windows)
+- Partial payments — accept and track multiple partial payments per invoice with running balance
+- Generate invoice from time entries — convert tracked project time into invoice line items
+- PM & Team Member invoice access — can create invoices and view only the ones they personally created
+- Timer controls in project header — Start, Pause, and Stop buttons directly on project pages with budget integration
+- Email-first guest checkout — enter email, get matched to existing account or continue as guest
+- Inline login on checkout — existing members can log in without leaving the checkout page, with seamless cart transfer
+- Intake form reminders — progressive nudges for pending submissions with in-page popup and dashboard alerts
+- Intake form submission tracking — see which buyers have completed their forms in the sales tracker
+- Slack integration — receive notifications in Slack channels with rich formatting
+- Auto-create messaging channel — optionally create a conversation channel when a service is purchased
+- Deferred task creation — enter a title before the task is saved (no more blank tasks)
+- Custom task status colors — pick colors for task statuses in the status manager
+- Configurable task list columns — choose which columns appear in task list view
+- Font size & UI density preferences — customize text size and interface spacing in Settings
+- Delete comments — agency owners and admins can delete task comments
+
+### ✨ Improved
+- Auto-assign project when creating tasks from the global Tasks page
+- Board vs. list view preference is now remembered across sessions
+- Shortcut badges on search bar and New Task button hint at available keyboard shortcuts
+- Confirmation dialog before deleting time entries
+- Agency user sidebar menu — Documentation, Help, and Logout grouped in a popover
+
+### 🐛 Fixed
+- Organization users now only see data belonging to their organization across dashboard, team, and onboarding
+- Buttons for invoicing, time tracking, and admin functions hidden from users without permission
+- Organization owners can now view invoices correctly
+- Chat @mention notifications now correctly trigger bell and email notifications
+- Improved email delivery reliability for batch notifications
+- Hourly unread message digest emails restored
+- Collapsed sidebar header now matches the page header height
+- Mobile bottom navigation no longer overlaps sidebars, modals, or drawers
+- Timer pause no longer resets the displayed time to zero
+- Fixed inline editing double-submit and Escape key issues
+- Improved file upload timeout handling and progress feedback
+- Organization name hidden on project cards for org users (redundant info)
+
+</Update>
+
 <Update label="2026-03-14" description="v8.3.0 — Performance Boost & Modular Architecture" tags={["Performance", "Billing", "Tasks"]}>
 
 > Server-side caching for branding and config data, composite database indexes for faster queries, ~300KB bundle reduction via dynamic imports, service query pagination, and modular component architecture across the organization, service, invoice, and dashboard pages.

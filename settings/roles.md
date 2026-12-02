@@ -5,99 +5,125 @@ description: "Configure team roles and permissions, enforce security policies, a
 
 ## Integrations
 
-Manage your connected services under **Settings → Agency → Integrations**. The integrations hub shows cards for each available integration with a live connection status indicator.
+Manage your connected services under **Settings › Integrations**. Each integration shows whether it is connected or enabled. Members without permission to manage settings can still see which integrations are available.
 
-### Stripe Connect
+| Integration | What It Does |
+|-------------|--------------|
+| **Stripe** | Accept payments for invoices, services and subscriptions |
+| **Slack** | Send workspace notifications to your Slack channels |
+| **Gmail & email** | Turn emails into tasks and tickets from Gmail or by forwarding, with privacy controls |
+| **QuickBooks Online / Xero** | Send invoices, payments and credit notes to your accounting software |
+| **AI Connector** | Connect Claude, Cursor and other AI assistants (see [AI Connector](./ai-connector)) |
+
+### Stripe
 
 <Steps>
-<Step title="Navigate to Stripe integration" icon="settings">
-Go to **Settings → Agency → Integrations → Stripe**
+<Step title="Open the Stripe integration" icon="settings">
+Go to **Settings › Integrations › Stripe**.
 </Step>
-<Step title="Start Stripe onboarding" icon="credit-card">
-Click **"Connect Stripe"** to start the Stripe onboarding flow
+<Step title="Connect your account" icon="credit-card">
+Click **Connect with Stripe** and connect a new or existing Stripe account.
 </Step>
-<Step title="Complete setup" icon="check-circle">
-Complete Stripe's onboarding to enable payouts
+<Step title="Complete verification" icon="check-circle">
+Finish Stripe's onboarding. The page then shows your account, onboarding status and whether payouts are enabled.
 </Step>
 </Steps>
 
-Once connected, clients can pay invoices via Stripe, and service purchases use the checkout flow.
+Once connected, clients can pay invoices through Stripe, and recurring billing and one-time charges use your Stripe account. Use **Open Stripe Dashboard** to manage the account itself, or **Disconnect** to remove it.
 
 ### Slack
 
-Send notifications to a Slack channel:
+1. Go to **Settings › Integrations › Slack**.
+2. Enter your **Default Webhook URL** (a Slack incoming webhook). All notifications go here unless you route them elsewhere.
+3. Choose your **Notification Categories**.
+4. Optionally add **Channel Routing** to send specific categories to their own channels, and turn on **Slack Digests**: a **Daily Digest** and a **Weekly KPI Summary**, delivered at the hour (UTC) you choose.
+5. Click **Test** to send a test message, then save. You can test the draft webhook before saving.
 
-1. Go to **Settings → Agency → Integrations → Slack**
-2. Enter your Slack **Incoming Webhook URL**
-3. Choose which notification categories to send to Slack
+<Callout kind="info">
+Posting to one Slack channel is included on every plan. Channel routing and digests need Pro or higher (including every lifetime tier).
+</Callout>
 
 > **See also:** [Notifications](../notifications/integrations#slack-integration) for more on Slack notifications
 
-### Gmail & Email Capture
+### Gmail & Email
 
-Turn client emails into workspace tasks, tickets, and CRM logs:
-
-1. Go to **Settings → Agency → Integrations → Gmail & Email Capture**
-2. Enable the **Gmail Add-on** and retrieve your agency's dedicated **inbound capture addresses**
-3. Configure **support mailbox forwarding** and privacy redaction settings
+Turn client emails into workspace tasks and tickets from Gmail, or by forwarding to your workspace's capture addresses, with privacy controls. Client users see this page as **Send requests by email**.
 
 > **See also:** [Email & Gmail Integration](../email-integration) for full setup instructions
+
+### Accounting (QuickBooks Online & Xero)
+
+Connect your QuickBooks Online company or Xero organization to send invoices, payments and credit notes automatically. Nothing is pulled back, and nothing in your accounting software is overwritten unless you ask. Owners and admins connect and disconnect; disconnecting stops sending but leaves what was already sent in place.
+
+{/* VERIFY: whether both connections are available to every workspace now (QuickBooks card can read "isn't available yet") */}
 
 ---
 
 ## Roles & Permissions
 
-Manage roles under **Settings → Agency → Roles & Permissions**.
+Manage roles under **Settings › Agency › Roles & Permissions**. The page has two groups: **Agency Roles** for your staff and **Organization Roles** for client contacts.
 
-- View all built-in and custom roles
-- Create new custom roles with specific permission sets
-- Edit permissions for existing custom roles
-- See how many team members are assigned to each role
+- See every system and custom role, with its number of permissions and its **Assigned Members**
+- Create custom roles with **Create Role**, and search permissions while you edit
+- System role names can't be changed; create a custom role if you need a different name
+- The **Agency Owner** role is read-only
 
 ### Agency Roles
 
-Built-in agency roles: **Owner**, **Admin**, **Project Manager**, **Team Member**, and **Accountant**. Custom roles can be created on Pro plans and above.
+Built-in agency roles: **Agency Owner**, **Admin**, **Accountant**, **Project Manager** and **Agency Member**.
 
-### Client Portal Roles
+| Plan | Custom Roles |
+|------|--------------|
+| Free | — |
+| Pro / Lifetime tier 1 | 5 |
+| Enterprise / Lifetime tiers 2–5 | Unlimited |
 
-Client contacts with portal access are assigned one of three roles:
+### Organization (Client Portal) Roles
+
+Client contacts with portal access get one of these roles:
 
 | Role | Access Level |
 |------|-------------|
-| **Organization Owner** | Full client portal access — projects, tasks, invoices, services, reports, and member management |
-| **Organization Admin** | Projects, tasks, invoices, documents — no member management |
-| **Organization Member** | Project work only — tasks, comments, statuses. No financial access |
+| **Organization Owner** | Projects, tasks, files, invoices, proposals, tickets, messaging and reports, plus managing the organization's own members |
+| **Organization Admin** | Same as Organization Owner, but can only view the organization's members |
+| **Organization Member** | Project work: tasks, files, comments, messaging, proposals and tickets. No invoices |
 
-Agency staff assign portal roles when adding contacts or via the role dropdown on the Contacts tab.
+Custom client roles hold client portal permissions only, so only those are listed when you edit one.
 
-> **See also:** [Team](../team) for detailed role descriptions and permissions · [Clients](../clients/overview#portal-access) for portal access setup
+> **See also:** [Team](../team) for detailed role descriptions, seats and permissions · [Clients](../clients/overview#portal-access) for portal access setup
+
+### View As
+
+On Enterprise (and lifetime tiers 2–5), the workspace owner can **view as** a team member or a client to see the workspace exactly as they see it. It is read-only: every change is refused while you view as someone, and opening their conversations doesn't mark anything as read for them.
+
+{/* VERIFY: exact place of the "View as" button (team member page and client contact page) */}
 
 ---
 
 ## Security Policies
 
-Agency-wide security settings under **Settings → Agency → Security**:
+Agency-wide security settings under **Settings › Agency › Security** (Enterprise and lifetime tiers 2–5):
 
 | Policy | Description |
 |--------|-------------|
-| **Require 2FA** | Force all team members to enable two-factor authentication |
-| **Session Idle Timeout** | Auto-logout after a period of inactivity (up to 24 hours) |
-| **Maximum Session Lifetime** | Force re-login after a maximum period (up to 30 days) |
-| **Re-Authentication for Sensitive Actions** | Require password re-entry for account deletion, MFA changes |
-| **Email Domain Allowlist** | Restrict team invites to specific email domains |
+| **Enforce Two-Factor Authentication** | Everyone in the workspace, including client portal users, must set up 2FA |
+| **Idle Timeout** | Sign out after a period of inactivity (up to 24 hours) |
+| **Max Session Lifetime** | Require a new sign-in after a set period (up to 30 days) |
+| **Re-Authentication** | Ask for the password again before sensitive actions |
+| **Email Domain Restrictions** | Only allow team invites to specific email domains |
 
-> **See also:** [Security](../security/overview) for full security details
+> **See also:** [Security Policies](../security/policies) for full details
 
 ---
 
 ## Audit Log
 
-View a log of actions in your workspace under **Settings → Agency → Audit Log**.
+View a log of security and administrative events in your workspace under **Settings › Agency › Audit Log**. The audit log is included on Pro and higher.
 
-- Filter by action type, actor, or date range
-- See what changed (field-level diff), who made the change, and when
-- Paginated results (25 entries per page)
+- Filter by event type (every event your log holds can be filtered on)
+- See the event, who did it, the details (including which fields changed) and when
+- 25 entries per page
 
-**Role-based scoping**: Agency Owners and Admins see all audit log entries. Other roles (Project Managers, Team Members, Accountants, and client users) only see their own entries.
+Members who can manage agency settings see the whole workspace's log.
 
 ---

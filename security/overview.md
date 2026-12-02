@@ -3,7 +3,7 @@ title: "Security Basics"
 description: "Learn about data encryption, two-factor authentication setup, and session management."
 ---
 
-Eidoncore is built with security at every layer. This guide covers the security features available to you and your team.
+EidonCore is built with security at every layer. This guide covers the security features available to you and your team.
 
 ---
 
@@ -11,18 +11,23 @@ Eidoncore is built with security at every layer. This guide covers the security 
 
 ### Encryption at Rest
 
-All sensitive data is encrypted before being stored:
+Sensitive data is protected before it is stored:
 
 | Data | Protection |
 |------|-----------|
-| **SMTP passwords** | AES-256-GCM encryption |
-| **2FA secrets** | AES-256-GCM encryption |
-| **Passwords** | bcrypt hashing (not reversible) |
-| **Recovery codes** | bcrypt hashing |
+| **Passwords** | Stored only as a one-way hash (they can't be read back) |
+| **2FA recovery codes** | Stored only as a one-way hash |
+| **2FA secrets, mail server passwords and connected-app tokens** | Encrypted |
+
+Data exports never include passwords, 2FA secrets, recovery codes, sessions or tokens.
 
 ### Encryption in Transit
 
-All connections use **HTTPS/TLS** — data is encrypted between your browser and the platform at all times.
+All connections use **HTTPS/TLS**, including [custom domains](../settings/branding#custom-domains), so data is encrypted between your browser and the platform at all times.
+
+### Your Password Is Per Workspace
+
+If you belong to more than one workspace with the same email address, each workspace has its **own password and its own 2FA**. Changing or resetting your password in one workspace doesn't change it anywhere else.
 
 ---
 
@@ -34,19 +39,19 @@ Add an extra layer of security to your account using an authenticator app.
 
 <Steps>
 <Step title="Open security settings" icon="settings">
-Go to **Settings → Account → Security**
+Go to **Settings › Account › Security**.
 </Step>
 <Step title="Enable 2FA" icon="shield">
-Click **"Enable Two-Factor Authentication"**
+Click **Enable Two-Factor Authentication**.
 </Step>
 <Step title="Scan the QR code" icon="smartphone">
-Scan the QR code with your authenticator app (Google Authenticator, Authy, 1Password, etc.)
+Scan the QR code with your authenticator app (Google Authenticator, Authy, 1Password, etc.), or enter the key shown manually.
 </Step>
 <Step title="Verify" icon="check-circle">
-Enter the 6-digit verification code
+Enter the 6-digit code from your app **and your password for this workspace**, then click **Verify & Enable**.
 </Step>
 <Step title="Save recovery codes" icon="key">
-Save your **8 recovery codes** — store these somewhere safe
+Save your **8 recovery codes** somewhere safe. They are shown only once.
 </Step>
 </Steps>
 
@@ -54,31 +59,37 @@ Save your **8 recovery codes** — store these somewhere safe
 graph LR
     A["Security Settings"] --> B["Enable 2FA"]
     B --> C["Scan QR Code"]
-    C --> D["Enter 6-digit Code"]
+    C --> D["Enter Code + Password"]
     D --> E["Save Recovery Codes"]
     E --> F["✅ 2FA Active"]
 ```
 
+Turning on 2FA signs out your other sessions.
+
 ### Using 2FA
 
-After setup, you'll be asked for a 6-digit code from your authenticator app each time you log in.
+After setup, you'll be asked for a 6-digit code from your authenticator app each time you sign in. Each code works only once.
+
+### Too Many Wrong Codes
+
+After **10 wrong codes within 24 hours**, authenticator codes are refused for a while and you get a security alert. You can still sign in with a **recovery code**. Signing in successfully clears the count.
 
 ### Recovery Codes
 
-If you lose access to your authenticator app, use one of your 8 recovery codes to log in. Each code can only be used once. You can regenerate new codes from security settings (requires recent password verification).
+If you lose access to your authenticator app, sign in with one of your recovery codes. Each code can be used only once. To get a new set, click **Regenerate Backup Codes** in **Settings › Account › Security**; you may be asked to confirm your password first, and your previous codes stop working.
 
 ### Disabling 2FA
 
-Disable 2FA in Settings → Account → Security. You'll need to enter your password and a verification code.
+Disable 2FA in **Settings › Account › Security**. You'll need to enter your password and a verification code.
 
 ### Agency-Wide 2FA
 
-Agency owners can **require all team members** to enable 2FA:
+On Enterprise (and lifetime tiers 2–5), owners can **require everyone**, including client portal users, to use 2FA:
 
-1. Go to **Settings → Agency → Security**
-2. Enable **"Require Two-Factor Authentication"**
+1. Go to **Settings › Agency › Security**
+2. Turn on **Enforce Two-Factor Authentication**
 
-Team members without 2FA will be prompted to set it up.
+People without 2FA are asked to set it up before they can continue. The page lists each member's 2FA status.
 
 > Note: You must have 2FA enabled yourself before requiring it for others.
 
@@ -88,34 +99,66 @@ Team members without 2FA will be prompted to set it up.
 
 ### Viewing Active Sessions
 
-Under **Settings → Account → Security → Active Sessions**, you can see:
+Under **Settings › Account › Security › Active Sessions**, you can see the browsers signed in to this workspace in the last few hours:
 
 | Information | What It Shows |
 |------------|--------------|
-| **Device** | Device type (desktop, mobile, tablet) |
-| **Browser** | Which browser is being used |
-| **Operating System** | OS information |
-| **Location** | IP-based city and country |
+| **Device** | Desktop, mobile or tablet |
+| **Browser** and **Operating System** | Which browser and system are being used |
+| **Created** | When the session started |
 | **Last Active** | When the session was last used |
 
-### Revoking Sessions
+Your current session is marked **This device**.
 
-- **Revoke a single session** — End a specific login session on another device
-- **Revoke all other sessions** — End all sessions except the one you're currently using
+### Signing Out Sessions
 
-This is useful if you suspect unauthorized access or have logged in on a shared device.
+| Action | What It Does |
+|--------|-------------|
+| **Sign out** | Ends one session |
+| **Sign out others** | Ends every session except this one, **including the phone app** |
+| **Sign out all** | Ends every session, including this one and the phone app |
+
+The phone app is signed out within a few seconds. This is useful if you suspect unauthorized access or signed in on a shared device.
 
 ### Session Timeouts
 
-Sessions automatically expire after **4 hours** of inactivity. Agency owners can configure additional policies:
+Sessions end after **4 hours** of inactivity by default. On Enterprise, owners can set stricter policies:
 
 <Callout kind="info" collapsed="true" title="Configurable Timeout Policies">
 
-| Policy | Description |
-|--------|-------------|
-| **Idle Timeout** | Auto-logout after a period of inactivity (up to 24 hours) |
-| **Maximum Session Lifetime** | Force re-login after a maximum period (up to 30 days) |
+| Policy | Options |
+|--------|---------|
+| **Idle Timeout** | No timeout, 30 minutes, 1, 2, 8 or 24 hours |
+| **Max Session Lifetime** | No limit, 24 hours, 3, 7, 14 or 30 days |
+
+See [Security Policies](./policies).
 
 </Callout>
+
+---
+
+## Password Resets
+
+Use **Forgot password** on the sign-in page to get a reset link by email. The link works for **1 hour** and resets your password **for that workspace only**.
+
+When you reset your password:
+
+- You're signed out everywhere in that workspace: browsers, the phone app, connected AI tools and add-ons
+- A security alert is sent to you, so you'll know if someone else reset it
+- A sign-in lockout from too many wrong passwords is lifted
+
+---
+
+## Security Alerts
+
+You always get a security alert when any of the following happens. Security alerts can't be turned off in your notification preferences.
+
+- Your password is changed or reset
+- 2FA is turned on or off
+- Authenticator codes are refused after too many wrong codes
+- Someone signs in from a new device while you have other active sessions
+- A phone app session is ended because its sign-in was reused
+
+If you didn't do it, change your password and sign out your other sessions straight away.
 
 ---

@@ -1,146 +1,169 @@
 ---
-title: "Services Overview"
-description: "Build a service catalog with project-based services and digital products, manage categories, templates, and access control."
+title: "Offerings Overview"
+description: "One workspace for everything you sell: services and digital products, plan families, your store, cart links, sales and the client's Offerings page."
 ---
 
-Build a service catalog for your agency, assign services to clients, and let clients purchase directly through an integrated cart and checkout experience. Eidoncore supports two types of offerings: **project-based services** (collaborative workspaces) and **digital products** (downloadable deliverables).
+**Offerings** is where you build and sell everything your agency offers. Services and digital products live in one workspace, you edit them in the **Offering Studio**, and clients buy them from your branded store, from a cart link you send, through a proposal, or when your team assigns them.
+
 <Columns cols="2">
-<Card title="Service Builder" icon="wrench" href="/services/builder">
-Create services with content, task templates, and intake forms
+<Card title="Offering Studio" icon="wrench" href="/services/builder">
+Create, edit and publish offerings with a live preview
 </Card>
 <Card title="Pricing & Quotas" icon="calculator" href="/services/pricing">
-Pricing models, hours/credits tracking, and quota management
+Five pricing models, allowances, top-ups and renewals
 </Card>
-<Card title="Client Catalog" icon="shopping-bag" href="/services/catalog">
-Catalog, cart & checkout, and service assignments
+<Card title="Families & Add-ons" icon="layers" href="/services/families">
+Tiers and billing periods sold as one plan, add-ons and plan changes
+</Card>
+<Card title="Store & Checkout" icon="shopping-bag" href="/services/catalog">
+Your storefront, cart and checkout, cart links and the client's Offerings page
+</Card>
+<Card title="Sales & Quote Requests" icon="trending-up" href="/services/sales">
+Every order, quote request and unfinished checkout in one place
 </Card>
 </Columns>
 
 ---
 
-## Fulfillment Types
+## The Offerings Menu
 
-Every offering in your catalog is one of two types:
+The **Offerings** menu in the sidebar holds four pages:
 
-| Type | Sidebar Location | Delivery | Use Case |
-|------|-----------------|----------|----------|
-| **Services** (Project-Based) | Offerings --> Services | Creates a collaborative project workspace | Retainers, custom work, consulting |
-| **Digital Products** | Offerings --> Products | Downloadable files + delivery instructions | Templates, design assets, guides, toolkits |
+| Page | What it's for |
+|------|---------------|
+| **All offerings** | The workspace: every service and product you sell |
+| **Sales** | Orders, quote requests and abandoned checkouts. See [Sales & Quote Requests](/services/sales) |
+| **Cart links** | Ready-made carts you share with a client. See [Cart links](/services/catalog#cart-links) |
+| **Storefront** | Your store's look, sections, contact details and quote settings. See [Storefront settings](/services/catalog#storefront-settings) |
 
-Both types are created through the same multi-step **Service Builder** and share pricing models, categories, and catalog features. The fulfillment type is selected at creation and **cannot be changed** after the offering is created.
+Team members who can view offerings but can't create or edit them see the store the way clients see it (the catalog view) instead of the workspace, and don't get Cart links or Storefront.
+
+---
+
+## The Offerings Workspace
+
+**All offerings** is one list of everything you sell. The overview strip at the top shows monthly recurring revenue (for people with financial access), active and past-due subscriptions, new sales in the last 30 days, store conversion, and how many offerings need attention.
+
+### Presets, Layouts and Filters
+
+| Control | Options |
+|---------|---------|
+| **Presets** | All, Services, Products, Drafts, Needs attention, Archived |
+| **Layouts** | **Table**, **Cards**, **Store order** (drag sections and offerings into the order clients see, and star up to 6 featured offerings) and **Families** |
+| **Filters** | Category, billing (one-time or recurring), visibility, price model, sort |
+| **Saved views** | Save the preset, search, filters, sort and layout. The workspace owner can share a view or make it the default |
+
+The table shows each offering's type, price, state, active clients, views and conversion over 30 days, and its **page score** from the Studio's publish checks. Money columns (MRR, sales) appear only for people with financial access.
+
+**Needs attention** flags offerings with failing publish checks, unpublished draft changes, a page score under 60, reviews waiting for approval, or a live cart link holding an offering that can no longer be sold.
+
+### Creating and Bulk Actions
+
+**+ New** creates a **service**. Its menu also offers **New product**, **Draft with AI**, **Duplicate…** and **From a starter template** (see [Quick create](/services/builder#quick-create)). Select several offerings to publish, unpublish, change visibility or category, or archive them in one step.
+
+**Duplicate** makes a private draft copy with the same page and pricing. Clients, reviews, store figures, project templates and a digital product's file stay with the original.
+
+<Callout kind="tip">
+**Ask AI** is on every Offerings page, with suggested questions such as "Which offerings underperform?" and "Who should upgrade?". AI answers and drafts words; it never sets a price or publishes an offering for you.
+</Callout>
+
+---
+
+## Services and Digital Products
+
+Every offering is one of two types, chosen when you create it. The type **cannot be changed** afterwards.
+
+| Type | Delivery | Use Case |
+|------|----------|----------|
+| **Service** | Can create a project and a messaging channel when it's bought | Retainers, custom work, consulting |
+| **Digital product** | A file to download, delivery instructions, or something you hand over yourself | Templates, design assets, guides, licences |
+
+Both types share the Studio, pricing, categories, the store and the cart. Digital products **never open a project**, even when they're sold through a proposal.
 
 ---
 
 ## Digital Products
 
-Digital products are offerings delivered as files or instructions rather than collaborative projects.
-
-### Creating a Digital Product
-
-Navigate to **Products** (under Offerings in the sidebar) and click **"New Digital Product"**. The builder is the same as for services, with an additional **Digital Delivery** section on Step 2:
+In the Studio's **Delivery** section, a product has:
 
 | Field | Description |
 |-------|-------------|
-| **Delivery File URL** | The download URL for the product file |
-| **Delivery Instructions** | Instructions shown to the buyer after purchase |
-| **Requires Manual Fulfillment** | If enabled, the agency must manually mark the product as delivered |
+| **Delivery file** | Upload a file, pick one from your existing files, or paste an external link |
+| **Delivery instructions** | Shown to the buyer with the download |
+| **Requires manual fulfillment** | For something you deliver yourself, such as a custom licence key. The order shows **Delivery pending** until you mark it delivered in [Sales](/services/sales#the-order-drawer) |
 
-### Products Listing
+### Licence Keys and Files for One Purchase
 
-The Products page shows all digital products in a grid layout with cover images, pricing, and category labels. Use category filter pills and search to find products quickly.
+Besides the product's own file, you can give a single purchase its own files and licence keys from the client's record: **Organizations › (client) › Commercial › Products & services**. Licence keys are stored encrypted, and the client sees them masked on their service page with **Show** and **Copy**. Adding keys or files needs permission to edit offerings.
 
-### Sales Tracker
+### What Clients See
 
-Track all digital product sales in one place via **Products --> Sales Tracker**:
+Purchases appear on the client portal's **Offerings** page, grouped as **Products** and **Services**. A product's page has a **Downloads** section with the delivery instructions, **Download file**, any files you added for that purchase ("Your files") and its licence keys. See [The client's Offerings page](/services/catalog#the-clients-offerings-page).
 
-- **Stats cards** at the top showing Monthly Recurring Revenue, Total Revenue, Active Sales, and Churn
-- **Filter by status** — All, Active, Pending, or Cancelled (with counts)
-- **Search** by product name or client company
-- **Sortable table** with 7 columns (Product, Client, Price, Type, Status, Fulfillment, Date) — click any column header to toggle A-Z / Z-A sorting
+### Download Protection
 
-Click any row to open the **Sale Detail Panel** (slide-out drawer) where you can:
-
-| Section | What You Can Do |
-|---------|----------------|
-| **Status** | Change to Active, Pending, Cancelled, Paused, or Expired |
-| **Fulfillment** | Mark as Delivered or Pending |
-| **Dates** | Set start date and end date |
-| **Recurring Settings** | Set next renewal date, toggle auto-renew, view billing interval |
-| **Notes** | Add internal notes about this sale |
-| **Intake Form** | View linked intake form name and submission status |
-| **Timeline** | See created, started, and cancelled dates |
-
-### Digital Assets (Client View)
-
-Clients who purchase digital products see a **Digital Assets** page in their sidebar. This page shows all their purchased digital products in a table with:
-
-- Product name with delivery instructions preview
-- Status, billing type, and price
-- Purchase date and next renewal date (for recurring products)
-
-Clicking a row opens a detail panel where clients can:
-
-- **Download** the product file (if fulfilled and a delivery URL exists)
-- **Submit an intake form** (if the product has one assigned)
-- **Cancel a recurring subscription** — with a reason selection (6 predefined options + custom text)
-- View delivery instructions, timeline, and cancellation details
-
-### File Security
-
-Digital product downloads are protected with:
-
-- **Authentication** — Only verified purchasers can download
-- **Rate limiting** — 10 downloads per hour per user
-- **Signed URLs** — Temporary download links that expire after 60 minutes
-- **Fulfillment check** — Files are only served when the product is marked as Delivered
-- **Virus scanning** — All uploaded files are scanned before being made available
-
----
-
-## Service Templates
-
-For more complex project scaffolding, create **Service Templates** that define:
-
-- A **default project name** for auto-created projects
-- **Pre-configured tasks** (title, description, status, priority, sort order)
-- **Pre-configured milestones** (name, sort order)
-- An optional **SLA configuration**
-
-Multiple templates can exist for a single service — the user picks one at assignment time.
+- Only the buying organization can download, and only while the purchase gives access. A product waiting for delivery, cancelled, past due, or whose invoice was refunded can't be downloaded. Access follows what is paid, so it returns when the client pays again.
+- Up to **20 downloads per hour** per person, through short-lived download links.
+- Uploaded delivery files are checked for viruses before they're stored, so buyers never wait for a scan, and an infected file is never handed out.
 
 ---
 
 ## Categories
 
-Organize your service catalog with **categories**:
-
-- Each category has a name, slug, description, and color badge
-- Filter services by category in the catalog
-- Deleting a category doesn't delete the services in it — they simply become uncategorized
+Group offerings into **categories** (name, description and colour). Categories become the sections of your store unless you choose sections yourself in Storefront settings. Deleting a category doesn't delete its offerings; they become uncategorized. Create categories from the Studio's **Basics** section (**+ New category**) or from **Filters › Manage categories** in the workspace.
 
 ---
 
-## Default Assignees
+## Project Templates and Default Team
 
-Set **default team members** on a service who will be automatically assigned as project members when the service is assigned or purchased by a client. This ensures the right people are on every project from day one.
+For services that create a project, the Studio's **Delivery** section sets:
+
+- **Project templates**: one or more templates (tasks, milestones and settings) used to set up the project. When you assign the service, you pick a template or use the defaults.
+- **Default team**: team members added to the project whenever a client buys or is assigned the service.
+- **Create a project on purchase** and **Open a messaging channel on purchase** (both on by default).
 
 ---
 
-## Service Access Control
+## Offering Detail Page
 
-Control which agency staff members can view or manage each service:
+Click an offering to open its record page. The header shows its type, state, pricing model and price, with **Ask AI**, **View in store**, **Edit** (opens the Studio), **Share** (copy the store link, create a cart link, or copy embed code) and **Assign to client**.
 
-- By default, services follow your role permission settings
-- Users with the **View All Services** permission can see all services
-- For users without that permission, add **per-service access rules**:
+| Tab | What it shows |
+|-----|---------------|
+| **Overview** | Subscribers, MRR, sales and conversion, the store funnel (views → cart → checkout → purchase), revenue charts, cancellations, page score and next renewals |
+| **Customers** | Every client holding it; each row opens a drawer with balances, top-ups, plan changes and upgrade signals |
+| **Page** | A preview of the live store page |
+| **Delivery** | Project templates, plus the default team, intake form and delivery settings |
+| **Reviews** | Approve or reject reviews and post a public reply |
+| **Access** | Per-person access rules (below) |
+| **Activity** | Everything that happened to this offering |
+
+---
+
+## Access Control
+
+Creating and editing offerings needs the **Create** and **Edit services** permissions, held by default by the **Agency Owner** and **Admin**. Other staff with **View services** get the catalog view.
+
+Members without **View All Services** see only the offerings an access rule gives them. Add rules on the offering's **Access** tab:
 
 | Access Level | What It Grants |
 |-------------|----------------|
-| **Can View** | See the service in listings |
-| **Can Edit** | Modify the service details |
-| **Can Assign** | Assign the service to clients |
-<Callout kind="tip">
-This is useful for large teams where certain services should only be visible to specific team members.
-</Callout>
+| **Can View** | See the offering in lists |
+| **Can Edit** | Change it in the Studio |
+| **Can Assign** | Assign it to clients and put it in cart links |
 
-> **See also:** [Team](../team) for role-based permissions · [Projects](../projects) for auto-created project details · [Invoicing](../invoicing/overview) for service-linked billing
+---
+
+## Plans
+
+You can create, publish and assign offerings on every plan, up to your plan's limits:
+
+| Plan | Services | Digital products |
+|------|:--------:|:----------------:|
+| **Free** | 3 | 100 |
+| **Pro** | 30 | 1,000 |
+| **Enterprise** | Unlimited | Unlimited |
+
+Archived offerings don't count toward the limit. The **store** itself (public visibility, families and add-ons, Storefront settings, Sales, quote requests, cart links, and adding catalog offerings to proposals) is part of **Pro** and **Enterprise**. On a plan without it, those parts show a lock with an upgrade prompt. **Settings › Plan** shows your plan's exact numbers. {/* VERIFY: the table uses the default plan values in code; confirm they match the live plans */}
+
+> **See also:** [Team](../team) for role-based permissions · [Projects](../projects) for auto-created projects · [Invoicing](../invoicing/overview) for service-linked billing · [Intake Forms](../intake-forms) for onboarding forms

@@ -1,157 +1,144 @@
 ---
 title: "Integrations & Extras"
-description: "Set up Slack integration, escalation rules, changelog alerts, and platform-level emails."
----
-
-## Escalation
-
-Certain events escalate in severity over time:
-
-### Invoice Escalation
-- Due in 3 days → Risk notification
-- Day 1 overdue → Risk notification 
-- Day 7 overdue → Upgraded to **Critical**
-- Day 30 overdue → Critical with optional Slack alert
-
-```mermaid
-graph LR
-    A["Due in 3 days"] -->|Risk| B["Day 1 Overdue"]
-    B -->|Risk| C["Day 7 Overdue"]
-    C -->|Critical| D["Day 30 Overdue"]
-    D -->|Critical + Slack| E[Final Alert]
-```
-
-### Project Delay Escalation
-- Days 1-6 past deadline → Risk notification
-- Day 7+ past deadline → Upgraded to **Critical**
-
-### Client Health Escalation
-- Healthy → At Risk → Risk notification
-- At Risk → Churn Risk → Upgraded to **Critical**
-
+description: "Set up Slack notifications and digests, browser push, the installable app, release-note notices, and other platform emails."
 ---
 
 ## Slack Integration
 
-Send notifications to Slack channels via incoming webhooks. Slack notifications are delivered in addition to bell and email notifications — keeping your team informed without leaving Slack.
+Send notifications to Slack channels through incoming webhooks. Slack notifications arrive in addition to your inbox and email notifications, so your team stays informed without leaving Slack.
 
 ### Basic Setup
 
 <Steps>
 <Step title="Get a webhook URL" icon="link">
-Create an incoming webhook in your Slack workspace (via Slack's app directory)
+Create an incoming webhook in your Slack workspace (from Slack's app directory)
 </Step>
-<Step title="Configure in settings" icon="settings">
-Go to **Settings → Agency → Integrations → Slack** and paste your webhook URL
+<Step title="Add it in EidonCore" icon="settings">
+Go to **Settings › Integrations › Slack** and paste it into **Default Webhook URL** on the **Slack Integration** card
 </Step>
 <Step title="Choose categories" icon="toggle-left">
-Enable which notification categories should be sent to Slack
+Under **Notification Categories**, pick which categories go to Slack. If you pick none, every category is sent
 </Step>
-<Step title="Test" icon="zap">
-Click **"Send Test"** to verify your webhook is working
+<Step title="Save and test" icon="zap">
+Save, then use the **Test** button to send a test message. The card shows each step — draft, saved, tested — so you can see where you are. Use **Disconnect** to stop sending to Slack
 </Step>
 </Steps>
 
 ### Notification Format
 
-Slack notifications use **Block Kit** formatting with:
+Each Slack message shows:
 
-- **Priority-colored sidebar** — Red (critical), Orange (important), Blue (standard), Grey (info)
-- **Emoji prefix** — 🚨 Critical, ⚠️ Important, 🔔 Standard, 📋 Info
-- **Deep link button** — "View in EidonCore" links directly to the relevant page
+- **A priority-colored sidebar** — red (critical), orange (risk), blue (action required), grey (informational)
+- **An emoji prefix** — 🚨 critical, ⚠️ risk, 🔔 action required, 📋 informational
+- **An Open button** that links straight to the item in EidonCore
 
-### Multi-Channel Routing (Pro+)
+Chat messages from direct messages, group messages and private channels are never posted to Slack.
 
-Route different notification categories to different Slack channels. For example:
+### Channel Routing (Pro+)
 
-- Invoice notifications → `#finance` channel
-- Task assignments → `#dev-team` channel
-- Client messages → `#client-comms` channel
+Use **Add Channel Route** to send different categories to different Slack channels. For example:
 
-Categories without a specific channel mapping fall back to your default webhook.
+- Invoice notifications → `#finance`
+- Task assignments → `#dev-team`
+- Client messages → `#client-comms`
 
-### Available Categories (27)
+Categories without a route go to your default webhook.
 
-| Area | Categories |
-|------|------------|
-| **Tasks** | Task assigned, status changed, comment mention, time tracking |
-| **Projects** | Lifecycle, milestone completed, membership, delays, deadlines, budget alerts, docs |
-| **Invoices** | Created, paid, overdue, viewed, payment failed, recurring generated |
-| **CRM** | Client message, health changed, follow-up reminder, contract expiring |
-| **Team** | Team updates |
-| **Automations** | Failed, service purchased, service cancelled |
-| **Platform** | Plan updates, bug report updates |
+### Available Categories (32)
 
-### Executive Digests (Pro+)
+| Group | Categories |
+|-------|------------|
+| **Tasks** | Task Assigned, Task Status Changed, Mentions & Comments, Time Tracking |
+| **Projects** | Project Lifecycle, Milestones, Project Members, Project Delayed, Deadline Approaching, Budget Alerts, Project Documents |
+| **Invoices & Payments** | Invoice Created, Invoice Paid, Invoice Overdue, Invoice Viewed, Payment Failed, Recurring Invoice |
+| **CRM & Clients** | Client Messages, Client Health, Follow-up Reminders, Contracts Expiring |
+| **Team** | Team Updates |
+| **Automations & Services** | Automation Failed, Service Purchased, Service Cancelled |
+| **Platform** | Plan Updates, Bug Reports, Integrations |
+| **Proposals** | Proposal Activity |
+| **Approvals & Reports** | Approvals, Client Reports |
+| **Tickets** | Ticket Activity |
 
-Receive automated summary reports in Slack:
+### Slack Digests (Pro+)
 
-| Digest | Frequency | What It Includes |
+Receive summary reports in Slack:
+
+| Digest | Frequency | What it includes |
 |--------|-----------|-----------------|
-| **Daily** | Every morning | Revenue today, outstanding amount, overdue invoices, active projects (off-track count), overdue tasks, team load |
-| **Weekly KPI** | Monday morning | Weekly revenue, collection rate, task completion %, overdue invoices, off-track projects |
+| **Daily Digest** | Every day | Revenue collected today, outstanding amount, overdue invoices, off-track projects, overdue tasks, team load |
+| **Weekly KPI Summary** | Mondays | Weekly revenue, collection rate, task completion, overdue invoices, off-track projects |
 
-Configure digests in **Settings → Agency → Integrations → Slack** under the Digests section.
+Turn digests on under **Slack Digests** in **Settings › Integrations › Slack** and choose the **Delivery Hour (UTC)**.
 
 ### Automation Action
 
-The automation engine supports **Send Slack Message** as an action type. When an automation trigger fires, it can send a custom Slack message to your configured channel — with support for variable substitution in the title and message body.
+Automations can use **Send Slack Message** as an action. When the automation runs, it sends your message to Slack, with variables filled in the title and body.
 
 <Callout kind="info">
-**Plan availability:** Basic Slack webhook integration is available on all plans. Multi-channel routing and executive digests require a **Pro** plan or higher.
+**Plan availability:** The basic Slack webhook works on all plans. Channel routing and Slack digests need a **Pro** plan or higher.
 </Callout>
 
-> **See also:** [Automations](../automations) for automation triggers and actions · [Settings](../settings/roles#integrations) for Slack setup
+To protect your workspace, each workspace can send up to 200 Slack notifications an hour. Your inbox is never capped.
+
+> **See also:** [Automations](../automations) for automation triggers and actions · [Settings](../settings/roles#integrations) for Slack setup · [Notification Basics](./overview#escalation) for how alerts escalate
 
 ---
 
-## Changelog Notifications
+## Browser Push Notifications
 
-When a new platform version is released, you'll see a changelog notification in your bell. These are informational and can be dismissed — they won't reappear after 7 days.
+Push notifications reach you even when EidonCore isn't open in a tab:
+
+1. Go to **Settings › Notifications**
+2. Turn on **Push Notifications** and allow notifications when your browser asks
+3. Notifications then appear as your system's own notifications, with **Done** and **Snooze 1 hour** buttons
+
+If you blocked notifications earlier, enable them in your browser settings first. Push works alongside your inbox — it doesn't replace it. Each workspace can send up to 1,000 push notifications an hour.
+
+On iPhone and iPad, push notifications only work in the installed app (see below).
+
+### Installable App
+
+EidonCore can be installed on desktop and mobile for an app-like experience. The installed app uses your agency's name and icon.
+
+- **Desktop** — use your browser's **Install app** option in the address bar
+- **Android** — use the install banner, or **Add to Home Screen** from the browser menu
+- **iPhone and iPad** — in Safari, tap **Share › Add to Home Screen**
+
+The installed app:
+
+- Shows your unread count as a badge on its icon
+- Supports push notifications (when turned on)
+- Opens full-screen, without the browser's address bar
+- On Android, appears in the share menu so you can turn something you share into a task or ticket
+
+The installed app needs a connection to make changes. When you're offline, a banner tells you so.
+
+For the phone app, see [Mobile](../mobile).
 
 ---
 
-## Platform Emails (Non-Bell)
+## Release Notes in Your Inbox
 
-Some emails are sent outside the notification bell system:
+When a new EidonCore version is released, team members see a notice about it in their inbox for 7 days. Clear it with **Done** or **Clear all**. In a white-labelled workspace, only the owner sees these notices. Client contacts never see them.
 
-| Email | When It's Sent |
+---
+
+## Platform Emails
+
+Some emails are sent outside the notification inbox:
+
+| Email | When it's sent |
 |-------|---------------|
-| **Welcome Email** | When you register a new agency |
-| **Password Reset** | When you request a password reset |
-| **Invitation Email** | When you're invited to join a workspace |
+| **Welcome email** | When you register a new agency |
+| **Password reset** | When you request a password reset |
+| **Invitation email** | When you're invited to join a workspace |
 
-These are direct emails and don't appear in the notification panel.
+These don't appear in your inbox.
 
-### Hourly Chat Digest
+### Daily Chat Digest
 
-If you've been away from the platform for more than 10 minutes, an **hourly chat digest** email summarizes any unread messages across your channels. This runs in addition to your regular notification digest settings.
+If you have unread chat messages, a **daily chat digest** email summarizes them. You get it at most once a day, in addition to your regular notification digest.
 
----
+> **See also:** [Messaging](../messaging) for conversations and per-conversation notification levels
 
-## Push Notifications
-
-Enable browser push notifications to receive real-time alerts even when the platform tab is in the background:
-
-1. Click the **bell icon** in the top navigation
-2. Allow browser push notification permissions when prompted
-3. Push notifications will appear as native system notifications
-
-Push notifications work alongside in-app bell notifications — they're not a replacement. Both can be enabled simultaneously.
-
-### PWA Install
-
-The platform can be installed as a **Progressive Web App (PWA)** on desktop and mobile for a native app experience:
-
-- **Desktop** — Use your browser's "Install App" option (appears in the address bar)
-- **Mobile** — Use "Add to Home Screen" from your browser's menu
-
-The installed PWA supports:
-- Offline caching for recently viewed pages
-- Background sync for pending actions
-- Push notifications (when enabled)
-- Full-screen mode without browser chrome
-
-> **See also:** [Messaging](../messaging) for full messaging and notification details
-
-> **See also:** [Settings](../settings/overview#notification-preferences) for configuring your notification preferences
+> **See also:** [Configuration](./config) for your notification preferences

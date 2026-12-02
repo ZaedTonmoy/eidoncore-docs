@@ -1,233 +1,214 @@
 ---
 title: "Dashboard"
-description: "Mission Control architecture: Executive Mission Control, Staff My Day, and Client Portal with Command Band, Subsystem Status Board, calibrated flight displays, and live telemetry."
+description: "Mission Control for the agency, My Day for your own work, and Home for your clients: live status, revenue and MRR breakdowns, delivery health, and what needs attention."
 ---
 
-Your dashboard is the operational epicenter of your workspace, built on the **Mission Ops** framework. It dynamically adapts to your effective role and permissions, delivering an information-dense, real-time command deck tailored to executive oversight, personal execution, or client transparency.
+Your dashboard is the live operations board for your workspace. It adapts to your role and permissions: a full agency view for owners and finance, a personal view for people doing the work, and a clear project view for your clients.
 
 ---
 
-## Architecture & Role Routing
+## Which Dashboard You See
 
-When you navigate to `/dashboard`, the system evaluates your **effective permissions** (including impersonation state) to present the optimal flight deck:
-
-| Effective Viewer | Default Dashboard | Key Experience |
-|------------------|-------------------|----------------|
-| **Client / Organization User** | **Client Organization Portal** | Transparent delivery progress, project milestones, next delivery countdown, team notes, and account standing. |
-| **Agency Owner** *(outside impersonation)* | **Executive Mission Control** | High-level agency vitals, Subsystem Status Board, revenue primary flight displays (PFDs), cash flow, master caution, and delivery throughput. |
-| **Staff with Reports & Invoices Access** | **Executive Mission Control** | Full financial consoles, receivables aging, revenue projections, and operational status board. |
-| **Staff with Reports Access** *(no Tasks access)* | **Executive Mission Control** | High-level reporting consoles without personal task execution decks. |
-| **Other Staff & Project Managers** | **Staff My Day** | Personal mission flight deck: prime objective, 7-day launch window, searchable assignment queue, and work-in-motion companion column. |
+| Who | Dashboard | What it's for |
+|-----|-----------|---------------|
+| **Clients** | **Home** | Their projects, what needs them, updates from your team and their account |
+| **Agency Owner** | **Mission Control** | The whole agency: money, delivery, clients, support and automation |
+| **Staff with access to reports and invoices** | **Mission Control** | The same, including financial consoles |
+| **Staff with access to reports but not tasks** | **Mission Control** | Agency overview without a personal task view |
+| **Everyone else, including Project Managers** | **My Day** | Your own tasks, projects and deadlines |
 
 <Callout kind="info">
-**Project Manager Override**: Project Managers land on **Staff My Day** by default to focus on active execution. Staff with non-financial reporting access can switch to the management deck anytime by clicking **"Management Overview"** (`/dashboard?view=management`), with a seamless **"My Day"** link to return.
+Project Managers with access to reports can open **Management overview** from My Day, and return with **My Day**. When you use **View as** to see the workspace as someone else, the dashboard shows what that person would see.
 </Callout>
 
 ---
 
-## 1. Executive Dashboard (Mission Control)
+## 1. Mission Control
 
-Available to Owners, Admins, and financial leaders, **Executive Mission Control** is a dark, compact command deck designed to surface health, velocity, and anomalies across five operational subsystems.
+Mission Control is a compact, live command deck that shows the health of the agency at a glance and points you to anything that needs attention.
 
-```mermaid
-graph TD
-    A["Command Band (OpsBand)"] --> B["Identity & Master Status Line"]
-    A --> C["Mission Clock & Window"]
-    A --> D["Subsystem Status Board (5 Cells)"]
-    D --> E["FINANCE"]
-    D --> F["DELIVERY"]
-    D --> G["CLIENTS"]
-    D --> H["SUPPORT"]
-    D --> I["AUTOMATION"]
-    J["Console Sections"] --> K["FIN: Revenue PFDs & Cash Flow"]
-    J --> L["SYS: Master Caution & Instruments"]
-    J --> M["DLV: Flight Plan & Sprint Throughput"]
-    J --> N["CRW: Team Capacity & Workload"]
-    J --> O["COM: Support Comms & CRM Pipeline"]
-    J --> P["LOG: Real-Time Mission Activity Log"]
-```
+### The Top Band
 
-### The Command Band
-
-The top command band (`OpsBand density="compact"`) provides an immediate pulse of your entire organization:
-
-- **Identity**: Executive workspace eyebrow with agency brand name, Mission Control title, and a time-aware greeting (*Good morning*, *Good afternoon*, or *Good evening*).
-- **Master Status Line**: Monospace status summary reflecting overall system posture:
-  - `ALL SYSTEMS NOMINAL` when every active subsystem is healthy.
-  - Anomaly count when issues occur (e.g., `1 CRITICAL · 2 CAUTION · 0 OFFLINE`).
-  - Real-time timestamp tracking data freshness (`as of HH:MM`) and session state updates (`changed HH:MM`).
-- **Tools & Sync**: `OpsLive` synchronization pill displaying live status, background syncing, or cached snapshots; Motion toggle button to pause non-essential animations; and instant navigation to **My Day**.
-- **Mission Clock**: Dual-readout chronometer displaying local time with time-zone offset and coordinated universal time (UTC).
-- **Mission Window**: Active period badge with calendar date range and an elapsed day-progress strip (e.g., `Day 18 of 30`) for bounded reporting windows.
-- **Reporting Period Filter**: Filter metrics across `This Month` (default), `Last Month`, `Last 30 Days`, `This Quarter`, `This Year`, `Lifetime`, or `Custom Range`.
+- **Greeting**: the **Executive Workspace** eyebrow (or **Delivery overview** for people without financial access), the **Mission Control** title and a greeting for the time of day.
+- **Status line**: **All systems nominal** when everything is healthy, or a count such as `1 critical · 2 caution · 1 offline`, with when it was last checked or changed.
+- **Tools**: a live sync indicator, a **Motion** toggle to calm animations, and a link to **My Day**.
+- **Mission clock**: your local time and UTC.
+- **Mission window**: the reporting period with a progress strip (e.g., `Day 12 of 30`).
 
 ### Subsystem Status Board
 
-A five-cell live telemetry board continuously monitors core agency infrastructure. Each cell displays primary readings, a mini-trend sparkline, and the most critical active alert:
+Five cells summarise the agency. You only see the cells your role has access to.
 
-| Subsystem Cell | Visibility Rule | Primary Readings | Mini-Trend Sparkline | Alert Attribution |
-|----------------|-----------------|------------------|----------------------|-------------------|
-| **FINANCE** | Financial viewers | Revenue this period (with % change) and Outstanding/Overdue balance | 6-month monthly revenue trajectory | Most severe overdue invoice or draft invoice review count |
-| **DELIVERY** | Projects/Tasks view | Active projects (with period delta) and tasks due this week | 14-day daily task completion throughput | Count of at-risk or off-track projects |
-| **CLIENTS** | Organizations/Proposals view | Active client organizations (with period delta) or proposals awaiting decision | CRM stage distribution ramp (Lead → Active) | Count of expiring contracts or pending client proposals |
-| **SUPPORT** | Tickets view & active data | Open support tickets | Daily ticket volume: opened (above line) vs. resolved (below line) | Active SLA breaches or critical ticket cautions |
-| **AUTOMATION** | All viewers | Failing automations count | Operational basis | Failed webhook or automation trigger alerts |
+| Cell | What it shows |
+|------|---------------|
+| **FINANCE** | Revenue this period and outstanding or overdue balances |
+| **DELIVERY** | Active projects, tasks due and projects at risk |
+| **CLIENTS** | Active client organizations, proposals and contracts |
+| **SUPPORT** | Open tickets and SLA cautions |
+| **AUTOMATION** | Failing automations |
 
-#### Subsystem Health States
+Each cell shows one of four states: **NOMINAL**, **CAUTION**, **CRITICAL** or **OFFLINE** (no data right now).
 
-Cells dynamically calculate operational health based on live data leases and alert severity:
-- **NOMINAL** (Green): All metrics operating within normal parameters.
-- **CAUTION** (Amber): Warning-level alerts present (stale tasks, upcoming contract expirations, draft invoices pending).
-- **CRITICAL** (Red): Action required immediately (overdue invoices, failing subscription renewals, SLA breaches, off-track projects).
-- **OFFLINE** (Gray): Data feed unavailable, background synchronization paused, or alert leases expired.
+### Views and Reporting Period
+
+The toolbar switches between three views:
+
+- **Overview**: every console below.
+- **Delivery**: projects, work and team.
+- **Activity**: the full mission log, with filters by subsystem.
+
+Choose a reporting period (**This Month** by default, **Last Month**, **Last 30 Days**, **This Quarter**, **This Year**, **Lifetime** or **Custom**), and use **Refresh** to update now.
 
 ---
 
-## Executive Instruments & Financial Consoles
+## Consoles
 
-Below the command band, modular console panels group in-depth instruments by functional subsystem code:
+### FIN · Money
 
-### FIN · Financial Console
-
-Gated strictly to users with financial permissions:
+Shown to people with financial access.
 
 <Columns cols="2">
 <Card title="PFD 1 · Total Revenue" icon="dollar-sign">
-Primary flight display featuring period revenue, comparison against prior period, pacing bar with dashed trajectory, month-end projected total, transaction count, average deal size, and breakdown by source (Invoices, Subscriptions, Catalog Checkouts, Wallet Top-ups).
+Revenue for the period compared with the previous one. For a bounded period, a **Projection** estimates where you'll land at the current pace once a few days have passed.
 </Card>
 <Card title="PFD 2 · Monthly Recurring Revenue" icon="refresh-cw">
-MRR ring composition displaying monthly, quarterly, and annual subscription streams, Annual Recurring Revenue (ARR = MRR × 12), stream share distribution, and **Renewal Watch** displaying the next 3 auto-renewing charges.
+MRR from your subscriptions, ARR (MRR × 12) and **Renewal watch** for the next three renewals.
 </Card>
-<Card title="FIN 3 · Receivables & Aging" icon="clock">
-Comprehensive breakdown of outstanding and overdue receivables with an aging share strip (Due soon, Due later, Past terms, and 1–15, 16–30, 31–60, 60+ days overdue bands).
+<Card title="FIN 3 · Receivables" icon="clock">
+Outstanding and overdue balances, with aging from due soon to well overdue.
 </Card>
-<Card title="FIN 4 · Cash Flow Trajectory" icon="trending-up">
-6-month historical cash flow chart combining actual collections with current-period projections.
-</Card>
-</Columns>
-
-#### Financial Breakdown Modals
-
-Clicking any headline reading or primary display opens an interactive breakdown modal:
-1. **Total Revenue Modal**: Filterable list of all payments, client sources, transaction timestamps, and payment gateway references.
-2. **MRR Breakdown Modal**: Active subscription streams, tier distributions, renewal intervals, and churn risk indicators.
-3. **Outstanding Invoices Modal**: Unpaid invoices grouped by due date, client name, and days until due.
-4. **Overdue Invoices Modal**: Delinquent accounts ranked by age, with 1-click reminders and escalation actions.
-
-### SYS · Master Caution & Instruments
-
-- **Master Caution Panel**: Consolidated attention queue surfacing high-priority warnings from all subsystems.
-- **AI Operational Health Pulse**: Strategic AI diagnostics analyzing cross-workspace velocity, client health trends, and operational risks.
-- **Attention Queue Controls**: 1-click navigation to resolve issues or snooze warnings for 24 hours.
-
-### DLV · Delivery & Flight Plan
-
-- **Flight Plan**: Portfolio progress bar across all active projects.
-- **Work in Motion**: Milestone completion tracking, task velocity, and sprint throughput.
-- **Automated Project Health Scoring**:
-  - **On Track** (Green): Progress on pace, milestones healthy.
-  - **At Risk** (Amber): >20% tasks overdue or deadline within 7 days with <50% completion.
-  - **Off Track** (Red): >40% tasks overdue or passed project deadline.
-
-### CRW · Crew Load & Capacity
-
-- **Team Workload Matrix**: Distribution of active tasks across team members.
-- **Overload Protection**: Highlights team members exceeding standard workload baselines (benchmark: 10 active tasks).
-- **Unassigned Queue**: Flags unassigned tasks requiring project manager attention.
-
-### COM · Communications & Pipeline
-
-- **Support Comms**: Ticket resolution queue, response velocity, and SLA compliance metrics.
-- **Client Pipeline**: Proposals awaiting client decision, contract renewals, and lead progression.
-
-### LOG · Mission Activity Log
-
-A real-time workspace event stream recording task updates, file uploads, invoice dispatches, payment completions, and client sign-offs, with subsystem filter toggles (`FIN`, `DLV`, `CRW`, `COM`, `SYS`).
-
----
-
-## 2. Team Member Dashboard (Staff My Day)
-
-Designed for individual contributors and project managers, **Staff My Day** transforms the dashboard into an execution cockpit focused on immediate priorities:
-
-<Columns cols="2">
-<Card title="Prime Objective" icon="target">
-Prominent hero card highlighting your highest-priority active task, due date, project badge, and 1-click timer launcher.
-</Card>
-<Card title="7-Day Launch Window" icon="calendar">
-Chronological day-by-day strip displaying upcoming deadlines, scheduled milestones, and ticket assignments for the next 7 days.
-</Card>
-<Card title="Searchable Work Queue" icon="list">
-Grouped assignment list (To Do, In Progress, In Review) with instant search, priority badges, and quick status advance actions.
-</Card>
-<Card title="Work-in-Motion Companion" icon="activity">
-Sidebar column tracking your active timer, recently completed items, assigned support tickets, and unread team notifications.
+<Card title="FIN 4 · Cash Flow" icon="trending-up">
+Six months of invoiced against collected.
 </Card>
 </Columns>
 
+#### Breakdowns
+
+Click a reading to open its breakdown:
+
+- **Revenue**: every payment in the period, with tabs for **All**, **Invoices**, **Renewals**, **Checkouts** and **Top-ups**, and search.
+- **MRR**: each subscription with its **Last** and **Next renewal**, and flags for **Past due**, overdue renewals and **No Auto-Renew**.
+- **Outstanding** and **Overdue**: unpaid invoices grouped by how long they've been due.
+
+### SYS · Cautions & Instruments
+
+- **Master caution**: everything that needs attention, from all subsystems. Open an item to deal with it, or hide it for 24 hours. **View all** and **Show hidden** bring back the full list.
+- **Gauges** from 0 to 100: balance not past due, projects on track and proposal acceptance.
+
+### DLV · Delivery
+
+- **Flight plan**: your active projects, each **On track**, **At risk** or **Off track**, with a schedule and risk timeline. Health comes from each project's own health, the same one shown on the project.
+- **Work in motion**: tasks in **To Do**, **In Progress** and **In Review**.
+
+### CRW · Crew & Throughput
+
+Team hours as a heat grid (for financial viewers on plans with advanced reports), or open-task load per person, plus how much work the team completes.
+
+### COM · Clients & Support
+
+Support queue health and your client pipeline by CRM stage.
+
+### LOG · Mission Log
+
+Recent events across the workspace. **Open activity view** shows the full log with subsystem filters.
+
 ---
 
-## 3. Client Dashboard (Organization User Portal)
+## Alerts
 
-Client contacts (Organization Owners, Admins, and Members) access a clean, branded portal view focused on deliverables, approvals, and collaboration:
-
-- **Mission Status Band**: High-level overview displaying overall project completion percentage, active project count, and a countdown timer to your next major delivery date.
-- **Project Workspace Navigator**: Dropdown switcher to select between active projects, displaying milestone roadmap progress, deliverables pending review, and completed phases.
-- **Actionable Next Steps**: Clear cards outlining deliverables awaiting client review or approval, open file requests, and unsigned proposals.
-- **Team Notes & Agenda**: Announcements and upcoming meeting agendas published by your agency account team.
-- **Account & Financial Standing**: Permitted client users (Organization Owners/Admins) view billed totals, outstanding balances, paid invoices, and 1-click Stripe payment links.
-
----
-
-## Real-Time Alerts & Notification Engine
-
-Real-time alert banners evaluate workspace rules continuously, surfacing actionable notifications:
+Alerts appear in Mission Control's master caution and refresh every minute. You can hide any alert for 24 hours.
 
 <Tabs>
-<Tab title="Critical Alerts" icon="alert-circle">
+<Tab title="Critical" icon="alert-circle">
 
-| Alert Type | Underlying Trigger | Recommended Action |
-|------------|-------------------|--------------------|
-| **Overdue Invoices** | Invoice remains unpaid past due date | Send payment reminder or open overdue breakdown |
-| **Critical Projects** | Project health drops to Off Track | Open project workspace to reallocate resources |
-| **Failing Subscriptions** | Auto-renewal payment attempt fails | Update client payment method via Stripe link |
-| **Failed Automations** | Automation rule errors during execution | Inspect execution log in `/automations` |
-| **SLA Breaches** | Support ticket exceeds maximum response or resolution SLA | Immediate triage in `/tickets` |
+| Alert | When it appears |
+|-------|-----------------|
+| **Overdue invoices** | An invoice is unpaid past its due date |
+| **Critical projects** | A project is off track |
+| **Failed automations** | An automation failed when it ran |
+| **Past-due subscriptions** | A subscription renewal hasn't been paid |
 
 </Tab>
-<Tab title="Caution Alerts" icon="alert-triangle">
+<Tab title="Caution" icon="alert-triangle">
 
-| Alert Type | Underlying Trigger | Recommended Action |
-|------------|-------------------|--------------------|
-| **Stale Tasks** | Task in progress without updates for >3 days | Check in with assignee in task comments |
-| **Expiring Contracts** | Client service agreement ends within 30 days | Initiate proposal renewal or contact client |
-| **Draft Invoices Pending** | Recurring billing cycle generated unbilled drafts | Review and issue drafts in `/invoices` |
-| **Unassigned Tasks** | More than 5 active tasks lack an assigned owner | Assign team members in `/tasks` |
+| Alert | When it appears |
+|-------|-----------------|
+| **Stale overdue tasks** | Tasks have been overdue for between 3 and 30 days |
+| **Expiring contracts** | A client contract ends within 30 days |
+
+</Tab>
+<Tab title="Info" icon="info">
+
+| Alert | When it appears |
+|-------|-----------------|
+| **Inactive clients** | A client has gone quiet |
+| **Unassigned tasks** | More than 5 open tasks have no assignee |
+| **Proposals awaiting response** | Sent proposals haven't had a decision |
 
 </Tab>
 </Tabs>
 
 ---
 
-## Motivational Quote & Personalization
+## 2. My Day
 
-Every morning, the dashboard header presents an inspiring quote curated from a library of 345 classic and modern perspectives on leadership, craft, problem-solving, and perseverance. The quote rotates automatically every 24 hours based on calendar date.
+My Day puts your own work first.
+
+<Columns cols="2">
+<Card title="Your next task" icon="target">
+The task to work on now, with **Open task**, and a status board for **Due today**, **Overdue**, **Next 7 days**, **Completed** and **Hours**.
+</Card>
+<Card title="7-day launch window" icon="calendar">
+A day-by-day strip of your upcoming deadlines.
+</Card>
+<Card title="Your queue" icon="list">
+Your assigned work with **All**, **Today**, **Overdue** and **In review** filters and search.
+</Card>
+<Card title="Projects & tickets" icon="activity">
+Your project cards, work in motion, assigned tickets with SLA countdowns, recent completions and unread updates.
+</Card>
+</Columns>
+
+- **Updates due** reminds people who post client updates which projects are due one.
+- The **Morning digest** card sums up what **Needs you today**, what changed **Since yesterday**, and upcoming renewals.
+
+---
+
+## 3. Client Home
+
+Clients (Organization Owners, Admins and Members) see Home, branded with your agency:
+
+- **Top band**: their company, a greeting and a one-line summary (things that need them, projects in progress, next delivery), with **Message your team** and **Request support**.
+- **At a glance**: overall progress, a countdown to the next delivery and active projects.
+- **A note from your team**, if you've written a welcome message.
+- **Needs you**: approvals, uploads, payments, replies and forms, overdue first. When there's nothing, they see **You're all caught up**.
+- **My projects**: up to four projects with the next milestone, health from your latest shared update, and tasks done per week.
+- **Updates from your agency**: shared project updates and their notifications.
+- **Summary column**: their team (account manager and project lead, with **Message**), services, billing (for people with financial access), what's coming up, the latest report and announcements.
+
+Milestones are celebrated when they're reached.
+
+> **See also:** [Client Portal](./client-portal/overview) for everything clients can do
 
 ---
 
 ## Related Guides
 
 <Columns cols="2">
-<Card title="Onboarding Guide" icon="compass" href="/onboarding">
-Explore the 4 unified onboarding surfaces, setup checklist, and interactive tours.
+<Card title="Onboarding" icon="compass" href="/onboarding">
+The welcome dialog, Getting started guide and guided tours.
 </Card>
-<Card title="Reports & Analytics" icon="bar-chart-2" href="/reports">
-Deep-dive into agency-wide profitability, utilization, and client growth reports.
+<Card title="Reports" icon="bar-chart" href="/reports">
+Profitability, utilization and client growth reports.
 </Card>
-<Card title="Billing Hub" icon="credit-card" href="/invoicing/analytics#billing-hub">
-Manage centralized cash flow, recurring revenue, and subscription health.
+<Card title="Billing Hub" icon="credit-card" href="/invoicing/analytics">
+Cash flow, recurring revenue and subscription health.
 </Card>
 <Card title="AI Copilot" icon="sparkles" href="/ai-copilot">
-Leverage AI strategic briefings, operational pulse diagnostics, and 1-click workspace actions.
+Ask about your workspace and take confirmed actions.
 </Card>
 </Columns>
+
+<Callout kind="tip">
+Dashboard charts are keyboard-friendly: each chart is one tab stop, and you can move through its data with the arrow keys. See [Keyboard Shortcuts](./keyboard-shortcuts).
+</Callout>

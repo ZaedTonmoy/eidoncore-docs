@@ -1,9 +1,9 @@
 ---
 title: "File Management"
-description: "Upload, organize, and manage files across projects and tasks with drag-and-drop, filtering, and plan-based storage limits."
+description: "Upload, organize, and manage files across projects and tasks, with virus scanning, public links, and plan-based storage limits."
 ---
 
-Upload, organize, and manage files across your agency workspace. Files can be attached to projects, tasks, or stored in the agency-wide file browser.
+Upload, organize, and manage files across your agency workspace. Files can be attached to projects, tasks, tickets and offerings, or stored in the agency-wide file browser.
 
 ---
 
@@ -11,128 +11,147 @@ Upload, organize, and manage files across your agency workspace. Files can be at
 
 ### How to Upload
 
-Files can be uploaded in several places:
-
 | Location | How |
 |----------|-----|
-| **Projects → Files tab** | Drag and drop or click to browse |
+| **Projects → Files tab** | Drag and drop or click to browse (up to 20 files at once) |
 | **Task Drawer → Attachments** | Drag and drop or click to browse |
-| **Agency Files page** | Drag and drop to the files page |
+| **Agency Files page** | Drag and drop onto the page |
 | **Branding settings** | Logos, favicons, and signatures |
-| **Invoice signatures** | Signature images |
-
-All uploads use a simple **drag-and-drop** interface — you can also click the upload area to browse your files.
+| **Offerings** | Gallery images and product files |
 
 ### Supported Files
 
-File types are validated on upload — only safe, common file types are accepted:
+Only safe, common file types are accepted:
 
-- **Images**: JPG, PNG, GIF, SVG, WebP
-- **Documents**: PDF, DOC, DOCX, TXT
-- **Spreadsheets**: XLS, XLSX, CSV
-- **Archives**: ZIP
-- **Media**: MP4, MP3, WAV, WebM
+- **Images**: JPG, PNG, GIF, WebP, SVG, BMP, ICO
+- **Documents**: PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX, TXT, CSV
+- **Archives**: ZIP, RAR, GZ
+- **Video**: MP4, WebM, MOV
+- **Audio**: MP3, WAV, OGG
 
 <Callout kind="alert">
-Files that don't match an allowed MIME type are rejected on upload. Rename or re-export the file in a supported format.
+Files of any other type are rejected on upload. Re-export the file in a supported format.
 </Callout>
 
 ```mermaid
 graph LR
     A["Upload File"] --> B{"Valid Type?"}
-    B -->|Yes| C{"Under Size Limit?"}
+    B -->|Yes| C{"Under Size and Storage Limit?"}
     B -->|No| D["❌ Rejected"]
-    C -->|Yes| E["✅ Stored"]
+    C -->|Yes| E["Virus scan"]
     C -->|No| D
+    E -->|Clean| F["✅ Available"]
+    E -->|Infected| G["❌ Removed"]
 ```
 
 ### Size Limits
 
-- **Maximum file size**: 10 MB per file
-- **Branding images** (logos, favicons): Up to **5 MB**
-- **Message attachments**: Varies by plan (see [Messaging](./messaging#file-attachments))
+| Plan | Largest file |
+|------|:------------:|
+| **Free** | 5 MB |
+| **Pro** | 10 MB |
+| **Enterprise** | 10 MB |
 
-> Total storage is limited by your plan. See [Settings](./settings/billing#plans--billing) for storage limits per plan.
+- **Branding and offering gallery images**: up to **5 MB**
+- **Message attachments**: see [Messaging](/messaging#file-attachments)
+
+---
+
+## Virus Scanning
+
+New uploads are checked for viruses.
+
+- **Clients see a file only once it's confirmed clean.** Until then, they see that it's being checked. Your team and the person who uploaded it can see it straight away.
+- If a check takes unusually long, the file is released after about a day and is still scanned.
+- **Infected files are removed**, and the uploader and the workspace owners are notified.
+- Public images, product files and chat attachments are scanned before they're stored.
+
+Your plan includes a monthly allowance of file scans, shown in **Settings › Plan**.
+
+---
+
+## Public File Links
+
+Some files need a permanent public link, for example a logo in an email or an attachment in a public proposal. A published copy keeps working even if the original file, or the proposal it came from, is deleted.
+
+| Who | What they can publish |
+|-----|-----------------------|
+| Members with **Manage Files** | Any file |
+| Other team members | Pictures (logos, covers, images in text) and attachments on proposals they can edit |
+| Clients | Nothing |
 
 ---
 
 ## Agency Files Manager
 
-The **Files** page (`/files`, available under Tools in the sidebar) provides a centralized, agency-wide file management console.
+The **Files** page (`/files`, under **Tools** in the sidebar) is an agency-wide file console.
 
 ### Storage Quota & Stats Strip
 
-Four KPI metric tiles monitor organization-wide storage at a glance:
-
 | Tile | What It Shows |
 |------|--------------|
-| **Total Files** | Total file count across projects, tasks, tickets, and direct uploads |
-| **Documents** | Count of PDF, Word, and spreadsheet documents |
-| **Images** | Count of image files across the workspace |
-| **Storage Quota Bar** | Live usage vs. plan capacity (`usedMB / limitMB`) with a progress bar that shifts from brand accent to warning (>70%) and danger (>90%) |
+| **Total Files** | All files across projects, tasks, tickets, offerings and direct uploads |
+| **Images** | Image files across the workspace |
+| **Documents** | PDF, Word and spreadsheet documents |
+| **Storage Quota** | Usage against your plan, turning to a warning above 70% and red above 90% |
 
 ### View Modes & Lightbox
 
-Toggle between three viewing formats using the segmented view switcher:
-- **List View**: Compact rows displaying thumbnail, name, extension badge, context, size, upload date, and quick action icons.
-- **Detail View**: Medium preview cards with uploader identity and timestamps.
-- **Grid View**: Large visual thumbnail cards ideal for image galleries and creative assets.
+- **List View**: Compact rows with thumbnail, name, type, context, size and upload date
+- **Detail View**: Medium preview cards with uploader and dates
+- **Grid View**: Large thumbnails for images and creative assets
+
+Files load 200 at a time; click **Load more** for the rest. Sort by date, name, size or type.
 
 <Callout kind="tip">
-Clicking any image thumbnail opens a **full-resolution lightbox overlay**. Press `Escape` or click outside to dismiss.
+Clicking an image thumbnail opens a **full-size lightbox**. Press `Escape` or click outside to close it.
 </Callout>
 
 ### Virtual Folders
 
-Organize files with custom **Virtual Folders** in the left sidebar:
-- **Create Folders**: Add custom folders anytime to organize assets across multiple projects or clients.
-- **Move Files**: Select files and use the **"Move to Folder"** action in the fixed bottom bulk action bar.
-- **Rename & Delete**: Rename or delete folders without deleting the underlying files (files revert to root).
+- **Create Folders** to organize files across projects or clients
+- **Move Files**: select files and use **Move to Folder** in the bulk action bar
+- **Rename & Delete** folders without deleting the files in them
+- **Bulk delete** selected files
 
-### 420px File Details Panel
+### File Details Panel
 
-Clicking any file row opens a dedicated slide-out details panel:
-- **Inline Rename**: Click the filename in the header to edit it directly—saves on Enter or blur without altering storage keys.
-- **Context Breadcrumb**: Traces the file's lineage (e.g., `Client › Project › Task`, `Service › Offering`, or `Direct upload`).
-- **Activity & Telemetry**: Displays uploader name, total download count, last accessed timestamp, and file size.
-- **Direct Actions**: Download signed URL, toggle star pin/favorite, or permanently delete.
+Click a file to open its details:
 
-### Filter Dimensions & Search
+- **Rename** the file inline
+- **Context** — where the file lives, such as `Client › Project › Task` or `Direct upload`
+- **Activity** — uploader, download count, last accessed and size
+- **Actions** — Download, Pin, Delete
 
-The left sidebar provides multi-dimensional filtering:
+### Filters & Search
 
 | Filter | Options |
 |--------|---------|
-| **Source** | All, ⭐ Pinned, Project files, Task attachments, Ticket attachments, Offering files, Intake uploads, 📁 User folders |
-| **Type** | All, Images, PDFs, Documents, Spreadsheets, Archives |
-| **Client** | Filter files by client organization |
-
-Combine filters with instant name search to locate any asset across your agency in seconds.
+| **Source** | All, Pinned, Project files, Task attachments, Ticket attachments, Offering files, Intake uploads, Org documents, Direct uploads, your folders |
+| **Type** | All, Images, PDFs, Documents |
+| **Client** | Filter by client organization |
 
 ### Access & Permissions
 
-The Files console is restricted to the **Agency Owner** by default to maintain privacy across all client accounts. Project-level and task-level files remain accessible to team members with project access.
+The Files page is open to members with the **Manage Files** permission — the Owner and Admins by default, plus any custom role you give it to. Project and task files stay available to team members with access to that project.
 
 ---
 
 ## Project Files
 
-Files uploaded within a project are accessible in the project's **Files** tab:
+Files uploaded within a project are in the project's **Files** tab:
 
-- All project members can view and download files
-- **Pinned files** appear on the project overview page for quick access
-- When a file is uploaded, all project members (except the uploader) receive a notification
+- All project members can view and download them
+- **Pinned files** appear on the project overview
+- When a file is uploaded, the project's team members are notified. Clients are notified too when your team uploads a file shared with them.
 
-> **See also:** [Projects](./projects#project-files) for project file management
+> **See also:** [Projects](/projects) for project file management
 
 ---
 
 ## Task Attachments
 
-Attach files directly to tasks via the task drawer:
-
-- Files are stored both on the task and linked to the parent project
-- Accessible from the task drawer's attachments section
+Attach files to tasks from the task drawer. They're stored on the task and linked to its project.
 
 ---
 
@@ -144,8 +163,10 @@ Attach files directly to tasks via the task drawer:
 | **Pro** | 10 GB |
 | **Enterprise** | 100 GB |
 
-<Callout kind="info">
-When approaching your storage limit, consider archiving old files or upgrading your plan.
-</Callout>
+**What counts:** uploaded files, chat attachments, invoice documents and receipts, project documents, and written docs. **Stored email doesn't count** toward storage.
 
-> **See also:** [Settings](./settings/billing#plans--billing) for plan details and upgrading
+An upload that would go over your limit is refused, and the workspace owners are notified.
+
+{/* VERIFY: storage and largest-file values are the default plan values in code; confirm they match the live plans */}
+
+> **See also:** [Settings](/settings/billing#plans--billing) for plan details and upgrading

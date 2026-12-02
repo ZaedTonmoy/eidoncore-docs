@@ -1,196 +1,177 @@
 ---
 title: "Automations"
-description: "Automate workflows with event triggers, conditions, and actions for tasks, invoices, projects, and notifications — no coding required."
+description: "Automate workflows in the automation studio with event triggers, conditions, branches and actions for tasks, tickets, billing, projects and conversations — no coding required."
 ---
 
-Automate repetitive tasks and workflows in your agency. Set up rules that trigger automatically when specific events happen — no coding required.
+Automate repetitive tasks and workflows in your agency. Build workflows that run automatically when specific events happen — no coding required.
 
 ---
 
 ## How Automations Work
 
-Each automation follows a simple pattern:
+Each workflow follows a simple pattern:
 
-**When** something happens (trigger) → **If** conditions are met → **Then** do something (action)
+**When this happens** (trigger) → **Only continue if** (conditions) → **Then do this** (actions)
 
 ```mermaid
 graph LR
     A[Event Occurs] --> B{Conditions Met?}
-    B -->|Yes| C[Execute Actions]
+    B -->|Yes| C[Run Actions in Order]
     B -->|No| D[Skip]
-    C --> E[Log Result]
+    C --> E[Log the Run]
     D --> E
 ```
 
 For example:
-> *When a task status changes to "Done" → If the project is "Website Redesign" → Then send a notification to the project lead.*
+> *When a task is completed → only continue if it's in the "Website Redesign" project → then create a review task in the same project.*
 
 ---
 
-## Creating an Automation
+## The Automations Workspace
 
-Navigate to **Automations** in the sidebar and click **"New Automation"**.
+Go to **Automations** in the sidebar. The workspace has three views:
 
-The visual builder lets you configure:
+| View | What It Shows |
+|------|--------------|
+| **Workflows** | Every workflow with its status, steps and recent runs. Search, filter by status or module, and sort |
+| **Templates** | Ready-made recipes you can use as a starting point, such as "Give urgent tickets a fast lane" or "Welcome a new organization" |
+| **Run history** | Every run, step by step, with the event data and run details |
 
-<Steps>
-<Step title="Name your automation" icon="tag">
-Give your automation a descriptive name
-</Step>
-<Step title="Choose a trigger" icon="zap">
-Select what event starts it
-</Step>
-<Step title="Set conditions" icon="filter">
-Optionally narrow down when it runs
-</Step>
-<Step title="Define actions" icon="play">
-Configure what happens when it fires
-</Step>
-</Steps>
+From a workflow's menu you can **Open**, **Duplicate**, **Pause** or **Activate**, and **Delete** it (deleting also removes its run history).
 
-### Automation Status
+### Workflow Status
 
 | Status | Meaning |
 |--------|---------|
-| **Active** | Running and monitoring for trigger events |
-| **Paused** | Exists but won't fire until reactivated |
+| **Active** | Runs when a matching event occurs |
+| **Paused** | Exists but won't run until you activate it |
+| **Paused by plan** | Paused by the system because your plan no longer allows it. It can be activated again once it's eligible |
 
-Toggle automations on/off at any time without deleting them.
+---
+
+## Building a Workflow
+
+Click **Create workflow** to open the **Workflow studio**, or **Build with AI** to describe what should happen and get an editable draft.
+
+<Steps>
+<Step title="Name it" icon="tag">
+Give the workflow a name and, optionally, a description
+</Step>
+<Step title="Choose a trigger" icon="zap">
+Pick the event under **When this happens**, and narrow it with event filters (for example, a specific project or status)
+</Step>
+<Step title="Add conditions" icon="filter">
+Under **Only continue if**, add conditions and groups. Leave them empty to let every matching event continue
+</Step>
+<Step title="Add actions" icon="play">
+Under **Then do this**, add up to **20 actions**. Actions run in order, and a failed action stops the remaining steps. Use **If / else** to branch into **If true** and **Otherwise** paths
+</Step>
+<Step title="Test and save" icon="check-circle">
+Click **Test workflow** to try a sample event, then **Save workflow** and switch it **Live**
+</Step>
+</Steps>
+
+The studio shows the workflow as a canvas: select a step to configure it. A workflow can't be saved until every step is complete; the studio lists what still **Needs setup**.
+
+### Test Workflow
+
+**Test workflow** runs a preview against a sample event you can edit. It shows whether the trigger filters and conditions match, which branch would be taken, and what each action would do. **No actions run, no messages are sent and no records change.**
+
+### AI Drafts
+
+**AI draft** turns a plain description into a workflow. An AI draft always starts **paused**, so you can review its trigger, conditions and actions and test it before you activate it.
 
 ---
 
 ## Available Triggers
 
-EidonCore's automation engine monitors events across 10 distinct workspace domains:
+| Category | Triggers |
+|----------|---------|
+| **Tasks** | New task created, Task status changed, Task completed, Task assignee changed, Task priority changed, Task due date changed |
+| **Projects** | New project created, Project status changed, Project completed |
+| **Billing** | Invoice created, Invoice sent, Invoice viewed by the client, Invoice due soon, Invoice becomes overdue, Invoice partly paid, Invoice paid, Invoice voided, Invoice disputed, Payment failed, Client says they paid, Promised payment date passed, Refund issued, Credit note issued, Late fee applied |
+| **Organizations** | New client added, Client status changed, Deal value exceeds threshold, Client health changed to Churn Risk, Follow-up is overdue, Follow-up completed, Contract approaching expiry, Client inactive for 30+ days |
+| **Tickets** | Ticket created, Ticket status changed, Ticket assigned, Ticket resolved, Ticket SLA breached, Public ticket reply added, Internal ticket note added, Customer replied to a ticket, Team member replied to a ticket, Ticket priority changed, Ticket type changed, Ticket tags changed |
+| **Proposals** | Proposal sent to client, Proposal accepted by client, Proposal declined by client, Proposal expired |
+| **Email** | Email linked to a record, Email received on a capture address |
+| **Conversations** | Client sent a message, Client waiting too long, Team reacted to a message |
+| **Collaboration** | Comment added, Team member joined, Digital product purchased |
 
-| Category | Trigger | Fires When |
-|----------|---------|-----------|
-| **Tasks** | `task_created` | A new task is created |
-| | `task_status_changed` | A task moves to a new status |
-| | `task_completed` | A task is marked as Done |
-| **Invoices** | `invoice_created` | A new invoice is issued |
-| | `invoice_paid` | An invoice receives full payment |
-| | `invoice_overdue` | An invoice passes its due date (daily scan) |
-| **Projects** | `project_created` | A new project is created |
-| | `project_completed` | A project status changes to Completed |
-| **CRM & Clients** | `client_created` | A new client organization is added |
-| | `client_status_changed` | A client moves stages in your CRM pipeline |
-| | `deal_value_above` | Client expected value exceeds a configured threshold |
-| | `health_changed_to_churn_risk` | Health score drops into Churn Risk |
-| | `followup_overdue` | Scheduled CRM follow-up passes its due date |
-| | `contract_expiring_soon` | Client contract approaches expiry (e.g. 30 days left) |
-| | `client_inactive_30d` | No client activity recorded for 30 consecutive days |
-| **Tickets** | `ticket_created` | A client or staff member opens a support ticket |
-| | `ticket_status_changed` | Ticket moves status (e.g. to Waiting on Client) |
-| | `ticket_assigned` | Ticket assigned or reassigned to a team member |
-| | `ticket_resolved` | Ticket marked as Resolved |
-| | `ticket_sla_breached` | First response or resolution SLA target breached |
-| **Proposals** | `proposal_sent` | Proposal delivered to client contacts |
-| | `proposal_accepted` | Client digitally signs and accepts a proposal |
-| | `proposal_declined` | Client formally declines proposal |
-| | `proposal_expired` | Proposal validity deadline passes |
-| **Email** | `email_linked` | Inbound or Gmail add-on email converted to a record |
-| | `email_received` | Inbound email arrives at a support mailbox |
-| **Commerce** | `digital_product_purchased` | Successful payment for a digital product |
-| **Team & Chat** | `comment_added` | Comment or internal note posted |
-| | `member_joined` | New team member joins workspace |
+Scheduled triggers (such as overdue follow-ups, expiring contracts and inactive clients) are checked once a day.
 
 ---
 
 ## Conditions
 
-Conditions filter when your automation executes. Rules support nested boolean groups (**ALL**, **ANY**, and **NOT**):
+Conditions filter which events reach your actions. Group them with **All match**, **Any match** or **None match**, and nest groups for more complex logic.
 
-### Supported Operators
+| Comparison | Example |
+|----------|---------|
+| **is** / **is not** (optionally ignoring case) | Priority is Urgent |
+| **contains** / **does not contain**, **contains any of** / **contains all of** | Subject contains "Billing" |
+| **starts with** / **ends with** | Email ends with "@acme.com" |
+| **is one of** / **is not one of** | Type is one of Bug, Incident |
+| **greater than** / **at least** / **less than** / **at most** | Deal value at least 5000 |
+| **exists** / **is missing or empty** / **is not empty** | Assigned to is missing or empty |
 
-| Operator | What It Does | Example |
-|----------|-------------|---------|
-| `equals` / `not_equals` | Exact match on a field value | `priority equals URGENT` |
-| `contains` / `not_contains` | Substring match or array membership | `subject contains "Billing"` |
-| `starts_with` / `ends_with` | String prefix or suffix | `email ends_with "@acme.com"` |
-| `in` / `not_in` | Value exists inside a configured list | `type in [BUG, INCIDENT]` |
-| `gt` / `gte` / `lt` / `lte` | Numerical or ISO date comparison | `dealValue gte 5000` |
-| `exists` / `is_empty` | Field presence check | `assigneeId is_empty` |
+For ticket replies and comments, you can also **match reply or comment text** to continue only when the text contains a phrase.
 
 ---
 
 ## Available Actions
 
-Configure up to 20 sequential actions per automation rule:
-
-| Action | What It Does | Key Configuration |
-|--------|-------------|-------------------|
-| **Send Notification** | In-app bell notification (mandatory system tier) | Message, optional Title and Recipient |
-| **Send Email** | Branded email delivery to specified address | To, Subject, HTML Body |
-| **Create Task** | Generates a new task in a project | Title, Description, Project, Assignee, Priority |
-| **Update Task Status** | Moves the event task to a new status | Target Status |
-| **Update Project Status** | Updates the event project phase | Target Status |
-| **Create Comment** | Adds a comment or internal note to the record | Content, Internal Only flag |
-| **Log Activity** | Posts an entry to the workspace activity audit feed | Message |
-| **Send Slack** | Sends a Block Kit card to a Slack webhook | Webhook Target, Message |
-| **Create Ticket** | Opens a client support ticket | Organization, Subject, Priority, Type |
-| **Assign Ticket** | Assigns ticket to a specific team member | Target Assignee |
-| **Update Ticket Status** | Moves ticket status | Target Status |
-| **✨ AI Triage Ticket** | Runs AI sentiment analysis and auto-escalates urgent issues | Auto-Escalate flag, Diagnostic Note |
-| **Update Client Status** | Moves organization to a new CRM pipeline stage | Target Status |
-| **Create Follow-Up** | Schedules a CRM follow-up with due date | Title, Notes, Days from now, Assignee |
-
-### Dynamic Variables
-
-Action text fields support `{{variable}}` interpolation directly from the event payload:
-
-| Variable | Inserts |
+| Category | Actions |
 |----------|---------|
-| `{{title}}` / `{{subject}}` | Name of the task, project, or ticket |
-| `{{companyName}}` | Client organization name |
-| `{{priority}}` | Priority level (Low, Medium, High, Urgent, Critical) |
-| `{{status}}` | Current status label |
-| `{{invoiceNumber}}` | Invoice identifier (e.g. `INV-00104`) |
-| `{{fromEmail}}` | Inbound email sender address |
-| `{{assigneeName}}` | Assigned team member's full name |
+| **Tasks** | Create a task, Update task status, Assign a task, Update task priority, Set a task due date, Add a task tag |
+| **Tickets** | Create a ticket, Assign ticket, Update ticket status, Update ticket priority, Change ticket type, Add or remove a ticket tag, Add an internal ticket note, AI ticket triage & diagnostic note |
+| **Projects & Organizations** | Update project status, Update organization status, Schedule a follow-up, Complete a follow-up |
+| **Billing** | Draft a payment reminder for review, Send an approved payment reminder |
+| **Conversations** | Post in the conversation, Turn the message into a ticket |
+| **Communication** | Send notification, Send email, Send Slack message, Add a comment, Log activity |
+| **Flow** | If / else |
 
-Dot-notation is also supported (e.g. `{{client.name}}`, `{{project.budget}}`).
+Payment reminder drafts go to a review queue and are never sent automatically; the send action only uses wording that was approved.
+
+### Event Variables
+
+Action text fields can include data from the event. Use **Insert variable** next to a field to pick from the event's available data (for example the task or ticket title, organization name, priority or status).
 
 ---
 
-## Execution Logs
+## Automations Act With Their Author's Permissions
 
-Every automation run is recorded in the execution log:
+A workflow runs unattended, so it can only do what the person who created it can do:
+
+- **Saving**: you can't save a workflow with an action you aren't allowed to do yourself. The studio tells you which action
+- **Activating**: the author must still be an active member with those permissions
+- **Each run**: if the author has left or lost a permission a step needs, the workflow is switched off, the run is logged with the reason, and the workspace owners are told once. A step that touches a record outside the author's access is skipped and logged, while the workflow keeps running for records they can change
+
+---
+
+## Run History
+
+Every run is recorded in **Run history**:
 
 | Column | Shows |
 |--------|-------|
-| **Trigger** | What event fired the automation |
-| **Status** | Success or Failed |
-| **Timestamp** | When it ran |
-| **Details** | What conditions were checked and what actions were taken |
+| **Workflow** | Which workflow ran |
+| **Status** | Succeeded, Failed, Running or Skipped |
+| **Time** | When it ran |
+| **Details** | The event data and what each step did, or why it stopped |
 
-Review logs to troubleshoot failed automations or verify that rules are working correctly.
-
----
-
-## Deferred Triggers
-
-Some actions use **deferred triggers** to handle placeholder data:
-
-- When a **Create Task** action creates a task, the task is initially a placeholder (e.g., title might contain `{{variable}}` syntax)
-- Once the triggering event provides the full data, the task is updated with the resolved values
-- This ensures tasks created by automations always have accurate, complete information
+Review runs to troubleshoot failures or confirm that workflows behave as expected.
 
 ---
 
 ## Plan Limits
 
-Automation counts are governed by your subscription plan:
+| Plan | Workflows | Runs per month |
+|------|:---------:|:--------------:|
+| **Free** | Not available | — |
+| **Pro** | 20 | 10,000 |
+| **Enterprise** | Unlimited | 100,000 |
 
-| Plan | Maximum Automations |
-|------|:------------------:|
-| **Free** | 0 (not available) |
-| **Pro** | 20 |
-| **Enterprise** | Unlimited |
-
-<Callout kind="info">
-When a **Create Task** action fires, the system also checks your task quota. If your plan's task limit has been reached, the action will fail and the execution log will record the reason.
-</Callout>
+When the month's runs are used up, workflows don't run until the month turns (UTC). Each refused run is noted in the run history with the reset date, and the people who manage your plan are told. Steps that need a feature your plan doesn't include, or a used-up AI allowance, are skipped with a note rather than failing.
 
 > **See also:** [Settings](./settings/billing#plans--billing) for plan limits
 
@@ -200,19 +181,17 @@ When a **Create Task** action fires, the system also checks your task quota. If 
 
 ### Failed Automations
 
-When an automation fails:
-- A **critical notification** is sent to agency owners immediately (bypasses digest and quiet hours)
-- The notification is clickable and links directly to the automation editor
-- Check the execution log for error details
+When a workflow fails, the owners and staff who can view automations get an alert that links to the workflow. To avoid noise, the alert is sent on the first failure, again after 5 failures in a row, and then at most once a day while it keeps failing. Check **Run history** for error details.
 
 ### Common Issues
 
 | Problem | Solution |
 |---------|----------|
-| Automation doesn't trigger | Verify the trigger type matches the event, check conditions |
-| Action fails | Check that referenced users/projects still exist |
-| Too many notifications | Add more specific conditions to reduce false matches |
-| Duplicate actions | Review for overlapping automations with similar triggers |
+| Workflow doesn't run | Check that it's **Active**, that the trigger and event filters match, and run **Test workflow** with a sample event |
+| A step is skipped | Open the run in **Run history**: the author may lack access to that record, or the plan may not include the step |
+| Workflow switched off on its own | Its author left or lost a permission. Activate it again once the author has the permission back, or create a new workflow |
+| Too many notifications | Add more specific conditions to reduce matches |
+| Duplicate actions | Look for overlapping workflows with similar triggers |
 
 ---
 
@@ -220,11 +199,11 @@ When an automation fails:
 
 | Permission | What It Allows |
 |-----------|---------------|
-| **View Automations** | See automation list and execution logs |
-| **Create Automations** | Create new automation rules |
-| **Edit Automations** | Modify existing automations |
-| **Delete Automations** | Remove automations |
+| **View Automations** | See workflows and run history |
+| **Create Automations** | Create new workflows |
+| **Edit Automations** | Change existing workflows |
+| **Delete Automations** | Remove workflows |
 
-Available to: Owner, Admin, and Project Manager by default.
+Available to the Owner and Admin by default. Other roles can be given these permissions in a custom role.
 
-> **See also:** [Tasks](./tasks/overview) for task events that trigger automations · [Notifications](./notifications/overview) for notification delivery · [Projects](./projects) for project events
+> **See also:** [Tasks](./tasks/overview) for task events that trigger automations · [Tickets](./tickets/features#automation-integration) for ticket automations · [Notifications](./notifications/overview) for notification delivery

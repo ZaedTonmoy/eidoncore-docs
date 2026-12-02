@@ -1,9 +1,19 @@
 ---
 title: "Keyboard Shortcuts"
-description: "Master keyboard shortcuts for faster navigation, task management, messaging, and editing across the platform."
+description: "Keyboard shortcuts and the command palette: navigate, search, create, and act on tasks, projects, organizations, invoices, and messages without the mouse."
 ---
 
-Speed up your workflow with keyboard shortcuts available throughout the platform. Press **`?`** anywhere to open the shortcuts help overlay.
+Speed up your work with keyboard shortcuts across the app. Press **`?`** anywhere outside a text field to open the shortcuts overlay, or choose **Keyboard shortcuts** from your account menu. The overlay only lists what your role can use.
+
+On Windows and Linux, use `Ctrl` wherever this page shows `⌘`.
+
+---
+
+## Single-Key Shortcuts
+
+Many list and invoice shortcuts are single keys (like `J`, `K`, `E` and `R`). They only act while that list or invoice has focus, and never while you are typing in a field.
+
+You can turn them off with the **Single-key shortcuts** toggle at the top of the shortcuts overlay, or in **Settings › Profile** under **Display Preferences**. Shortcuts that use `⌘`, and the `G` navigation sequences, keep working either way.
 
 ---
 
@@ -11,151 +21,289 @@ Speed up your workflow with keyboard shortcuts available throughout the platform
 
 | Shortcut | Action |
 |----------|--------|
-| `⌘K` / `Ctrl+K` | Open Command Palette — search tasks, projects, clients, invoices, and navigate anywhere |
-| `⌘J` / `Ctrl+J` | Toggle AI Copilot modal with composer auto-focus |
-| `⌘\` / `Ctrl+\` | Toggle sidebar collapse on desktop or slide-in drawer on mobile |
-| `⌘⇧P` | Create new project (requires `PROJECTS_CREATE`) |
-| `?` | Open keyboard shortcuts help overlay (role-filtered) |
+| `⌘K` | Open or close the command palette |
+| `⌘J` | Open or close the AI Copilot |
+| `⌘\` | Collapse or expand the sidebar (opens the drawer on mobile) |
+| `⌘⇧P` | Start a new project (needs permission to create projects) |
+| `?` | Open or close the shortcuts overlay |
+| `Esc` | Close the overlay |
 
 <Callout kind="info">
-Navigation commands in the Command Palette are **role-filtered** — client users only see pages they can access. When focused inside the rich text editor, `⌘K` opens the insert link dialog instead.
+Inside the rich text editor, `⌘K` inserts a link instead of opening the palette.
 </Callout>
-
-### Command Palette
-
-| Shortcut | Action |
-|----------|--------|
-| `↑` / `↓` | Navigate results |
-| `Enter` | Select highlighted result |
-| `Escape` | Close palette |
 
 ### Go To Navigation
 
-Press `G`, then a second key within 800ms to jump directly to a page:
+Press `G`, then a second key within a moment, to jump to a page. Pages your role can't open are skipped.
 
 | Sequence | Destination |
 |----------|-------------|
 | `G` → `D` | Dashboard |
 | `G` → `T` | Tasks |
 | `G` → `P` | Projects |
-| `G` → `K` | Tickets (Support Desk) |
 | `G` → `M` | Messages |
-| `G` → `I` | Invoices & Billing |
-| `G` → `O` | Organizations / Clients |
+| `G` → `I` | Invoices |
+| `G` → `O` | Organizations |
+| `G` → `K` | Tickets |
 | `G` → `S` | Settings |
 
 ---
 
-## Context-Specific Shortcuts
+## Command Palette
+
+Press `⌘K` or click the search box in the header. The palette:
+
+- **Searches** tasks, projects, organizations, invoices, team members, proposals and task lists.
+- **Navigates** to any page your role can open. Pages your plan doesn't include show a lock.
+- **Creates**: New Task, New Organization, New Project, New Ticket and New Invoice.
+- **Asks AI**: choose **Ask AI Copilot**, or type three or more characters and pick **Ask AI: "…"** to send your text straight to the Copilot (when AI is available in your workspace).
+- **Quick actions** (agency team): add a next step for a client, log a call, post an update, draft a project update, catch up on a client or project, preview the portal as a client, open triage, re-engagement drafts and the portfolio timeline.
+
+| Shortcut | Action |
+|----------|--------|
+| `↑` / `↓` | Move through results |
+| `Enter` | Open or run the highlighted result |
+| `Esc` | Go back one step, or close the palette |
+
+---
+
+## Page Shortcuts
 
 <Tabs>
-<Tab title="Tasks Page" icon="check-square">
-
-Shortcuts available on the Tasks page. Ignored when focus is inside a text input.
+<Tab title="Tasks" icon="check-square">
 
 | Shortcut | Action |
 |----------|--------|
-| `/` | Focus the task search input |
-| `N` or `C` | Open new task creation |
-| `⌘Enter` | Submit new task (when creation prompt is open) |
-| `1` | Switch to List view |
-| `2` | Switch to Board view |
-| `3` | Switch to Workload view |
+| `/` | Focus task search |
+| `N` or `C` | New task |
+| `⌘Enter` | Create the task (while the new task box is open) |
+| `1` | List view |
+| `2` | Board view |
+| `3` | Workload view (agency team) |
+| `4` | Calendar view (clients: `3`) |
+| `5` | Timeline view (clients: `4`) |
 
-### List View Navigation
+### List View
 
 | Shortcut | Action |
 |----------|--------|
-| `J` / `↓` | Move focus to next task |
-| `K` / `↑` | Move focus to previous task |
-| `Enter` | Open focused task in drawer |
-| `X` | Toggle complete on focused task |
-| `E` | Inline edit focused task title |
+| `J` / `↓` | Next task |
+| `K` / `↑` | Previous task |
+| `Enter` | Open the focused task |
+| `X` | Mark the focused task complete or not complete |
+| `E` | Edit the focused task's title (needs edit access) |
 
-<Callout kind="tip">
-Focused rows show a highlighted accent border and auto-scroll into view. When inline editing (`E`), press `Enter` to save or `Escape` to cancel.
-</Callout>
+### Board View
+
+Focus a card, press `Space` or `Enter` to pick it up, move it with the arrow keys, then press `Space` or `Enter` again to drop it.
 
 </Tab>
 <Tab title="Task Drawer" icon="sidebar">
 
-The Task Drawer supports **Tab-prefix shortcuts** — press `Tab`, then a follow-up key within 600ms. Ignored when focus is inside a text input or editor.
+Press `Tab`, then a second key straight away. These don't fire while you are typing.
 
 | Shortcut | Action |
 |----------|--------|
-| `Escape` | Close the drawer |
-| `Tab` → `S` | Switch to Subtasks tab and focus add-subtask input |
-| `Tab` → `A` | Open the assignee picker |
-| `Tab` → `D` | Open the due date picker |
-| `Tab` → `P` | Cycle priority (Low → Medium → High → Urgent) |
-| `Tab` → `C` | Switch to Details tab and focus comment editor |
-| `Tab` → `M` | Assign task to yourself |
-| `Tab` → `F` | Toggle fullscreen drawer |
-| `⌘D` / `Ctrl+D` | Duplicate task |
-| `Tab` → `Delete` | Delete task (with confirmation) |
+| `Tab` → `S` | Add a subtask |
+| `Tab` → `A` | Change the assignee |
+| `Tab` → `D` | Change the due date |
+| `Tab` → `P` | Cycle priority |
+| `Tab` → `C` | Write a comment |
+| `Tab` → `M` | Assign to me |
+| `Tab` → `F` | Toggle full screen |
+| `Tab` → `Delete` | Delete the task, after confirming (needs delete access) |
+| `⌘D` | Duplicate the task (needs create access) |
+| `Esc` | Close the drawer |
 
 </Tab>
-<Tab title="Rich Text Editor" icon="type">
-
-Available in task descriptions, comments, and any rich text field.
+<Tab title="Projects" icon="briefcase">
 
 | Shortcut | Action |
 |----------|--------|
-| `⌘B` / `Ctrl+B` | Toggle **bold** |
-| `⌘I` / `Ctrl+I` | Toggle *italic* |
-| `⌘U` / `Ctrl+U` | Toggle underline |
-| `⌘K` / `Ctrl+K` | Insert or edit link |
-| `Tab` | Indent list item |
-| `Shift+Tab` | Outdent list item |
+| `/` | Focus search |
+| `N` | New project |
+| `1` / `2` / `3` | Table, board or cards view |
+| `4` | Portfolio timeline |
+| `J` / `K` | Next or previous project |
+| `Space` | Quick view |
+| `X` | Select |
+| `Enter` | Open |
 
-### @Mention Autocomplete
+</Tab>
+<Tab title="Organizations" icon="users">
+
+### Organizations List
 
 | Shortcut | Action |
 |----------|--------|
-| `↑` / `↓` | Navigate mention suggestions |
-| `Enter` / `Tab` | Accept selected mention |
-| `Escape` | Dismiss mention dropdown |
+| `/` | Focus search |
+| `N` | New organization |
+| `1` / `2` / `3` | Table, board or cards view |
+| `J` / `K` | Next or previous organization |
+| `Space` | Quick view |
+| `X` | Select |
+| `Enter` | Open |
+| `Esc` | Clear selection |
+
+### Organization Record
+
+| Shortcut | Action |
+|----------|--------|
+| `[` / `]` | Previous or next tab |
+| `←` / `→` | Move between tabs while the tab bar has focus |
+
+</Tab>
+<Tab title="Invoices" icon="credit-card">
+
+### Invoice List
+
+Works while the list has focus.
+
+| Shortcut | Action |
+|----------|--------|
+| `J` / `K` | Next or previous invoice |
+| `X` | Select (`Shift+X` selects a range) |
+| `⌘A` | Select all |
+| `Enter` | Open |
+| `O` | Peek |
+| `R` | Write a reminder (nothing is sent until you send it) |
+| `P` | Record a payment |
+| `E` | Edit |
+| `N` | New invoice |
+| `/` | Focus search |
+| `1` / `2` | Table or By client view |
+| `Esc` | Clear selection |
+
+### Open Invoice
+
+| Shortcut | Action |
+|----------|--------|
+| `E` | Edit |
+| `S` | Review & send |
+| `R` | Send a reminder |
+| `P` | Record payment |
+| `D` | Download PDF |
+| `L` | Copy pay link |
+| `J` / `K` | Next or previous invoice |
+| `Esc` | Back to the list |
+
+Keys only act when that action is available for the invoice.
+
+</Tab>
+<Tab title="Proposals & Tickets" icon="file-text">
+
+### Proposals
+
+| Shortcut | Action |
+|----------|--------|
+| `/` | Focus search |
+| `N` | New proposal |
+| `1` / `2` / `3` | Table, cards or pipeline view |
+
+### Tickets
+
+| Shortcut | Action |
+|----------|--------|
+| `/` | Focus search |
+| `N` | New ticket (needs permission to create tickets) |
+| `Enter` / `Space` | Open the focused ticket |
 
 </Tab>
 <Tab title="Messaging" icon="message-circle">
 
-| Shortcut | Action |
-|----------|--------|
-| `Enter` | Send message |
-| `Shift+Enter` | Insert newline (without sending) |
-
-### @Mention Autocomplete
+### Composer
 
 | Shortcut | Action |
 |----------|--------|
-| `↑` / `↓` | Navigate mention suggestions |
-| `Enter` / `Tab` | Accept selected mention |
-| `Escape` | Dismiss mention dropdown |
+| `Enter` | Send |
+| `Shift+Enter` | New line |
+
+### Conversation
+
+| Shortcut | Action |
+|----------|--------|
+| `↑` / `↓` or `K` / `J` | Move between messages |
+| `Home` / `End` | First or last message |
+| `Enter` | Message actions |
+| `R` | Quote reply |
+| `T` | Reply in thread |
+| `E` | Edit your own message |
+| `+` or `:` | React |
+| `C` or `/` | Jump to the composer |
+| `Shift+PageUp` | Jump to the first unread message |
+| `Esc` | Mark as read |
+| `Alt+↑` / `Alt+↓` | Previous or next conversation (add `Shift` for unread only) |
+| `F6` / `Shift+F6` | Move between page regions |
+
+### Catch Up
+
+| Shortcut | Action |
+|----------|--------|
+| `Esc` | Mark read and go to the next conversation |
+| `R` | Reply |
+| `S` | Save |
+| `→` | Skip |
 
 </Tab>
-<Tab title="Image Viewer" icon="image">
+<Tab title="Notifications" icon="bell">
 
 | Shortcut | Action |
 |----------|--------|
-| `Escape` | Close lightbox |
+| `J` / `K` | Next or previous notification |
+| `Enter` | Open |
+| `E` | Mark done |
+| `S` | Snooze |
+| `U` | Mark unread |
+
+</Tab>
+<Tab title="Editor & Viewer" icon="type">
+
+### Rich Text Editor
+
+| Shortcut | Action |
+|----------|--------|
+| `⌘B` | Bold |
+| `⌘I` | Italic |
+| `⌘U` | Underline |
+| `⌘K` | Insert or edit a link |
+| `Tab` / `Shift+Tab` | Indent or outdent a list item |
+
+### @Mentions
+
+| Shortcut | Action |
+|----------|--------|
+| `↑` / `↓` | Move through suggestions |
+| `Enter` / `Tab` | Insert the mention |
+| `Esc` | Dismiss suggestions |
+
+### Image Viewer
+
+| Shortcut | Action |
+|----------|--------|
 | `+` / `=` | Zoom in |
 | `-` | Zoom out |
 | `0` | Reset zoom |
+| `Esc` | Close |
 
 </Tab>
 </Tabs>
 
+### Dashboard Charts
+
+Each dashboard chart is a single tab stop. Use the arrow keys to move between data points, `Home` / `End` to jump to the first or last, and `Esc` to leave the chart.
+
 ---
 
-## UI Shortcut Hints
+## Shortcut Hints
 
-Several interface elements display keyboard shortcut hints to help you discover shortcuts:
+Hints in the interface help you learn shortcuts as you go:
 
 | Element | Hint |
 |---------|------|
-| Task search input | `/` badge inside the input |
-| "+ New Task" button | `N` badge on the button |
-| Sidebar collapse | `⌘\` shown on hover |
-| Command Palette | `⌘K` shown in search placeholder |
+| Header search | `⌘K` |
+| **AI Copilot** button | `⌘J` |
+| Task search | `/` |
+| **New Task** button | `N` |
+| Sidebar collapse | `⌘\` on hover |
 
-> **See also:** [Tasks](./tasks/overview) for task management · [Messaging](./messaging) for chat features
+> **See also:** [Tasks](./tasks/overview) · [Messaging](./messaging) · [AI Copilot](./ai-copilot)

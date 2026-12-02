@@ -1,122 +1,128 @@
 ---
 title: "Conversion & Billing"
-description: "Convert accepted proposals into projects, invoices, or both. Configure auto-conversion, deposits, and service-linked billing."
+description: "Turn accepted proposals into a project and invoices. Configure what happens on acceptance, deposits, payment schedules, and catalog-linked billing."
 ---
 
-Once a proposal is accepted, convert it into actionable work — manually or automatically. This page covers all conversion options, deposit handling, and service-linked billing workflows.
+Once a proposal is accepted, it becomes real work — a project, invoices, and any services the client signed up for. This page covers what happens on acceptance, manual conversion, deposits, payment schedules, and catalog-linked billing.
 
----
-
-## Conversion Options
-
-| Conversion | What It Creates |
-|-----------|----------------|
-| **To Project** | A new project with the client organization linked |
-| **To Invoice** | A draft invoice with the line items from the proposal |
-| **To Both** | Both a project and an invoice simultaneously |
-| **Multi-Invoice** | Multiple milestone-based invoices from a payment schedule |
-
-### Manual Conversion
-
-After a proposal is accepted, click the **"Convert"** button and choose your conversion type. The system pre-fills details from the proposal:
-
-<Steps>
-<Step title="Select conversion type" icon="settings">
-Choose Project, Invoice, Both, or Multi-Invoice.
-</Step>
-<Step title="Review details" icon="eye">
-Confirm the pre-populated project name, invoice line items, or payment schedule.
-</Step>
-<Step title="Confirm" icon="check-circle">
-The system creates the project, invoice, or both and links them to the proposal.
-</Step>
-</Steps>
+<Callout kind="info">
+An accepted proposal **always creates a project**, whichever setting you choose. The only exception is a proposal where every accepted line is a digital product: no project is created, and an invoice is created only if there's a deposit or the proposal is set to create one.
+</Callout>
 
 ---
 
-## Auto-Conversion
+## On Acceptance
 
-You can configure proposals to **automatically convert** when the client accepts:
+Choose what happens when the client accepts in the **Settings** tab, under **On Acceptance**:
 
 | Setting | Behavior |
 |---------|----------|
-| **Manual** | No automation — you convert manually |
-| **Auto → Project** | Automatically creates a project on acceptance |
-| **Auto → Invoice** | Automatically creates an invoice and redirects the client to pay via Stripe |
-| **Auto → Both** | Creates both a project and invoice, with Stripe checkout redirect |
+| **Manual — Convert later** | A project is created; you create invoices yourself |
+| **Auto-create Project** | A project is created |
+| **Auto-create Invoice → Redirect to Payment** | A project and an invoice are created, and the client is sent to pay |
+| **Auto-create Project + Invoice → Redirect to Payment** | A project and an invoice are created, and the client is sent to pay |
+
+A deposit also creates the invoices on acceptance, whatever the setting.
 
 <Callout kind="info">
-When auto-conversion is set to create an invoice, the client is **redirected to Stripe Checkout** immediately after accepting. If the client doesn't complete payment, the invoice remains as a draft and can be sent manually later.
+The client is sent to the secure Stripe payment page only if you've connected Stripe. Otherwise they're told you'll send the invoice. If the client leaves the payment page without paying, the invoice stays as a draft you can send yourself.
 </Callout>
+
+After accepting, the client sees a project kickoff welcome and a short tour of their workspace.
 
 ---
 
-## Service-Linked Line Items
+## Manual Conversion
 
-If you add line items from your **Service Catalog**, converting the proposal to an invoice will automatically:
+After a proposal is accepted, click **Convert** and choose what to create:
 
-- Create invoice line items for each service
-- **Provision active subscriptions** for recurring services (e.g., monthly hosting, annual licenses)
-- Set up automatic billing for recurring items
+| Option | What It Creates |
+|--------|----------------|
+| **Project + Invoice** | The project and an invoice |
+| **Project Only** | The project |
+| **Invoice Only** | An invoice with the proposal's line items |
+| **Milestone Invoices** | Invoices from the payment schedule (needs at least 2 milestones that add up to 100%) |
 
-This means a single proposal can combine one-time project fees with ongoing service subscriptions.
+You can pick a **Project Template (optional)** for the new project (needs a plan with project templates). Each record is created once: an option whose project or invoice already exists shows **Already converted**.
 
-<Callout kind="tip">
-Use **pricing configurator** blocks in the proposal builder to let clients choose between service packages. The selected package drives the line items during conversion.
-</Callout>
+Invoices are created as **drafts** and get their number when you issue them.
 
 ---
 
 ## Deposits
 
-Enable **deposit payments** on a proposal to split the payment:
+Set a deposit in the **Settings** tab under **Deposit**:
 
-- **Percentage-based** — e.g., 50% upfront, 50% on completion
-- **Fixed amount** — e.g., $1,000 deposit, remainder on completion
+- **Percentage** — for example 50% up front
+- **Fixed amount** — for example $1,000 up front
 
-When converted, the system creates two invoices: one for the deposit (due immediately) and one for the remainder.
+### Separate Invoices or One Invoice
+
+When a deposit or milestones apply, choose how to bill under **Invoices**:
+
+| Choice | With a deposit | With milestones |
+|--------|----------------|-----------------|
+| **Separate invoices** | A deposit invoice and a balance invoice | One invoice per milestone |
+| **One invoice with a payment schedule** | One invoice; the deposit and balance are its instalments | One invoice; each milestone is an instalment |
+
+With separate invoices, **Deposit — [title]** is due immediately and **Balance — [title]** is due in 30 days. With VAT, the deposit is an advance invoice and the balance a final invoice.
 
 ### Deposit Flow
 
 <Steps>
-<Step title="Enable deposit" icon="sliders">
-In proposal settings, toggle **"Require Deposit"** and choose percentage or fixed amount.
+<Step title="Set a deposit" icon="sliders">
+In the proposal's Settings tab, choose a percentage or fixed amount.
 </Step>
 <Step title="Client accepts" icon="pen-tool">
-Client accepts and signs the proposal.
+The client accepts and signs the proposal.
 </Step>
 <Step title="Invoices created" icon="file-text">
-Two invoices are generated — deposit invoice (due now) and balance invoice (due on completion).
+The deposit and balance invoices (or instalments) are created.
 </Step>
-<Step title="Payment & Project Kickoff" icon="credit-card">
-If auto-conversion is enabled, the client is directed to pay the deposit invoice via Stripe immediately. Upon successful payment, they are redirected to the project workspace with the **Project Kickoff celebration modal** and 5-step workspace tour.
+<Step title="Payment & kickoff" icon="credit-card">
+If the proposal redirects to payment, the client pays the deposit right away, then lands in their project.
 </Step>
 </Steps>
 
 ---
 
-## Multi-Invoice (Milestone Billing)
+## Payment Schedules (Milestones)
 
-For large projects, create a **payment schedule** with multiple milestone invoices:
+For larger projects, add a **Payment Schedule** in the Settings tab:
 
 | Field | Description |
 |-------|-------------|
-| **Milestone Name** | Description of the deliverable or phase |
-| **Amount** | Dollar amount or percentage of total |
-| **Due Date** | When this milestone payment is due |
+| **Name** | The phase or deliverable |
+| **Percent** | Share of the total; all milestones must add up to 100% |
+| **Description** | Optional detail |
 
-Each milestone creates a separate invoice linked to the proposal. Progress through milestones can be tracked from the proposal detail page.
+On conversion, the first milestone is due right away and each following one 30 days after the previous.
+
+---
+
+## Catalog-Linked Line Items
+
+Lines added from your [catalog](/services/overview) set up the client's services when the proposal converts:
+
+- Each line becomes an active service **at the price accepted in the proposal**, in the proposal's currency
+- With **Redirect to Payment**, services start only after the payment is confirmed. With manual conversion, they start straight away
+- A payment you record by hand on an auto-created invoice doesn't start the services
+- For a [package choice](/proposals/overview#adding-line-items), only the tier the client picked is invoiced and set up
+
+This lets one proposal combine one-time project fees with ongoing services.
+
+### Reusable Public Packages
+
+Each acceptance of a reusable package creates the new client's own copy and project, as long as your plan has room for another active project. If a line points to an offering you've archived, clients see "This proposal is being updated" and can't accept until you fix the line.
 
 ---
 
 ## Linked Records
 
-After conversion, the proposal maintains links to all created records:
+After conversion, the proposal links to everything it created:
 
-- **Linked Project** — view and manage the project from the proposal detail page
-- **Linked Invoice(s)** — track payment status of all generated invoices
-- **Linked Subscriptions** — monitor active subscriptions from service-linked items
+- **Linked Project** — open the project from the proposal
+- **Linked Invoice(s)** — track payment of each invoice
+- **Linked Services** — the subscriptions created from catalog lines
 
-These connections provide a full audit trail from initial proposal through project delivery and final payment.
-
-> **See also:** [Proposal Basics](./proposals/overview) for building proposals · [Delivery & Tracking](./proposals/delivery) for sending and client actions · [Projects](./projects) for project management · [Invoicing](./invoicing/overview) for invoice details · [Offerings](./services/overview) for service-linked proposals
+> **See also:** [Proposal Basics](/proposals/overview) for building proposals · [Delivery & Tracking](/proposals/delivery) for sending and client actions · [Projects](/projects) for project management · [Invoicing](/invoicing/overview) for invoice details · [Offerings](/services/overview) for catalog-linked proposals

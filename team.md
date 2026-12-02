@@ -1,9 +1,9 @@
 ---
 title: "Team Management"
-description: "Invite team members, assign built-in or custom roles with granular permissions, and monitor workload across your agency."
+description: "Invite team members, assign built-in or custom roles, manage seats and hourly rates, and plan workload and capacity."
 ---
 
-Invite colleagues to your agency workspace, assign roles with specific permissions, and monitor your team's workload.
+Invite colleagues to your agency workspace, give them roles with the right permissions, and plan who works on what.
 
 ---
 
@@ -11,257 +11,241 @@ Invite colleagues to your agency workspace, assign roles with specific permissio
 
 ### How to Invite
 
-Navigate to **Team** in the sidebar and click **"Invite Member"**.
+Open **Team** in the sidebar and click **Invite member**.
 
 <Steps>
 <Step title="Enter details" icon="user-plus">
-Enter the team member's **email address** and **name**
+Enter their **first name**, **last name** and **work email**
 </Step>
 <Step title="Select a role" icon="shield">
-Choose a **role** (Owner, Admin, Project Manager, Accountant, or Team Member — or a custom role)
+Choose a built-in role (Admin, Project Manager, Accountant or Agency Member) or one of your custom roles
 </Step>
-<Step title="Send the invite" icon="send">
-Click **Send Invite** — the invited user receives a branded email with a link to set their password and join your workspace
+<Step title="Send the invitation" icon="send">
+Click **Send invitation**. They get an email with a link to join your workspace
 </Step>
 </Steps>
 
-> If the invited user already has an account with another workspace, they can log in with their existing password.
+> If the person already has an account in another workspace, they sign in with their existing password.
 
-### Member Details
+### Invitations
 
-When inviting or editing a team member, you can optionally set:
+The **Invitations** tab lists everyone who hasn't joined yet, with when and by whom they were invited. You can resend an invitation (up to three times a day) or **Cancel invitation**. Each pending invitation holds a seat until it's accepted or cancelled.
 
-| Field | Purpose |
-|-------|---------|
-| **Department** | Categorize by team (e.g., Design, Engineering, Marketing) |
-| **Employment Type** | Full-time, Contractor, or Intern |
+---
 
-These are displayed on member profiles and can be used for filtering on the team page.
+## Seats
 
-### Invite Management
+The Team page shows **[used] of [limit] seats**, with pending invitations included.
 
-- **Resend** invites to pending members
-- **Cancel** pending invites
-- Pending members can be filtered and tracked on the Team page
-- Agency owners are notified when an invite is sent
+| Plan | Team seats | Client portal users |
+|------|:----------:|:-------------------:|
+| Free | 2 | 10 |
+| Pro | 15 | 50 |
+| Enterprise | Unlimited | Unlimited |
+
+Seats count by role: agency roles take team seats, and client portal roles take portal seats, never team seats. If someone's role changes, their seat moves with it.
+
+### When the Team Is Over Its Seats
+
+If more people are on the team than your plan includes, for example after a downgrade, new invitations can't be sent. After **14 days**, the newest active members above the limit are paused and marked **Paused: no seat**. They stay on the team but can't sign in. When a seat frees up, by removing someone or adding seats in **Settings › Plan & Billing**, they come back automatically, longest-paused first.
+
+Suspending someone keeps their seat. Only removing a member frees one.
 
 ---
 
 ## Built-In Roles
 
-| Role | Best For | Access Level |
-|------|----------|-------------|
-| **Owner** | Agency founder / principal | Full access to everything including billing, plans, and team management |
-| **Admin** | Operations managers | Full operational access — settings, branding, team, projects, invoices |
-| **Project Manager** | Client-facing project leads | Manages projects, tasks, team assignments, client organizations |
-| **Accountant** | Finance team | Manages invoices, payments, billing, financial reports |
-| **Team Member** | Individual contributors | Works on assigned tasks, logs time, manages their own work |
+| Role | Best For | Access |
+|------|----------|--------|
+| **Agency Owner** | Agency founder | Everything, including plan, billing and ownership |
+| **Admin** | Operations managers | Everything in the workspace |
+| **Project Manager** | Client-facing project leads | Organizations, all projects and tasks, proposals, tickets and services |
+| **Accountant** | Finance team | Invoices, payments, finance, plan and billing, reports and expenses |
+| **Agency Member** | Individual contributors | Their assigned projects and tasks, files, comments, messages and tickets |
 
 ### Role Comparison
 
-| Capability | Owner | Admin | PM | Accountant | Team Member |
-|-----------|:-----:|:-----:|:--:|:----------:|:-----------:|
-| View Dashboard (Executive) | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Manage Projects | ✓ | ✓ | ✓ | ✗ | ✗ |
-| Manage Tasks | ✓ | ✓ | ✓ | ✗ | Own only |
-| View/Create Invoices | ✓ | ✓ | ✓ | ✓ | Create only |
-| Manage Billing & Plans | ✓ | ✗ | ✗ | ✗ | ✗ |
-| Manage Team | ✓ | ✓ | ✓ | ✗ | ✗ |
-| Manage Settings | ✓ | ✓ | Partial | ✗ | ✗ |
-| Manage Branding | ✓ | ✓ | ✗ | ✗ | ✗ |
-| Manage Roles & Permissions | ✓ | ✓ | ✗ | ✗ | ✗ |
-| View Reports | ✓ | ✓ | ✓ | ✓ | ✗ |
-| Manage Automations | ✓ | ✓ | ✗ | ✗ | ✗ |
-| Manage Services | ✓ | ✓ | ✓ | ✗ | ✗ |
-| View Clients | ✓ | ✓ | ✓ | ✓ | ✗ |
-| Messaging | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Capability | Owner | Admin | PM | Accountant | Agency Member |
+|-----------|:-----:|:-----:|:--:|:----------:|:-------------:|
+| View organizations | ✓ | ✓ | ✓ | ✓ | ✗ |
+| Create and edit organizations | ✓ | ✓ | ✓ | ✗ | ✗ |
+| Client credentials vault | ✓ | ✓ | ✓ | ✗ | ✗ |
+| Manage projects | ✓ | ✓ | ✓ | ✗ | Assigned only |
+| Manage tasks | ✓ | ✓ | ✓ | ✗ | Assigned only |
+| Invoices | ✓ | ✓ | Create only | ✓ | Create only |
+| Plan & billing | ✓ | ✓ | ✗ | ✓ | ✗ |
+| Manage team | ✓ | ✓ | ✗ | ✗ | ✗ |
+| Settings, branding, roles | ✓ | ✓ | ✗ | ✗ | ✗ |
+| Reports | ✓ | ✓ | ✓ | ✓ | ✗ |
+| Automations | ✓ | ✓ | ✗ | ✗ | ✗ |
+| Services | ✓ | ✓ | View | ✗ | ✗ |
+| Proposals | ✓ | ✓ | View, create, edit | ✗ | ✗ |
+| Tickets | ✓ | ✓ | ✓ | ✗ | View, create, reply |
+| Messaging | ✓ | ✓ | ✓ | ✗ | ✓ |
 
 ---
 
 ## Custom Roles
 
-Create custom roles tailored to your agency's needs:
+Create roles that fit your agency in **Settings › Agency › Roles & Permissions**. The page has two parts: **Agency Roles** for your team and **Organization Roles** for client portal users.
 
-1. Go to **Settings → Agency → Roles & Permissions**
-2. Click **"Create Role"**
-3. Name the role and toggle individual permissions on/off
+Custom roles are included on **Pro** (up to 5) and **Enterprise** (unlimited).
 
 ### Available Permissions
 
-Permissions are organized by feature area:
+Permissions are grouped by area:
 
 <ExpandableGroup>
-<Expandable title="Projects & Tasks">
+<Expandable title="Agency & People">
 
 | Area | Permissions |
 |------|------------|
-| **Projects** | View, Create, Edit, Delete, Archive, Manage Members, Manage Docs |
-| **Tasks** | View, Create, Edit, Delete, Manage Labels |
+| **Agency & Account** | Manage Agency Settings, Branding, Domains, Integrations, Plan & Billing, Team Members; View Team; Manage Roles & Permissions; View Audit Log |
+| **Organizations (CRM)** | View, Create, Edit, Delete; Manage Notes; Manage Credentials & Vault |
+| **Messaging** | View, Send, Delete Any Message, Manage Channels, Browse All Channels |
+| **Comments** | View, Create, Delete, View Internal Comments |
 
 </Expandable>
-<Expandable title="Finance">
+<Expandable title="Delivery">
 
 | Area | Permissions |
 |------|------------|
-| **Invoices** | View, Create, Edit, Send, Void, Delete, Record Payment, Bad Debt, Refund |
+| **Projects** | View, Create, Edit, Delete, Assign Members, Manage Docs, View All, View Assigned Only, Manage Templates, Approve Deliverables |
+| **Tasks** | View, Create, Edit, Delete, Assign, Change Status, View All, View Assigned Only |
+| **Services** | View, View All, Create, Edit, Delete, Assign to Organizations |
+| **Tickets** | View, Create, Reply, Manage, Manage SLA |
+| **Files & Documents** | View, Upload, Delete, Manage |
 
 </Expandable>
-<Expandable title="People & Communication">
+<Expandable title="Money & Sales">
 
 | Area | Permissions |
 |------|------------|
-| **Team** | View, Manage |
-| **Clients** | View, Create, Edit, Delete |
-| **Messaging** | View, Send, Delete Any, Manage Channels, Browse All Channels |
+| **Invoices & Finance** | View, Create, Edit, Send, Delete, Record Payment, Void, Issue Refunds, Mark Bad Debt, View Reports, Manage Billing |
+| **Proposals** | View, Create, Edit, Send, Delete, Convert, View All, Manage Templates |
+| **Expenses** | View, Create, Edit, Delete |
 
 </Expandable>
-<Expandable title="Services & Automation">
+<Expandable title="Insights & Tools">
 
 | Area | Permissions |
 |------|------------|
-| **Services** | View, Create, Edit, Delete, Manage Access, Manage Templates |
-| **Automations** | View, Create, Edit, Delete |
-
-</Expandable>
-<Expandable title="Settings & Data">
-
-| Area | Permissions |
-|------|------------|
-| **Reports** | View, Export |
-| **Settings** | Manage Organization Settings, Manage Branding, Manage Roles, Manage Domains, Manage Plan |
-| **Files** | Upload, Delete, Manage |
-| **Time Tracking** | Log Time, Manage All Entries |
+| **Reports & Analytics** | View, Export |
+| **Automations** | View, Create, Edit, Delete, Run |
+| **Email & Integrations** | Use Email Capture, Send Requests by Email, View Linked Emails, View Restricted Originals, View Organization Emails |
+| **Bug Reports** | View, Create |
 
 </Expandable>
 </ExpandableGroup>
 
-Custom roles cannot be deleted if any team members are currently assigned to them.
+Custom roles can't be deleted while anyone is assigned to them.
 
 <Callout kind="info" collapsed="true" title="About Internal Comments">
-The Comments permission includes a special **View Internal** sub-permission. Roles with this enabled can see internal comments on projects, tasks, clients, and invoices. Client roles (Organization Owner/Member) never have this permission.
+**View Internal Comments** lets a role see internal comments on projects, tasks and other records. Client portal roles never have it.
 </Callout>
 
 ---
 
-## Managing Members
+## The Team Page
 
-### Changing Roles
-
-Administrators can change a member's role at any time. The affected user receives a notification showing their old and new role.
-
-### Removing Members
-
-Remove team members who no longer need access:
-
-- The removed member and all agency owners are notified
-- Agency owners cannot be removed — they must transfer ownership first
-
-### Account Deletion
-
-Team members can request their own account deletion:
-
-- A **7-day grace period** applies before the account is actually deleted
-- Agency owners must transfer ownership before deleting their account
-
----
-
----
-
-## Team Workspace Views
-
-The **Team** workspace (`/team`) provides four purpose-built views switched from an accessible tab bar:
+**Team** has four tabs.
 
 <Tabs>
 <Tab title="Directory" icon="users">
 
-The team directory lists all active agency staff with comprehensive filtering and sorting:
-- **Card / List View**: Switch between visual profile cards or compact data rows with a single click.
-- **Search & Filters**: Instant search across names, emails, roles, and departments, with multi-select status filters.
-- **Sorting Options**: Sort by Name, Active Workload, Overdue Workload, or Date Joined.
-- **Member Drawer**: Click any member to open a 420px slide-out drawer with task metrics, logged hours, project assignments, and direct profile actions.
+Everyone on the team, as cards or a list:
+- **Search** by name, email, role or department, and filter by department, role and status
+- **Sort** by Name A–Z, Most active tasks, Most overdue or Recently added
+- Click a member to open their profile panel
+- A **Team note** for everyone: how your team works, where to find help, or what's important this week
 
 </Tab>
 <Tab title="Workload" icon="activity">
 
-The workload view gives managers transparent visibility into team task distribution:
-- **Task Volume Bars**: Displays active tasks categorized by status (To Do, In Progress, In Review).
-- **10-Task Benchmark**: Tasks are benchmarked against an explicit 10-task reference point (`activeTasks / 10`) to highlight volume density.
-- **Estimated Effort Tracking**: Pairs task counts with transparent estimated effort (`estimatedHours`, `estimatedTasksCount`, `unestimatedTasksCount`). When tasks lack estimates, "Effort unestimated" is clearly flagged so disparate tasks are never confused with identical capacity.
-- **Deadlines & Overdue**: Flags overdue tasks and upcoming deadlines within the next 7 days.
+How work is spread across the team:
+- Active tasks per person, by status, measured against a reference of 10 tasks (a task count, not hours)
+- Estimated effort, with **Effort unestimated** when tasks have no estimate
+- Overdue tasks and tasks **Due in 7 days**
 
 </Tab>
 <Tab title="Capacity & Timeline" icon="calendar">
 
-An interactive **resource scheduling and bandwidth management matrix** for agency resource planners:
+Plan who is booked and who has room:
+- View **1**, **2** or **4** weeks at a time, with **Team utilization**, **Booked**, **Over capacity** and **Room for more work**
+- Each day is measured against the person's weekly capacity: **Has capacity** (under 60%), **Well booked** (60–100%) or **Overloaded** (over 100%)
+- **Allocate time** books someone onto a project (or general work) and optionally a task, from a start to an end date, for a number of hours a day, with notes
+- Set each person's **Weekly capacity**: Full time (40 h), Four-day week (32 h), Half time (20 h), Quarter time (10 h), or any whole number of hours from 1 to 168. A day is a fifth of the week
 
-- **Weekly Capacity Baseline**: Tracks standard weekly hours per member (`weeklyCapacityHours`, default: 40h/week = 8h/weekday). Managers can customize capacity (e.g., 32h for 4-day workweeks or 20h for part-time staff).
-- **Scheduled Allocations**: Schedule project deliverables and task commitments across 1-week, 2-week, or 4-week time windows (`team.createAllocation`).
-- **Daily Booked Hours**: Automatically calculates planned hours per working day (excluding weekends).
-- **Bandwidth Utilization Tiers**:
-  - **Available** (&lt;60%): Open bandwidth; ready to accept new project deliverables.
-  - **Optimal** (60%–100%): Healthy workload balance; meeting delivery commitments.
-  - **Overloaded** (&gt;100%): Overallocation warning; triggers visual caution badges for burnout prevention.
+People who can manage the team make allocations and change capacity; others can view the timeline.
 
 </Tab>
 <Tab title="Invitations" icon="mail">
 
-Dedicated queue for tracking pending onboarding invitations:
-- View invite dispatch date and recipient email.
-- Resend branded onboarding invitations with 1 click.
-- Revoke or cancel pending invitations before activation.
+Everyone waiting to join, with resend and cancel. See [Invitations](#invitations).
 
 </Tab>
 </Tabs>
 
 ---
 
-## Member Profiles & Drawers
+## Member Profiles
 
-Clicking on any team member opens their linkable profile drawer (`?member=<userId>`):
+Click a team member to open their profile panel:
 
 | Section | What It Shows |
 |---------|--------------|
-| **Identity** | Name, email, avatar, role, department, employment type |
-| **Status** | Active, Invited, or Suspended — with join date and last active |
-| **Work Metrics** | Total tasks assigned, completed, overdue, and completion rate |
-| **Capacity & Hours** | Weekly capacity baseline, scheduled allocations, and logged billable time |
-| **Active Projects** | Projects where the member is currently an assigned collaborator |
-| **Recent Activity** | Real-time audit trail of actions taken by this member |
+| **Details** | Name, email, role, department, and employment (Full time, Contractor or Intern) |
+| **Status** | Active, Invited, Suspended or Paused: no seat |
+| **Work** | Completed and overdue tasks, active projects, and recent activity |
+| **Hourly rates** | **Internal cost / hour** and **Billable rate / hour**, in your billing currency |
+
+Hourly rates are only shown to, and set by, people with financial access.
 
 <Callout kind="info" title="Per-Workspace Profiles">
-If a user belongs to multiple agency workspaces, they can set a different display name and avatar for each. This guarantees strict tenant isolation—for example, a contractor collaborating with multiple agencies maintains distinct identities.
+Someone who belongs to several agency workspaces can use a different display name and avatar in each.
 </Callout>
 
-### Member Status Lifecycle
+### Managing a Member
 
-| Status | Meaning |
-|--------|---------|
-| **Invited** | Invite sent, waiting for the member to log in |
-| **Active** | Member has logged in and is actively working |
-| **Suspended** | Temporarily deactivated — can be re-activated |
+| Action | What It Does |
+|--------|-------------|
+| **Update role** | Changes their workspace role; they're notified |
+| **Suspend access** | They can't sign in until you **Restore access**. Their work stays, and they keep their seat |
+| **Remove member** | Takes away their access and frees their seat. Their work and history are kept |
+| **View as member** | See the workspace with their permissions, read-only |
 
-> Suspended members cannot log in, but their historical tasks, comments, and time entries remain preserved.
+The owner can't be suspended or removed, and you can't change your own role. Only the owner manages an Admin.
+
+### Leaving a Workspace
+
+A team member can ask to delete their account in a workspace from their own settings. It's removed after a **14-day** grace period, and agency owners are notified of the request. When an owner asks, the workspace is scheduled to close.
 
 ---
 
-## Team AI Assistant & Onboarding Briefs
+## Team Notices
 
-Agency managers with AI Copilot access can launch the **Team AI Assistant** (`TeamAiBrief`) directly from the team companion column:
+Notices meant for the team reach every teammate whose role gives access, not only the owner. That includes new tickets, invoices to approve, payments and refunds, proposal activity, and plan and integration alerts.
+
+---
+
+## Team Copilot
+
+People with AI access can open the Team Copilot from the Directory. It uses only information your role can see, and suggests prompts:
 
 <Columns cols="3">
-<Card title="Role Responsibilities" icon="briefcase">
-Generate clean, scope-aligned role descriptions and deliverable expectations tailored to the member's department and title.
+<Card title="Clarify responsibilities" icon="briefcase">
+Draft clear role responsibilities for your team.
 </Card>
-<Card title="First-Week Onboarding" icon="check-square">
-Generate a tailored 5-day onboarding checklist with workspace setup, project intros, and initial shadowing milestones.
+<Card title="Onboarding checklist" icon="check-square">
+Plan a new member's first days.
 </Card>
-<Card title="Handoff Checklists" icon="share-2">
-Generate comprehensive handoff checklists when members transition between projects or take planned leave.
+<Card title="Handoff checklist" icon="share-2">
+Prepare a handoff when someone changes projects or goes on leave.
 </Card>
 </Columns>
 
 <Callout kind="info">
-Prompts are loaded into the AI Copilot composer for user review before execution. Eidoncore never mutates business records or reassigns tasks without explicit manager confirmation.
+Prompts open in the Copilot for you to review first. Nothing is changed or reassigned without your confirmation.
 </Callout>
 
 ---
@@ -270,10 +254,9 @@ Prompts are loaded into the AI Copilot composer for user review before execution
 
 | Event | Who Gets Notified |
 |-------|------------------|
-| Team member invited | All agency owners |
-| Invite accepted (welcome) | Newly joined member |
-| Invite reminder resent | Invited user |
-| Role changed | Affected user |
-| Member removed | Removed user + agency owners |
+| Member joined | The person who invited them and agency owners |
+| Role changed | The affected member |
+| Member removed | The removed member and agency owners |
+| Member asked to delete their account | Agency owners |
 
-> **See also:** [Settings](./settings/overview) for notification preferences · [Projects](./projects#project-team-members) for project-level team management
+> **See also:** [Settings](./settings/overview) for notification preferences · [Projects](./projects#project-team-members) for project team members

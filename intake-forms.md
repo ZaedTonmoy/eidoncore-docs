@@ -1,247 +1,201 @@
 ---
 title: "Intake Forms"
-description: "Build custom intake forms with drag-and-drop, multi-page support, conditional fields, and automatic submission to projects."
+description: "Build onboarding forms with multi-page support and conditions, assign them to your offerings, and turn answers into a project brief."
 ---
 
-Collect project requirements, preferences, and onboarding information from clients automatically after they purchase a service. Build custom forms with a drag-and-drop builder and assign them to any service in your catalog.
+Collect requirements, preferences and onboarding details from clients after they buy a service or digital product. Build a form once, assign it to your offerings, and the answers land in the client's project.
 
 ---
 
 ## How Intake Forms Work
 
-The intake form system follows a simple flow:
-
 1. **You create a form** with the questions you need answered
-2. **You assign the form** to one or more services
-3. **A client purchases the service** through the catalog (or you assign it manually)
-4. **The client fills out the form** on the purchase confirmation page or from their Digital Assets page
-5. **Responses are saved** as a pinned document in the auto-created project
-6. **You're notified** when a submission comes in
+2. **You assign it** to services or digital products
+3. **A client buys the offering** from your store, or you assign it to them
+4. **The client answers the form** right after checkout or later from their portal
+5. **The answers are saved** as a pinned document in the project, and the delivery clock starts
+6. **You're notified** and can draft a project brief from the answers
 
 ---
 
 ## Creating a Form
 
-Navigate to **Intake Forms** in the sidebar (under Tools) and click **"New Form"**.
+Open **Intake Forms** in the sidebar (under Tools) and click **New Intake Form**. Give the form a name and an optional description shown to the client.
 
-### Form Details
+### Generate With AI
 
-| Field | Description |
-|-------|-------------|
-| **Name** | Form title (e.g., "Website Project Intake") |
-| **Description** | Instructions shown to the client before filling out the form |
-| **Status** | Draft, Published, or Archived (see below) |
+Click **Generate with AI** and describe what the form should ask, or start from a quick template: brand identity and logo discovery, SEO and organic growth audit, web development project scope, or monthly content retainer brief. The draft picks question types and help text; review it before you publish.
 
 ### Form Statuses
 
 | Status | Meaning |
 |--------|---------|
-| **Draft** | Being built — not available to clients |
-| **Published** | Active and linked to services — clients can fill it out |
-| **Archived** | Retired — no longer available for new submissions |
+| **Draft** | Being built; clients can't see it |
+| **Published** | Live on its assigned offerings |
+| **Archived** | Retired; no new answers. Archived forms don't count toward your plan's limit |
+
+A published form needs at least one question, and every question needs a label.
 
 ---
 
 ## Field Types
 
-Use the drag-and-drop field builder to add questions. Eidoncore supports **27 field types** across 6 categories:
+The builder has **27 field types** in five groups.
 
-### Text Inputs
+### Text
 
-| Type | What It Collects | Input Control |
-|------|-----------------|---------------|
-| **Text** | Short text response | Single-line text input |
-| **Textarea** | Long text response | Multi-line text area |
-| **Email** | Email address | Email input with validation |
-| **Phone** | Phone number | Phone number input |
-| **URL** | Web link | URL input with validation |
-| **Number** | Numeric value | Number input |
-| **Address** | Structured address | Address input with fields for street, city, state, zip |
-| **Currency** | Money amount | Formatted input with $ prefix |
+| Type | What It Collects |
+|------|-----------------|
+| **Short text** | A one-line answer |
+| **Long text** | A longer answer |
+| **Email** | An email address |
+| **Phone** | A phone number |
+| **URL** | A web link |
+| **Number** | A number |
+| **Address** | A postal address |
+| **Currency** | An amount of money |
 
-### Selection Inputs
+### Selection
 
-| Type | What It Collects | Input Control |
-|------|-----------------|---------------|
-| **Select** | Single choice from a list | Dropdown with custom options |
-| **Multi-Select** | Multiple choices from a list | Checkbox group |
-| **Checkbox** | Yes/no answer | Checkbox toggle |
-| **Radio** | Single choice from options | Radio button group |
-| **Toggle** | Yes/No answer | Pill-style toggle buttons |
+| Type | What It Collects |
+|------|-----------------|
+| **Dropdown** | One choice from a list |
+| **Multi-select** | Several choices from a list |
+| **Checkbox** | A single tick |
+| **Radio group** | One choice from visible options |
+| **Yes / No** | A yes or no answer |
 
-### Date & Time Inputs
+### Date and Time
 
-| Type | What It Collects | Input Control |
-|------|-----------------|---------------|
-| **Date** | A date | Date picker |
-| **Time** | A time | Time input |
-| **DateTime** | Date and time combined | Combined date and time picker |
+| Type | What It Collects |
+|------|-----------------|
+| **Date** | A date |
+| **Time** | A time |
+| **Date and time** | Both together |
 
-### Rich Inputs
+### Rich
 
-| Type | What It Collects | Input Control |
-|------|-----------------|---------------|
-| **File Upload** | A document or file | Drag-and-drop upload zone |
-| **Image Upload** | An image file | Upload with image preview |
-| **Rating** | Star rating | Configurable star rating (3–10 stars) |
-| **Signature** | Handwritten signature | Drawing canvas |
-| **Color Picker** | A color value | Color picker with hex input |
-| **Slider** | A numeric value in a range | Range slider with configurable min/max |
+| Type | What It Collects |
+|------|-----------------|
+| **File upload** | A document or file |
+| **Image upload** | An image |
+| **Star rating** | A rating out of 3, 5, 7 or 10 stars |
+| **Signature** | A drawn signature |
+| **Colour picker** | A colour |
+| **Slider / range** | A number between a minimum and maximum you set |
 
-### Layout Elements (Non-Input)
+### Layout
 
 | Type | Purpose |
 |------|---------|
-| **Heading** | Section heading to organize the form |
-| **Paragraph** | Descriptive text block for context or instructions |
-| **Divider** | Visual separator between sections |
-| **Hidden** | Pre-filled hidden field (not visible to the client) |
-
-### Advanced
-
-| Type | What It Collects | Input Control |
-|------|-----------------|---------------|
-| **Repeater** | Repeatable groups of data | Dynamic row group — clients can add and remove rows, each with configurable sub-fields |
+| **Section heading** | Organizes the form |
+| **Description text** | Context or instructions |
+| **Divider** | Separates sections |
+| **Hidden field** | A value the client doesn't see |
+| **Repeater group** | Rows the client can add and remove, each with its own sub-fields |
 
 ---
 
-## Field Configuration
+## Field Settings
 
-Each field supports the following settings:
+| Setting | Description |
+|---------|-------------|
+| **Label** | The question shown to the client |
+| **Required** | Whether an answer is needed |
+| **Placeholder** | Hint text inside the input |
+| **Help text** | Guidance below the field |
+| **Width** | Full or half width, for side-by-side fields |
 
-| Property | Description |
-|----------|-------------|
-| **Label** | The question text shown to the client |
-| **Required** | Whether the client must answer this question |
-| **Placeholder** | Hint text shown inside the input |
-| **Help Text** | Guidance text shown below the field |
-| **Width** | Full width or Half width (for side-by-side layout) |
+Choice fields have their own options. Star ratings set the number of stars, and sliders set a minimum and maximum.
 
-### Validation Rules
+### Conditions
 
-Add validation rules to enforce input quality:
+Turn on **Conditional** to show or hide a field based on another field's answer. Pick the field, an operator (**equals**, **does not equal**, **is empty**, **is not empty**) and, where needed, a value.
 
-| Rule | Applies To | Description |
-|------|-----------|-------------|
-| **Min / Max Length** | Text, Textarea | Minimum and maximum character count |
-| **Pattern** | Text | Regex pattern matching |
-| **File Types** | File Upload, Image Upload | Restrict accepted file formats |
-| **Max File Size** | File Upload, Image Upload | Maximum upload file size |
-| **Max Rating** | Rating | Maximum number of stars (3–10) |
-| **Min / Max** | Number, Slider, Currency | Minimum and maximum numeric values |
-
-### Conditional Visibility
-
-Show or hide a field based on another field's value:
-
-- Select a **source field** from the form
-- Choose an **operator** (equals, not equals, contains, etc.)
-- Set the **trigger value**
-
-Example: Show a "Custom Budget" text field only when the "Budget Range" dropdown equals "Custom".
+Example: show a "Custom budget" field only when "Budget range" equals "Custom".
 
 ---
 
 ## Multi-Page Forms
 
-Organize longer forms across multiple pages for a better client experience:
+Split longer forms into pages:
 
-- Add pages using the **page tab bar** in the form builder
-- Drag fields onto different pages or set the page number in field settings
-- Clients see a **step wizard** with numbered progress indicators
-- **Per-page validation** — required fields must be filled before advancing to the next page
-- The **Submit** button only appears on the last page
+- Add a page with **+ Page** in the builder, and move fields between pages
+- Clients see numbered steps and must answer required fields before moving on
+- **Submit** appears on the last page
 
-This is ideal for comprehensive onboarding questionnaires with distinct sections (e.g., Company Info → Project Scope → Brand Guidelines → Technical Requirements).
+Click **Preview** to try the form as a client sees it, including pages and conditions.
 
 ---
 
-## Previewing Forms
+## Assigning Forms to Offerings
 
-Click **"Preview"** in the form builder to see exactly what clients will see, including:
+In the builder, choose which offerings use the form:
 
-- Multi-page navigation with back/forward buttons
-- Field rendering and layout
-- Validation feedback
-- Conditional visibility behavior
+- **By type**: all services or all digital products
+- **By category**: every offering in a category
+- **Individual**: pick offerings one by one
 
----
+One form can serve many offerings, but each offering has one form. If an offering already uses another form, you're asked before it's moved. Intake forms can also be used for ticket types.
 
-## Assigning Forms to Services
-
-Each intake form can be assigned to **one or more services**:
-
-- One form can serve multiple services (e.g., a general onboarding form)
-- Each service can only have one intake form
-- Removing a form from a service doesn't delete the form — it just unlinks them
-- Forms work with both project-based services and digital products
-
-> **See also:** [Services](./services/overview#intake-forms) for how intake forms fit into the service workflow
+> **See also:** [Services](./services/overview#intake-forms) for how forms fit into delivery
 
 ---
 
 ## Client Experience
 
-### Post-Purchase (Cart Checkout)
+Clients can answer the form:
 
-After purchasing a service that has an intake form, the client sees the form on the **purchase confirmation page**:
+- On the confirmation page right after checkout
+- From **Needs you** on their portal Home
+- From **My services**, with **Answer now**
+- From a reminder pop-up, which they can snooze for 24 hours
 
-1. A form card appears with the form name and description
-2. The client fills in the required and optional fields (with step wizard for multi-page forms)
-3. On submit, a success message confirms the submission
-4. The form disappears from the confirmation page after submission
+Anything the client already told you, in a quote request or at checkout, is filled in for them so they're never asked twice. Each purchase takes one submission.
 
-### Digital Assets (Digital Products)
+### Reminders
 
-For digital products with intake forms:
-
-1. The **Digital Assets** detail panel shows the form name and status
-2. If not submitted, a **"Submit Form"** button opens the form inline (no page navigation)
-3. After submission, a green **"Submitted"** badge replaces the button
-
-### Nudge System
-
-If a client hasn't submitted the intake form within 24 hours, the system sends a reminder notification prompting them to complete it.
+If the form isn't answered, the client's Owners and Admins get reminder emails after 24 and 72 hours. Three days after the contract starts, an unanswered form also shows under **Needs attention** on the organization.
 
 ---
 
 ## What Happens After Submission
 
-When a client submits an intake form:
+1. **The answers become a pinned project document**
+2. **The delivery clock starts**
+3. **Digital products are delivered**, unless the offering is set to manual fulfillment
+4. **Agency owners and the project lead are notified**
 
-1. **A project document is created** — Responses are formatted into a readable HTML document and saved as a **pinned document** in the project
-2. **A submission record is saved** — Linking the response data to the form, project, and submitter
-3. **The agency owner is notified** — A notification is sent so you can review the responses immediately
+The notification opens **Draft brief with AI**. It drafts a **Project brief** from the answers: summary, goals, scope, constraints and open questions. It flags answers that are missing or vague and proposes kickoff tasks from the offering's task template. Edit what you need and click **Apply** to add the brief to the project's docs and the tasks you ticked to the project. Amounts and anything that looks like a login are never sent to AI.
 
 ---
 
 ## Managing Intake Forms
 
-The Intake Forms page lets you manage all your forms in one place:
+The Intake Forms page lists each form with its status, number of fields and submissions, assigned offerings and last update. Filter by status or search by name.
 
 | Action | Description |
 |--------|-------------|
-| **View all forms** | See each form's name, status, field count, submission count, and assigned services |
-| **Filter by status** | Show only Draft, Published, or Archived forms |
-| **Search** | Find forms by name |
-| **Create forms** | Build new forms with the drag-and-drop builder |
-| **Edit forms** | Update questions, reorder fields, and change service assignments |
-| **Duplicate forms** | Copy an existing form as a starting point |
-| **Delete forms** | Remove forms (unlinks from all services first) |
-| **View submissions** | See the last 50 submissions for each form |
+| **Edit** | Change questions, pages and assignments |
+| **Duplicate** | Copy a form as a starting point; assignments aren't copied |
+| **Delete** | Removes a form with no submissions. A form with submissions is archived instead, so the answers are kept |
 
-### Who Can Access Intake Forms
+### Who Can Use Intake Forms
 
-| Role | Can Access |
-|------|:----------:|
+| Role | Access |
+|------|:------:|
 | Owner | ✓ |
 | Admin | ✓ |
 | Project Manager | ✓ |
 | Accountant | ✗ |
-| Team Member | ✗ |
-| Organization Users | ✗ |
+| Agency Member | ✗ |
+| Client portal users | ✗ |
 
-Intake Forms is a **Pro plan** feature. On the Free plan, the sidebar item shows a lock badge. Clicking it shows an upgrade prompt.
+Creating forms needs permission to edit services.
+
+### Plans
+
+Intake forms are included on **Pro** (up to 10 forms) and **Enterprise** (unlimited). On the Free plan the page shows an upgrade prompt.
 
 ---
 
@@ -249,6 +203,7 @@ Intake Forms is a **Pro plan** feature. On the Free plan, the sidebar item shows
 
 | Event | Who Gets Notified |
 |-------|-------------------|
-| Intake form submitted | Agency owner |
+| Intake form submitted | Agency owners and the project lead |
+| Form not yet answered | The client's Owners and Admins (after 24 and 72 hours) |
 
-> **See also:** [Services](./services/overview#intake-forms) for service integration · [Projects](./projects#project-documents) for where submissions are saved · [Settings](./settings/billing#plans--billing) for plan features
+> **See also:** [Services](./services/overview#intake-forms) · [Projects](./projects#project-documents) for where answers are saved · [Settings](./settings/billing#plans--billing) for plan features

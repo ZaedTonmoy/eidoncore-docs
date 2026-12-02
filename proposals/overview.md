@@ -3,86 +3,88 @@ title: "Proposal Basics"
 description: "Create professional proposals with a block-based builder, add line items, and manage proposal settings."
 ---
 
-Create professional, branded proposals and deliver them to clients for review, acceptance, or negotiation. The proposal builder supports rich content blocks, line item pricing, client signatures, version tracking, and automatic conversion to projects and invoices.
+Create professional, branded proposals and deliver them to clients for review, acceptance, or negotiation. The proposal builder supports content blocks, line item pricing, package choices, client signatures, version tracking, and conversion to a project and invoices.
 
 <Columns cols="2">
 <Card title="Delivery & Tracking" icon="send" href="/proposals/delivery">
-Send proposals, track views, and monitor engagement analytics
+Send proposals, track views, and manage share links
 </Card>
 <Card title="Conversion & Billing" icon="refresh-cw" href="/proposals/conversion">
-Turn accepted proposals into projects and invoices automatically
+Turn accepted proposals into projects and invoices
 </Card>
 </Columns>
 
 ---
 
+## The Proposals List
+
+Navigate to **Proposals** in the sidebar. The top strip shows your **Pipeline Value**, **Won Revenue** and acceptance rate, proposals **Awaiting Decision**, and those that **Need Attention**.
+
+| View | Shortcut | Description |
+|------|----------|-------------|
+| **Table** | `1` | Sortable list |
+| **Cards** | `2` | Visual cards with proposal summaries |
+| **Pipeline** | `3` | Board with columns Drafting, Client Review, Negotiation, Accepted / Won and Closed / Lost |
+
+Quick filters: **All**, **Active Pipeline**, **Awaiting Client**, **Won** and **Needs Attention**. Select several proposals to **Withdraw** or **Reactivate** them, or to **Archive** or **Unarchive** them.
+
+---
+
 ## Creating a Proposal
 
-Navigate to **Proposals** in the sidebar and click **"New Proposal"** (or press `N`).
-
-### Proposal Details
+Click **+ New Proposal** (or press `N`).
 
 | Field | Description |
 |-------|-------------|
+| **Organization** | The client organization (for private proposals) |
 | **Title** | A descriptive proposal title |
-| **Client** | The client organization (for private proposals) |
-| **Type** | **Private** (client-specific) or **Public** (open pitch link) |
-| **Reusable Package** | Toggle whether this public proposal can be accepted multiple times by different clients |
-| **Template** | Optionally start from a saved proposal template |
-| **Currency** | Currency for pricing (defaults to USD) |
-| **Expiry** | Number of days the proposal remains valid (default: 30 days) |
+| **Type** | **Private proposal** (for one client) or **Public offer link** |
+| **Reusable** | For public links: **Let several clients accept it (a reusable public package)** |
+| **Template (optional)** | Start from a saved template, or **Start from scratch** |
 
-### Private vs. Public Reusable Packages
+Currency and validity are set afterwards in the [Settings tab](#proposal-settings). A new proposal is valid for 30 days by default.
 
-Proposals support two distribution modes:
-- **Private Proposals**: Bound to a specific client organization in your CRM. Only authorized contacts in that organization can review and sign.
-- **Public Reusable Packages**: Evergreen public offers (`isReusable: true`) shared via public URL. When a prospect signs and completes the deposit, EidonCore automatically creates a new client organization, provisions their portal account, clones a child proposal record, and triggers project scaffolding.
+### Private vs. Public Proposals
+
+- **Private proposals** belong to one client organization. Only that organization's contacts can review and respond.
+- **Public offer links** are open self-serve links: anyone with the link can view the proposal. When they accept, they sign up or sign in, and the agreement, deposit and project are tied to their company.
+- **Reusable public packages** can be accepted by several clients. Each acceptance creates that client's own copy of the proposal.
 
 <Callout kind="tip">
-Use **Public Reusable Packages** for standardized service packages, discovery audits, or retainer onboarding on your marketing website.
+Use **reusable public packages** for standard packages, discovery audits, or retainer onboarding on your website.
 </Callout>
 
 ---
 
 ## Proposal Builder
 
-The proposal builder uses a **block-based editor** — add, reorder, and customize content blocks to build your proposal. Changes are **auto-saved** with a debounce delay, so you never lose work.
+The builder uses **blocks** — add, reorder, and edit them to build your proposal. Changes are **saved automatically** as you type.
 
-### Content Block Types
+### Block Types
 
-| Block | Purpose |
-|-------|---------| 
-| **Heading** | Section headings (H1–H3) |
-| **Text** | Rich text paragraphs |
-| **Image** | Uploaded images with captions |
-| **Divider** | Visual separator line |
-| **Spacer** | Vertical spacing |
-| **Pricing Table** | Line item pricing (qty, unit price, discounts, tax) |
-| **Total Summary** | Subtotal, discount, tax, and grand total |
-| **Scope of Work** | Rich text scope description |
-| **Timeline** | Project timeline and milestones |
-| **Terms** | Terms and conditions |
-| **Signature** | Client signature capture area |
-| **Deliverables** | Deliverables checklist |
-| **Testimonial** | Client testimonial quote |
-| **Case Study** | Past project showcase |
-| **Attachments** | File attachments |
-| **Video** | Embedded video (YouTube, Vimeo, Loom) |
-| **Team Bios** | Team member cards with bios |
-| **Pricing Configurator** | Interactive pricing option selector |
+| Group | Blocks |
+|-------|--------|
+| **Content** | **Heading** (three sizes), **Paragraph**, **Rich Text**, **Image** (with caption), **Video** (YouTube, Vimeo or Loom), **Attachments** |
+| **Sections** | **Scope of Work**, **Timeline**, **Terms & Conditions**, **Deliverables**, **Team Bios** |
+| **Financial** | **Pricing Table**, **Total Summary**, **Deposit Callout** |
+| **Layout** | **Divider**, **Spacer** |
+| **Signature** | Where the client signs |
+
+<Callout kind="info">
+Older proposals may contain a Pricing Configurator block. It's no longer offered; use optional line items or a package choice instead.
+</Callout>
 
 ---
 
 ## Line Items & Pricing
 
-The **Line Items** tab lets you manage individual pricing entries for your proposal.
+The **Line Items** tab holds the proposal's prices.
 
 ### Adding Line Items
 
-You can add line items in two ways:
-
-- **Manual items** — Enter a custom name, quantity, unit price, and optional discount or tax
-- **From Service Catalog** — Click **"Add from catalog"** to pull in services with their configured pricing. Billing type badges show whether an item is recurring (/mo, /yr), hourly (/hr), or one-time
+- **Manual items** — enter a name, quantity, unit price and optional discount
+- **From the service catalog** — pull in offerings at their catalog prices. Offerings in another currency can't be added. Needs a plan with the store (**Pro** or **Enterprise**)
+- **Add a package choice** — pick a [family](/services/families) and a billing period. Its tiers are added as **Choice of one**: the client picks exactly one, and only that tier is invoiced and set up
 
 ### Line Item Features
 
@@ -90,45 +92,41 @@ You can add line items in two ways:
 |---------|-------------|
 | **Quantity & Unit Price** | Set the quantity and per-unit price |
 | **Discounts** | Per-item percentage or fixed discount |
-| **Tax** | Per-item or proposal-level tax rate |
-| **Optional Items** | Mark items as optional — clients choose whether to include them during acceptance |
-| **Billing Type Badges** | Visual indicators: **RECURRING**, **SERVICE**, **ONE-TIME** |
+| **Optional Items** | Clients choose whether to include them when accepting. Tick **Pre-selected for the client** to have one ticked by default |
+| **Billing Type Badges** | **RECURRING**, **SERVICE**, **ONE-TIME** |
 
 ### Pricing Summary
 
-The proposal automatically calculates:
-
-- **Subtotal** — sum of all non-optional accepted items
+- **Subtotal** — sum of the included items
 - **Discount** — document-level percentage or fixed discount
-- **Tax** — applied to subtotal after discount
+- **Tax** — one proposal-level rate, applied after the discount
 - **Grand Total** — final amount
 
 <Callout kind="info">
-When a client accepts a proposal with optional items, the totals are **recalculated** based on which optional items they selected.
+When a client accepts, the totals are **recalculated** from the optional items and package tier they picked.
 </Callout>
+
+---
+
+## Proposal Settings
+
+The **Settings** tab holds:
+
+| Setting | Description |
+|---------|-------------|
+| **Pricing** | Currency, discount and tax rate |
+| **Deposit** | A percentage or fixed amount due on acceptance |
+| **On Acceptance** | What happens when the client accepts — see [Conversion & Billing](/proposals/conversion) |
+| **Payment Schedule** | Milestones (name, percentage, description) that add up to 100% |
+| **Validity** | **Valid For** (days) and the expiry date |
+| **Internal Notes** | Notes only your team sees |
+| **Share link** | Extend or replace the client's link — see [Delivery & Tracking](/proposals/delivery#share-links) |
 
 ---
 
 ## Proposal Templates
 
-Save any proposal as a **template** for reuse. Templates preserve:
-
-- All content blocks
-- Line item structure
-- Proposal settings
-
-Agency Owners and Admins can manage templates. When creating a new proposal, you can start from a template and customize it for the specific client.
-
----
-
-## Proposal Views
-
-The **Proposals** list page supports two views:
-
-- **Table view** — sortable list with status filter tabs
-- **Card view** — visual cards with proposal summaries
-
-Your view preference is saved automatically.
+Save a proposal's blocks, line items and settings as a **template**. Manage templates in **Settings › Templates** (Proposal Templates), where **New template from a proposal** copies an existing one. Agency Owners and Admins can manage templates.
 
 ---
 
@@ -136,11 +134,11 @@ Your view preference is saved automatically.
 
 | Action | Description |
 |--------|-------------|
-| **Download PDF** | Download the proposal as a PDF document |
-| **Print** | Opens a clean print-ready view of the proposal |
-| **Copy Share Link** | Copy the public share URL (available after sending) |
+| **Download PDF** | Download the proposal as a PDF |
+| **Print** | Opens a clean print-ready view |
+| **Copy Share Link** | Copy the client's link (available after the first send) |
 
-Proposals sent via email include the PDF as an attachment.
+Proposals sent by email include the PDF, in the client's language.
 
 ---
 
@@ -152,13 +150,13 @@ Proposals sent via email include the PDF as an attachment.
 | **Create** | Create new proposals | Owner, Admin, PM |
 | **Edit** | Edit proposal content and settings | Owner, Admin, PM (own only) |
 | **Send** | Send proposals to clients, approve reviews | Owner, Admin |
-| **Delete** | Delete proposals | Owner, Admin |
+| **Delete** | Delete and archive proposals | Owner, Admin |
 | **Convert** | Convert accepted proposals to projects/invoices | Owner, Admin |
 | **View All** | View all proposals regardless of ownership | Owner, Admin |
 | **Manage Templates** | Create, edit, and delete templates | Owner, Admin |
 
 <Callout kind="info">
-Proposals is a **Pro plan** feature. Free plan users will see a lock icon on the sidebar item with an upgrade prompt.
+Proposals are available on the **Pro** and **Enterprise** plans. On Free, the sidebar item shows a lock and an upgrade prompt.
 </Callout>
 
-> **See also:** [Delivery & Tracking](./proposals/delivery) for sending, analytics, and client actions · [Conversion & Billing](./proposals/conversion) for converting to projects and invoices
+> **See also:** [Delivery & Tracking](/proposals/delivery) for sending, analytics, and client actions · [Conversion & Billing](/proposals/conversion) for converting to projects and invoices

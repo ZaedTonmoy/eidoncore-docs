@@ -1,41 +1,40 @@
 ---
 title: "Advanced Features"
-description: "Explore advanced ticketing features — SLA tracking, CSAT ratings, canned templates, ticket merging, auto-assignment, custom statuses, and automation integration."
+description: "Explore advanced ticketing features — SLA tracking, CSAT ratings, canned templates, AI reply drafts, ticket merging, auto-assignment, custom statuses, forms and automation integration."
 ---
 
 # Advanced Features
 
-Beyond core CRUD, the ticketing system offers powerful features for agencies that handle high-volume client support.
+Beyond core ticket handling, the ticketing system offers powerful features for agencies that handle high-volume client support.
 
 ## SLA tracking
 
-Service Level Agreements define your response and resolution commitments per priority level.
+Service Level Agreements define your first-response and resolution commitments per priority level. Set targets with **SLA** on the **Tickets** page (see [Ticket Basics](./overview#priority-levels)).
 
-### How SLA computation works
+### How SLA time is counted
 
 <Callout kind="alert">
-  Simple `resolvedAt - createdAt` math is **wrong** for SLA. If a ticket bounces between "In Progress" and "Waiting on Client" — paused for 4 days out of 5 — the actual active time is 1 day, not 5.
+  Simple "resolved minus created" math is **wrong** for SLA. If a ticket bounces between "In Progress" and "Waiting on Client" — paused for 4 days out of 5 — the actual active time is 1 day, not 5.
 </Callout>
 
-The system uses an **accumulator approach**:
+The system accumulates **active time** only:
 
 1. Every status change logs the time spent in the previous status
-2. If the previous status had **SLA active** (e.g., Open, In Progress), that duration is added to the accumulated active time
-3. If the previous status had **SLA paused** (e.g., Waiting on Client), time is logged but **not** added to the accumulator
-4. SLA breach checks compare accumulated active time against the target — not wall-clock time
+2. Time in a status with **SLA active** (e.g., Open, In Progress) counts toward the target
+3. Time in a status that **pauses SLA** (e.g., Waiting on Client), or while the ticket is resolved or closed, does not count
+4. With saved **business hours**, only time inside your working hours counts
 
-### SLA breach handling
+### SLA alerts
 
-- **Warning at 80%** — `TICKET_SLA_WARNING` notification to the assigned agent and agency owner (P1 priority, bypasses email digests)
-- **Breach at 100%** — `TICKET_SLA_BREACHED` notification to owner and admin; ticket flagged as breached
-- **Optional escalation** — configure automation rules to auto-reassign breached tickets
+- **Warning at 80%** of the target — the assignee is notified (or the default responders, usually owners and admins, when the ticket is unassigned)
+- **Breach at 100%** — the same people are notified and the ticket is flagged as breached
+- **First response** — tickets nobody on your side has answered yet get their own warning and breach alerts
+- **Optional escalation** — use the **SLA breached** automation trigger to reassign or escalate breached tickets
 
-### First response time
-
-First response time = `firstRespondedAt - createdAt`. Only **public replies** by agency agents count (not internal notes).
+Only **public replies** by your team count as a first response (not internal notes).
 
 <Callout kind="info">
-  SLA tracking requires the **Pro plan** or higher. Starter plan users see an upgrade prompt.
+  SLA tracking requires the **Pro plan** or higher. Free plan users see an upgrade prompt.
 </Callout>
 
 ## CSAT ratings
@@ -43,12 +42,12 @@ First response time = `firstRespondedAt - createdAt`. Only **public replies** by
 When a ticket is resolved, the client can rate their experience:
 
 - **1–5 star rating** with optional text comment
-- Prompted via the resolution notification email and in-app
-- Org Owner, Org Admin, and Org Member (on their own tickets) can submit ratings
-- Feeds into **Reports → Support** tab, **CRM health scoring**, and **CRM activity timeline**
+- Prompted via the resolution notification email and in the portal
+- Org Owners and Org Admins can rate any of their organization's tickets; Org Members can rate tickets they reported or watch
+- Feeds into the **Support** report, client health scoring and the client's activity timeline
 
 <Callout kind="info">
-  CSAT ratings require the **Pro plan** or higher (`ticketCsat` feature flag).
+  CSAT ratings require the **Pro plan** or higher.
 </Callout>
 
 ## Canned response templates
@@ -56,28 +55,41 @@ When a ticket is resolved, the client can rate their experience:
 Save frequently used responses as reusable templates:
 
 - **Title and content** — rich text body with categories and optional shortcut keys
-- **Template management** — Owner, Admin, and PM can create, edit, and delete
-- **Quick insert** — all agents can insert templates from a dropdown in the reply editor
+- **Template management** — under **Settings › Ticket Settings › Templates**, for people who can manage tickets
+- **Quick insert** — agents insert templates from the reply editor
 
 <Callout kind="info">
-  Canned templates require the **Pro plan** or higher (`ticketTemplates` feature flag).
+  Canned templates require the **Pro plan** or higher.
 </Callout>
+
+## AI reply drafts
+
+In a ticket, AI can draft your next message so you start from more than a blank box:
+
+- **Draft reply** writes a reply to the client's latest message, grounded in the ticket's conversation and the client's record
+- **Draft internal note** writes a note for your team instead
+- The draft is added to your editor. Review and edit it, then send it yourself. AI never sends anything on its own
+- If AI is unavailable, an offline draft (written without AI) is added and labelled as such
+
+AI drafting uses your workspace's monthly AI allowance and follows your agency's AI settings.
 
 ## Ticket merging
 
 When duplicate tickets arrive, merge them:
 
-1. Open the source ticket → **"Merge into..."**
+1. Open the duplicate ticket → **Merge into...**
 2. Search for the target ticket
-3. The system re-parents replies, re-links time entries, merges watchers, adds an internal note, marks the source as merged, and notifies the reporter
+3. Replies and time entries move to the target, watchers are combined, an internal note is added, the duplicate is marked as merged, and the reporter is notified
+
+Triage also flags likely duplicates and offers **Merge into** for them.
 
 <Callout kind="alert">
-  Cannot merge a ticket into itself or merge an already-merged ticket. Owner, Admin, and PM only.
+  A ticket can't be merged into itself, and an already-merged ticket can't be merged again. Merging needs permission to manage tickets and the **Pro plan** or higher.
 </Callout>
 
 ## Auto-assignment rules
 
-Route tickets automatically (Enterprise plan):
+Route tickets automatically (Enterprise plan) under **Settings › Ticket Settings › Assignment Rules**:
 
 | Method | Description |
 |--------|-------------|
@@ -89,26 +101,26 @@ Route tickets automatically (Enterprise plan):
 
 ## Custom statuses
 
-Create statuses beyond the 6 defaults with custom names, colors, sort order, SLA pause behavior, and resolution flags. Drag-and-drop reordering supported.
+Create statuses beyond the 6 defaults with custom names, colors, sort order, SLA pause behavior, and resolution flags under **Settings › Ticket Settings › Statuses**.
 
 <Callout kind="info">
-  Custom statuses require the **Pro plan** or higher (`ticketCustomStatuses` feature flag).
+  Custom statuses require the **Pro plan** or higher.
 </Callout>
 
 ## Convert to task
 
 When internal work is needed:
 
-1. Click **"Convert to Task"** on the ticket
-2. Select the target project
+1. Click **Convert to Task** on the ticket (or **Convert** in Triage)
+2. Select a project of the ticket's organization, and optionally a list
 3. A linked task is created with the ticket subject and description
 4. The ticket tracks the client conversation; the task tracks the work
 
 ## Convert to proposal
 
-Turn **Feature Request** and **Change Request** tickets into proposals:
+Turn **Feature Request** and **Change Request** tickets into proposals (**Pro plan** or higher):
 
-1. Click **"Convert to Proposal"**
+1. Click **Convert to Proposal** (or **Convert › Proposal** in Triage)
 2. A new proposal is created with pre-filled subject and description
 3. Creates a natural pipeline: **support request → proposal → billable project**
 
@@ -116,72 +128,65 @@ Turn **Feature Request** and **Change Request** tickets into proposals:
 
 ### Manual time entry and live timer
 
-Log time via **"Log Time"** or start a **live timer** from the ticket drawer.
+Agents can **Log time** or start a **live timer** from the ticket.
 
 ### Billing pathways
 
 | Path | When | How |
 |------|------|-----|
-| **Service deduction** | Ticket linked to a support retainer | Auto-deducts from `balanceHoursRemaining` |
-| **Invoice generation** | No service link | Unbilled time on CRM "Support Time" tab → "Generate Support Invoice" |
+| **Service deduction** | Ticket linked to a support retainer | Logged hours are deducted from the service's remaining balance |
+| **Invoice** | No service link | Unbilled ticket time appears in the client organization's time list and can be billed with **Bill time** {/* VERIFY: confirm Bill time picks up ticket time for an organization */} |
 
 <Callout kind="alert">
-  Ticket time entries do **not** appear in project budget tabs. Support and project billing stay separate.
+  Ticket time entries do **not** count toward project budgets. Support and project billing stay separate.
 </Callout>
 
-> **See also:** [Tasks](../tasks/collaboration#time-tracking) for task-level time tracking · [Projects](../projects#time-tracking) for project-level time tracking · [Clients](../clients/contracts#time--billing) for organization-level time billing · [Services](../services/pricing#hours--credits-tracking) for service hour deductions · [Reports](../reports) for time reports
-
-## ✨ AI Draft Reply
-
-Speed up ticket resolution with context-grounded AI reply generation inside the TicketDrawer:
-
-- **Context Grounding** — The AI analyzes the ticket conversation, client history, linked service agreements, and internal notes
-- **Tone Selection** — Choose between **Professional**, **Friendly**, **Technical**, or **Concise** depending on the client relationship
-- **Draft Composer** — The generated reply populates directly into your reply editor so you can review, edit, and approve before sending
-- **Never Auto-Sent** — AI replies are always drafts requiring human review
+> **See also:** [Tasks](../tasks/collaboration#time-tracking) for task-level time tracking · [Projects](../projects#time--budget) for project-level time tracking · [Clients](../clients/contracts#time--billing) for organization-level time billing · [Services](../services/pricing#hours--credits-tracking) for service hour deductions · [Reports](../reports#time-export) for time export
 
 ## Inbound Email Replies
 
 Clients and stakeholders can collaborate on tickets directly from their email inboxes:
 
-- Notification emails include a signed cryptographic header and formatted reply address
-- Clients simply hit "Reply" in Outlook, Gmail, Apple Mail, or any standard mail app
-- EidonCore validates DKIM signatures for spoof prevention and appends the reply as a public comment
+- Notification emails carry a reply address unique to the ticket
+- Clients simply hit **Reply** in Outlook, Gmail, Apple Mail, or any standard mail app
+- The reply is checked for spoofing and added to the ticket as a public reply
 - Email signatures and quoted reply chains are stripped automatically to keep threads clean
 
-## Ticket Form Mapping
+## Ticket forms
 
-Connect custom client intake questionnaires directly to your support desk:
+Ask clients the right questions for each kind of request (**Pro plan** or higher):
 
-- Map specific form fields to ticket **Type**, **Priority**, and **Target Assignee**
-- When a client submits the form, a ticket is created with mapped fields pre-populated
-- Eliminates manual triage for repetitive service inquiries or structured bug reports
+- Build forms under **Settings › Ticket Settings › Forms** and link them to a ticket **Type**
+- When a client picks that type in the **New request** sheet, the form's extra questions appear
+- Answers are saved on the ticket, so your team has what it needs without a back-and-forth
 
 ## Automation integration
 
-5 triggers and 4 actions integrate with the automation engine:
+Tickets work with the [automation studio](../automations):
 
-**Triggers:** `ticket_created`, `ticket_status_changed`, `ticket_assigned`, `ticket_resolved`, `ticket_sla_breached`
+**Triggers:** ticket created, status changed, assigned, resolved, SLA breached, reply added, client replied, agent replied, internal note added, priority changed, type changed, tags changed.
 
-**Actions:** `assign_ticket`, `update_ticket_status`, `create_ticket`, `ai_triage_ticket`
+**Actions:** assign ticket, change status, change priority, change type, add or remove a tag, add an internal note, create a ticket, and **AI triage**.
 
 <Callout kind="tip">
-  Use `ai_triage_ticket` to automatically evaluate inbound ticket sentiment and escalate urgent issues without human delay.
+  **AI triage** reads the ticket and adds an internal note with its sentiment, key issues, suggested priority and a draft reply. With escalation turned on, it can raise a Low or Medium ticket to High, but never to Urgent; that stays a person's call.
 </Callout>
 
 ## Notifications
 
-9 notification types covering the full ticket lifecycle: created, assigned, client replied, agent replied, resolved, reopened, SLA warning, SLA breached, and escalated. All support bell, email, and Slack delivery.
+Ticket notifications cover the full lifecycle: created, assigned, status changed, client replied, agent replied, resolved, reopened, CSAT received, SLA warning, SLA breached, and escalated. They support bell, email and Slack delivery.
 
 ## Plan availability
 
-| Feature | Starter | Pro | Enterprise |
-|---------|:-------:|:---:|:----------:|
-| Core ticketing | ✅ (50 max) | ✅ (unlimited) | ✅ |
+| Feature | Free | Pro | Enterprise |
+|---------|:----:|:---:|:----------:|
+| Core ticketing and Triage | ✅ (100 open) | ✅ (500 open) | ✅ (unlimited) |
 | SLA tracking | ❌ | ✅ | ✅ |
 | CSAT ratings | ❌ | ✅ | ✅ |
 | Canned templates | ❌ | ✅ | ✅ |
+| Ticket forms | ❌ | ✅ | ✅ |
 | Ticket merging | ❌ | ✅ | ✅ |
 | Custom statuses | ❌ | ✅ | ✅ |
+| Convert to proposal | ❌ | ✅ | ✅ |
+| Email-to-ticket | ❌ | ✅ (1 mailbox) | ✅ (unlimited mailboxes) |
 | Auto-assignment | ❌ | ❌ | ✅ |
-| Email-to-ticket | ❌ | ❌ | ✅ |

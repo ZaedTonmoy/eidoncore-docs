@@ -131,7 +131,7 @@
                     "path": "services/overview"
                   },
                   {
-                    "title": "Service Builder",
+                    "title": "Offering Studio",
                     "path": "services/builder"
                   },
                   {
@@ -139,8 +139,16 @@
                     "path": "services/pricing"
                   },
                   {
-                    "title": "Client Catalog",
+                    "title": "Families & Add-ons",
+                    "path": "services/families"
+                  },
+                  {
+                    "title": "Store & Checkout",
                     "path": "services/catalog"
+                  },
+                  {
+                    "title": "Sales & Quote Requests",
+                    "path": "services/sales"
                   }
                 ]
               },
@@ -193,6 +201,11 @@
                 "title": "Reports",
                 "path": "reports",
                 "icon": "bar-chart"
+              },
+              {
+                "title": "Expenses",
+                "path": "expenses",
+                "icon": "receipt"
               }
             ]
           },
@@ -323,8 +336,16 @@
                     "path": "invoicing/payments"
                   },
                   {
+                    "title": "Tax & Compliance",
+                    "path": "invoicing/tax-compliance"
+                  },
+                  {
                     "title": "Recurring Invoices",
                     "path": "invoicing/recurring"
+                  },
+                  {
+                    "title": "Accounting Sync",
+                    "path": "invoicing/accounting"
                   },
                   {
                     "title": "Analytics & Branding",
