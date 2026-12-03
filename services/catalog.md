@@ -150,7 +150,7 @@ Cart links sell at your catalog prices. For custom prices or a signature, send a
 
 Put a buy button or a family's pricing table on your own website. Copy the code from **Share › Embed** on an offering, or from **Storefront › Embeds**. Embeds work only on the domains you allow in Storefront settings.
 
-{/* VERIFY: embeds default to Pro and Enterprise in code (storefrontEmbeds); confirm the plans that include them */}
+Embeds are part of **Pro** and **Enterprise**.
 
 ---
 

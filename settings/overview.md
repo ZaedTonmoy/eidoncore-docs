@@ -105,7 +105,7 @@ If you **own** the workspace, deleting your account also **closes the workspace*
 
 Records the workspace must keep by law, such as issued invoices, credit notes and payments, stay with the workspace, and work you added shows as "Deleted user".
 
-Anyone can also read how to delete their account — in the phone app or on the web — on the public **Delete your account** page (`/delete-account`), without signing in. {/* VERIFY: the public address to give customers for the delete-account page (platform domain vs. each workspace's address) */}
+Anyone can also read how to delete their account — in the phone app or on the web — on the public **Delete your account** page, without signing in: `app.eidoncore.com/delete-account`, or `/delete-account` on your workspace's own address.
 
 ---
 
@@ -144,7 +144,7 @@ These pages appear for members whose permissions cover them:
 
 | Page | What it covers |
 |------|---------------|
-| **Integrations** | Stripe, Slack, Gmail & email, accounting (QuickBooks / Xero) and the [AI Connector](./ai-connector) |
+| **Integrations** | Stripe, Slack, Gmail & email, accounting (QuickBooks / Xero) and the [AI Connector](./ai-connector). See [Integrations](./integrations) for everything EidonCore connects to |
 | **Tickets** | Ticket statuses, response templates, assignment rules, default responders and forms |
 | **Templates** | Project templates and proposal templates |
 | **Custom Fields** | Extra fields for organizations |

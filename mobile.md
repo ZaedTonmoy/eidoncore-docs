@@ -37,7 +37,9 @@ graph TD
 
 <Tabs>
   <Tab title="Phone App (iOS & Android)" icon="smartphone">
-    The **EidonCore app** for iPhone and Android: {/* VERIFY: whether the app is available in the App Store and Google Play, and the store names to give */}
+    The **EidonCore app** for iPhone and Android. If you can't find it in your phone's app store, use the installable web app on the next tab; it works on any phone. {/* VERIFY: is the app published in the App Store and Google Play? If yes, add the store links */}
+
+    In the app:
 
     - Lock the app with **Face ID** or **fingerprint**
     - Switch between your workspaces

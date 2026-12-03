@@ -95,10 +95,11 @@ White label is included on Enterprise and lifetime tiers 2–5. It removes platf
 
 Your team and clients can install the workspace as an app on their phone or computer. The installed app uses your **brand name**, an icon made from your **favicon or logo**, and your **brand color**. It works from your workspace address and from any [custom domain](#custom-domains).
 
-- On iPhone and iPad, open the workspace in Safari and choose **Share › Add to Home Screen**.
+- On iPhone and iPad, open the workspace in Safari, tap **Share**, choose **Add to Home Screen** and tap **Add**.
+- On Android, once you're signed in, Chrome, Edge and similar browsers show an **Install App** banner at the bottom of the screen; tap **Install**. If you closed it, it comes back after 7 days, or use the browser's menu › **Install app**.
+- On a computer, use the browser's own install option (for example the install icon in Chrome's or Edge's address bar).
+- Clients can also choose **Install this app** in the portal's account menu; on iPhone and iPad it shows these steps.
 - When you change your logo or color, the installed app picks up the change after a while. iOS keeps the icon it was installed with, so reinstall to see a new icon there.
-
-{/* VERIFY: exact install guidance text and whether Android/desktop show an install prompt automatically */}
 
 ---
 
@@ -110,14 +111,14 @@ Choose a provider and the connection details are filled in for you:
 
 | Provider | What You Enter |
 |----------|----------------|
-| **SMTP** | Your server host, port, username, password and encryption (TLS or SSL) |
-| **Resend** | Your API key |
-| **Postmark** | Your server token |
-| **SendGrid** | Your API key |
-| **Mailgun** | Your SMTP username and password |
-| **Emailit** | Your username and API key |
+| **SMTP** | **SMTP Host**, **Port**, **Username**, **Password** and **Encryption** (TLS or SSL) |
+| **Resend** | **Resend API Key** (the username is filled in for you) |
+| **Postmark** | Your server token in both **Server Token** fields |
+| **SendGrid** | **SendGrid API Key** (the username is filled in for you) |
+| **Mailgun** | **SMTP Username** and **SMTP Password** |
+| **Emailit** | **Username** and **Emailit API Key** |
 
-{/* VERIFY: credential field names per provider (only the host/port defaults are confirmed in code) */}
+With a named provider, the host, port and encryption are set for you and can't be changed.
 
 Then set the **From Email** and **Reply-to Email**, turn on **Enable**, and save. Use **Test Email › Test saved configuration** to send yourself a test message; it tests what is saved, so save your changes first.
 

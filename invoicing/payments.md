@@ -27,8 +27,6 @@ To offer bank payments through Stripe, turn on **Bank transfers** and **ACH Dire
 | **Bank first above** | Above this amount the pay panel leads with **Pay by bank** |
 | **Methods offered** | Card, Link, ACH Direct Debit, SEPA Direct Debit, Bank transfer, Bacs, BECS and pre-authorized debit. With none chosen, your Stripe Dashboard decides |
 
-{/* VERIFY: the embedded payment form, wallets and wallet domains are behind platform switches in code; confirm they are switched on for every workspace. */}
-
 ### Bank Accounts, Wallets and Payment Links
 
 Add up to 20 ways to get paid **per currency**, shown on invoices and the pay page with copy buttons and the reference to use:
@@ -136,8 +134,6 @@ Each policy can add the fee again every few days while the balance is unpaid and
 Rules on late fees and statutory interest differ by country and state. Check local law before you turn a policy on.
 </Callout>
 
-{/* VERIFY: late fees run behind a platform switch in code; confirm they are switched on for every workspace. */}
-
 ---
 
 ## Deposits, Payment Schedules & Plans
@@ -171,8 +167,6 @@ Reward clients who pay in full by a date: in the editor's **Payment** section, t
 
 Autopay charges a client's saved payment method automatically, with an email before each charge.
 
-{/* VERIFY: card autopay also runs behind a platform switch in code; confirm it is switched on for every workspace. */}
-
 1. Turn on **Card autopay** in **Settings › Invoices › Ways to get paid** and choose how many days before each charge the client is emailed
 2. Turn it on for each client on their record under **Commercial › Time & billing**
 3. The client saves a card when paying an invoice or from their portal (or use **Copy a link for the client to save a card**)
@@ -184,8 +178,6 @@ More options in **Ways to get paid**:
 - **Collect each instalment automatically** — charge each instalment of a payment schedule on its due date
 - **Client-chosen payment dates** — clients pick the day they're charged, up to the due date plus 0–30 grace days; reminders pause until then
 - **Bank-debit autopay** — clients pay from a US bank account (ACH, USD invoices) or by SEPA Direct Debit (EUR invoices), or save Link details
-
-{/* VERIFY: bank-debit autopay shows "isn't available on this platform yet" when its platform switch is off; confirm it is live. */}
 
 Turning autopay on or changing its settings asks for your password, and every owner is told.
 
@@ -245,8 +237,6 @@ Open **Refund…** on a paid or partly paid invoice:
 A refund made in your Stripe Dashboard and the same refund recorded here count once, in either order, and the client is told once. Amounts are rounded the way the invoice's currency does; an amount too small to pay back is refused. A fully refunded invoice becomes **Refunded**; a partly refunded invoice becomes due again while money is still owed.
 
 Refund statuses: Pending → Refunded / Failed.
-
-{/* VERIFY: "Refund via Stripe" (and Adjust's Stripe refund option) runs behind a platform switch in code; confirm it is switched on for every workspace. */}
 
 ---
 

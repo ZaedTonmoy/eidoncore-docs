@@ -78,6 +78,8 @@ The **Overview** tab of each organization starts with **Needs attention**, a rul
 
 On each item, **Draft with AI** writes a suggested next action. **Snooze** hides it for 7 days with a reason; only you stop seeing it.
 
+To reach out to several quiet clients at once, select them on the Organizations list and choose **Draft re-engagement…** — see [Re-engagement Drafts](./reengagement).
+
 ---
 
 ## Next Steps

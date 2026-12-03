@@ -167,6 +167,6 @@ Attach files to tasks from the task drawer. They're stored on the task and linke
 
 An upload that would go over your limit is refused, and the workspace owners are notified.
 
-{/* VERIFY: storage and largest-file values are the default plan values in code; confirm they match the live plans */}
+**Settings › Plan & Billing** shows your plan's exact storage and how much is used.
 
 > **See also:** [Settings](/settings/billing#plans--billing) for plan details and upgrading

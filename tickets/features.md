@@ -135,7 +135,7 @@ Agents can **Log time** or start a **live timer** from the ticket.
 | Path | When | How |
 |------|------|-----|
 | **Service deduction** | Ticket linked to a support retainer | Logged hours are deducted from the service's remaining balance |
-| **Invoice** | No service link | Unbilled ticket time appears in the client organization's time list and can be billed with **Bill time** {/* VERIFY: confirm Bill time picks up ticket time for an organization */} |
+| **Invoice** | No service link | Unbilled ticket time appears in the client organization's time list and can be billed with **Bill time** |
 
 <Callout kind="alert">
   Ticket time entries do **not** count toward project budgets. Support and project billing stay separate.

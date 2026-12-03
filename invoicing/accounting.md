@@ -7,8 +7,6 @@ Connect **QuickBooks Online** or **Xero** to send your invoicing to your books a
 
 Open **Settings › Integrations › Accounting**. One accounting app can be connected at a time — disconnect one before connecting the other. Accounting sync is available on every plan.
 
-{/* VERIFY: the QuickBooks and Xero connections show "isn't available yet" until the platform's apps are configured; confirm both are live. */}
-
 ---
 
 ## Who Can Do What

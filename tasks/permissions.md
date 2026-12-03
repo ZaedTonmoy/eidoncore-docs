@@ -12,7 +12,7 @@ Every task in a project is either **Shared** with the client or **Internal**:
 | **Shared** (default) | Your team, plus the client's portal users for that project |
 | **Internal** | Only the people the task was given to, plus the agency Owner. Client users never see it |
 
-The **Work** tab shows each task's visibility, and you can filter by it. Internal tasks are left out of client-facing places such as the client's project page and project templates. {/* VERIFY: where staff switch a task between Shared and Internal in the current UI; the task panel shows no visibility control */}
+The **Work** tab shows each task's visibility, and you can filter by it. Internal tasks are left out of client-facing places such as the client's project page and project templates. {/* VERIFY: no web or phone screen lets staff switch a task between Shared and Internal today; add a control, or leave the docs silent on how? */}
 
 ### What Each Role Sees
 

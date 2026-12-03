@@ -19,7 +19,7 @@ Clients start one with **New request**, which asks **What do you need?**
 | **A quote for something new** | A quote request |
 | **Just a question** | A message to your team |
 
-**Prefer email? Get your request address** gives clients an address to send requests from their inbox. It appears when your workspace's email integration is connected, you're on **Pro** or higher, and the organization has **Client requests by email** turned on. {/* VERIFY: the request address needs the workspace's Gmail email integration switched on; confirm the customer-facing name of that setting. */}
+**Prefer email? Get your request address** gives clients an address to send requests from their inbox. It appears when **Email integration is on for this workspace** is switched on in **Settings › Integrations › Gmail & email**, you're on **Pro** or higher, the organization has **Client requests by email** turned on, and the client's role has **Send Requests by Email**.
 
 ### Projects
 

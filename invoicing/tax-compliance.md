@@ -67,7 +67,7 @@ On the client record under **Commercial › Time & billing**, set the client's *
 
 Under **On documents** in the **Taxes** tab, enter your VAT, GST, BIN or EIN number, choose whether to show it on documents, and add your registration number.
 
-{/* VERIFY: online VAT number checks (VIES for EU, HMRC for UK) only run when switched on for the platform; otherwise only the format is checked. Confirm before documenting the checks. */}
+{/* VERIFY: are online VAT number checks (VIES for EU, HMRC for UK) switched on in production? Off by default (format check only); if on, document them here */}
 
 ---
 
@@ -129,9 +129,9 @@ A **country pack** sets your country's invoice titles, required fields and legal
 
 ### VAT in Your Local Currency
 
-Turn on **Show VAT in my local currency** so invoices in another currency also show their VAT in your local currency, at the rate on the tax point. Choose the rate source — **ECB reference rate**, **HMRC monthly rate** or **Entered on each invoice**. Some country packs require this.
+Turn on **Show VAT in my local currency** so invoices in another currency also show their VAT in your local currency, at the rate on the tax point. Choose the rate source — **ECB reference rate**, **HMRC monthly rate** or **Entered on each invoice**. Some country packs require this. When no published rate is available for the date, the invoice asks you to enter the rate yourself.
 
-{/* VERIFY: published ECB/HMRC rates only load when switched on for the platform; otherwise the rate is entered on each invoice. */}
+{/* VERIFY: are published ECB/HMRC rates switched on in production? (off by default; until then every rate is typed on the invoice) */}
 
 ---
 

@@ -228,6 +228,10 @@
                     "path": "clients/crm"
                   },
                   {
+                    "title": "Re-engagement Drafts",
+                    "path": "clients/reengagement"
+                  },
+                  {
                     "title": "Contracts & Services",
                     "path": "clients/contracts"
                   }
@@ -373,6 +377,10 @@
                   {
                     "title": "Plans & Billing",
                     "path": "settings/billing"
+                  },
+                  {
+                    "title": "Integrations",
+                    "path": "settings/integrations"
                   },
                   {
                     "title": "AI Connector",

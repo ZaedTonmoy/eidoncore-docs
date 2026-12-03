@@ -55,8 +55,6 @@ Turn client emails into workspace tasks and tickets from Gmail, or by forwarding
 
 Connect your QuickBooks Online company or Xero organization to send invoices, payments and credit notes automatically. Nothing is pulled back, and nothing in your accounting software is overwritten unless you ask. Owners and admins connect and disconnect; disconnecting stops sending but leaves what was already sent in place.
 
-{/* VERIFY: whether both connections are available to every workspace now (QuickBooks card can read "isn't available yet") */}
-
 ---
 
 ## Roles & Permissions
@@ -96,7 +94,7 @@ Custom client roles hold client portal permissions only, so only those are liste
 
 On Enterprise (and lifetime tiers 2–5), the workspace owner can **view as** a team member or a client to see the workspace exactly as they see it. It is read-only: every change is refused while you view as someone, and opening their conversations doesn't mark anything as read for them.
 
-{/* VERIFY: exact place of the "View as" button (team member page and client contact page) */}
+To start, open a team member's profile, go to the **Access** tab and click **View as member**. For a client contact, open their organization's **People** tab, select the person and click **View as** under **Portal access**.
 
 ---
 
