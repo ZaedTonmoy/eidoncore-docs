@@ -25,7 +25,7 @@ The page has these parts:
 | **Danger Zone** | Cancel your subscription |
 
 <Callout kind="info">
-Prices are set by EidonCore and can change. The pricing page and **Settings › Plan & Billing** always show today's prices, and annual billing costs less than twelve monthly payments. {/* VERIFY: publish today's Pro and Enterprise prices? They're set in the plan console, not in code (originally $29/$290 Pro, $79/$790 Enterprise) */}
+Today's prices: **Free** is $0. **Pro** is $29 a month, or $276 a year ($23 a month) billed annually. **Enterprise** is $79 a month, or $756 a year ($63 a month) billed annually. Prices are set by EidonCore and can change; the [pricing page](https://eidoncore.com/pricing/) and **Settings › Plan & Billing** always show today's prices.
 </Callout>
 
 ---
@@ -231,7 +231,7 @@ When your plan includes less — a downgrade, a cancellation, or a trial that en
 
 ### Trial
 
-When a trial is offered, a new workspace starts on a trial of a paid plan, and **Your plan** shows the days left. You'll get reminders **7 days** and **1 day** before it ends. If you don't subscribe, the workspace moves to the Free plan and keeps all its data. {/* VERIFY: is a trial offered right now, and is it still 14 days of Pro? */}
+A new workspace starts on a **14-day free trial of Pro**, with no credit card required, and **Your plan** shows the days left. You'll get reminders **7 days** and **1 day** before it ends. If you don't subscribe, the workspace moves to the Free plan and keeps all its data.
 
 ### Seats
 

@@ -1,6 +1,6 @@
 ---
 title: "Changelog"
-description: "All notable changes, new features, improvements, and bug fixes across every Eidoncore platform release."
+description: "All notable changes, new features, improvements, and bug fixes across every EidonCore platform release."
 ---
 
 All notable changes to the EidonCore platform.

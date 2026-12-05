@@ -25,7 +25,7 @@ Enter your **First name**, **Last name**, **Email** and **Password** (at least 8
 Your workspace subdomain is set up automatically. No DNS setup is needed.
 
 <Callout kind="info">
-Already have an Eidoncore account with that email in another workspace? Registration still works: the verification email lets you set your password for the new workspace.
+Already have an EidonCore account with that email in another workspace? Registration still works: the verification email lets you set your password for the new workspace.
 </Callout>
 
 ### Onboarding Questionnaire
@@ -61,15 +61,14 @@ Until you verify, you'll get reminder emails. A workspace that isn't verified wi
 
 ### Free Trial
 <Callout kind="success">
-When a trial is offered, a new workspace starts with a free trial of a paid plan, with no credit card required. When the trial ends, your workspace moves to the Free plan unless you subscribe. You can see your trial and plan under **Settings › Plan & Billing**.
-{/* VERIFY: is a trial offered right now, and is it still 14 days of Pro? */}
+A new workspace starts with a **14-day free trial of Pro**, with no credit card required. When the trial ends, your workspace moves to the Free plan unless you subscribe. You can see your trial and plan under **Settings › Plan & Billing**.
 </Callout>
 
 Have a lifetime licence code? Enter it on the **Redeem your lifetime licence** page at `register.eidoncore.com/redeem` to apply it to a new workspace or one you already have.
 
 ### Sending Limits for New Workspaces
 
-To protect email deliverability for everyone, a new workspace can send at most **50 emails a day** to people outside the workspace during its first 14 days, through Eidoncore's email service.
+To protect email deliverability for everyone, a new workspace can send at most **50 emails a day** to people outside the workspace during its first 14 days, through EidonCore's email service.
 
 - Sign-in and invitation emails never count toward the limit.
 - Email sent through your own email server (configured in Settings) is not limited.
@@ -81,7 +80,7 @@ To protect email deliverability for everyone, a new workspace can send at most *
 
 ## Onboarding & Setup Guide
 
-When you sign in for the first time, Eidoncore helps you get set up:
+When you sign in for the first time, EidonCore helps you get set up:
 
 <Steps>
 <Step title="Welcome dialog" icon="sparkles">
@@ -121,7 +120,7 @@ Click **Forgot Password?** on the sign-in page. You'll receive an email with a r
 
 ## Choosing Your Language
 
-Eidoncore is available in **English**, **Español**, **Français**, **Deutsch**, **日本語** and **বাংলা**.
+EidonCore is available in **English**, **Español**, **Français**, **Deutsch**, **日本語** and **বাংলা**.
 
 - **Your language:** open the account menu and choose **Language**, or go to **Settings › Profile**. Choose **Use agency default** to follow your workspace.
 - **Workspace default:** set **Default Language** in **Settings › Branding**. It applies to everyone who hasn't chosen their own, including your clients.
@@ -172,7 +171,7 @@ Project managers with access to reports can switch to the **Management overview*
 
 ## Understanding Roles
 
-Eidoncore has two kinds of users:
+EidonCore has two kinds of users:
 <Tabs>
 <Tab title="Agency Staff" icon="briefcase">
 

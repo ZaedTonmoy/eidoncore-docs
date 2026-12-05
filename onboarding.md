@@ -3,7 +3,7 @@ title: "Onboarding"
 description: "The welcome dialog, the role-based Getting started guide, guided tours you can replay, and the project kickoff your clients see."
 ---
 
-Eidoncore helps every new person get going, from agency owners and accountants to project managers, team members and your clients. Each person sees a guide written for their role, and their progress is saved per workspace.
+EidonCore helps every new person get going, from agency owners and accountants to project managers, team members and your clients. Each person sees a guide written for their role, and their progress is saved per workspace.
 
 Onboarding is available in all six app languages: English, Español, Français, Deutsch, 日本語 and বাংলা.
 
