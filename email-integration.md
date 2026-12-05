@@ -138,6 +138,17 @@ Open **Capture inbox** in the sidebar to sort captured emails. Only you can see 
 
 ---
 
+## Bookmarklet and Share
+
+Capture a web page, not just an email:
+
+- **Bookmarklet (Chrome)** — in **Settings › Integrations › Gmail & email**, click **Bookmarklet (Chrome)**. Show your bookmarks bar (**Ctrl/Cmd + Shift + B**) and drag the **Send to [workspace]** button onto it, or create a bookmark yourself and paste the code shown as its address. On any page, select some text if you like and click the bookmark. It sends only the page title, address and your selection, and only when you click it.
+- **Share from your phone** — with EidonCore installed as an app on Android, choose it in your phone's share menu (see [Installable App](./notifications/integrations#installable-app)).
+
+Either way, a small window shows what was shared. Choose **Create a task or ticket** to open the same capture form, with its privacy options, or **Share in Messages** to post it in a conversation (not offered from the bookmarklet). Clients see **Send to your agency** instead. Shared pages count toward your monthly inbound emails.
+
+---
+
 ## Support Mailboxes
 
 Forward your support inbox (for example `support@yourdomain.com`) to your support mailbox address, and emails become tickets.
@@ -209,7 +220,7 @@ An organization's **Emails** view shows the email threads linked to that client.
 | Feature | Free | Pro | Enterprise |
 |---------|:----:|:---:|:----------:|
 | **Inbound emails** | 200 / month | 5,000 / month | Unlimited |
-| **Email AI runs** | 25 / month | 1,000 / month | 5,000 / month {/* VERIFY: Enterprise email AI runs — 5,000 a month or unlimited on live plans */} |
+| **Email AI runs** | 25 / month | 1,000 / month | 5,000 / month {/* VERIFY: was the Nov 29 plan update (Enterprise email AI runs 5,000, previously unlimited) applied to the live plans? */} |
 | **Support mailboxes** | — | 1 | Unlimited |
 | **Captured emails kept** | 90 days | 365 days | Unlimited |
 | **Gmail add-on, extension, capture address, .eml upload** | ✓ | ✓ | ✓ |
@@ -231,11 +242,11 @@ Lifetime plans have their own limits. See [Settings](./settings/billing#plans--b
 
 | Permission | What it allows |
 |-----------|---------------|
-| **Use Gmail & email** | Capture emails with the add-on, extension and addresses (team) |
-| **Submit requests by email** | Send requests by email (clients) |
-| **View linked emails** | See emails linked to records |
-| **View restricted emails** | See emails limited to owners and admins |
-| **View organization timeline emails** | See emails on an organization's timeline |
-| **Manage integrations** | Set up support mailboxes and workspace email settings |
+| **Use Email Capture** | Capture emails with the Gmail add-on, browser extension and your capture addresses (team) |
+| **Send Requests by Email** | Send requests to your agency from Gmail or by forwarding (clients) |
+| **View Linked Emails** | Read stored emails on records you can already see |
+| **View Restricted Originals** | See originals restricted to admins, including hidden ticket requesters |
+| **View Organization Emails** | See automatically logged client email on an organization's timeline |
+| **Manage Integrations** | Set up support mailboxes and workspace email settings |
 
-{/* VERIFY: permission display names in Settings › Roles for the email permissions */}
+In **Settings › Agency › Roles & Permissions** the first five sit in the **Email & Integrations** group and **Manage Integrations** in **Agency & Account**.

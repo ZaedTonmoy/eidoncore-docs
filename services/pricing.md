@@ -100,7 +100,7 @@ The balance is added once Stripe confirms the payment, or at once for a free top
 </Tab>
 <Tab title="Agency-Side" icon="building">
 
-Add hours, credits or tasks to a contract yourself as a free grant; it's credited immediately. Top-ups aren't available for **Hours billed on top** contracts. {/* VERIFY: exact button label for an agency-side top-up on the contract panel */}
+Add hours, credits or tasks to a contract yourself as a free grant: in the contract panel's **Manage** section, click **Add hours** (or **Add credits** / **Add tasks**), enter the amount and click **Add**. It's credited immediately. Top-ups aren't available for **Hours billed on top** contracts.
 </Tab>
 </Tabs>
 

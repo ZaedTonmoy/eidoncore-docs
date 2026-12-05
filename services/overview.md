@@ -164,6 +164,6 @@ You can create, publish and assign offerings on every plan, up to your plan's li
 | **Pro** | 30 | 1,000 |
 | **Enterprise** | Unlimited | Unlimited |
 
-Archived offerings don't count toward the limit. The **store** itself (public visibility, families and add-ons, Storefront settings, Sales, quote requests, cart links, and adding catalog offerings to proposals) is part of **Pro** and **Enterprise**. On a plan without it, those parts show a lock with an upgrade prompt. **Settings › Plan** shows your plan's exact numbers. {/* VERIFY: the table uses the default plan values in code; confirm they match the live plans */}
+Archived offerings don't count toward the limit. The **store** itself (public visibility, families and add-ons, Storefront settings, Sales, quote requests, cart links, and adding catalog offerings to proposals) is part of **Pro** and **Enterprise**. On a plan without it, those parts show a lock with an upgrade prompt. **Settings › Plan & Billing** shows your plan's exact numbers.
 
 > **See also:** [Team](../team) for role-based permissions · [Projects](../projects) for auto-created projects · [Invoicing](../invoicing/overview) for service-linked billing · [Intake Forms](../intake-forms) for onboarding forms

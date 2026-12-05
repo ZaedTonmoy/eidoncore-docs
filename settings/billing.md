@@ -25,7 +25,7 @@ The page has these parts:
 | **Danger Zone** | Cancel your subscription |
 
 <Callout kind="info">
-Prices are set by EidonCore and can change. The pricing page and **Settings › Plan & Billing** always show today's prices, and annual billing costs less than twelve monthly payments. {/* VERIFY: current Pro and Enterprise monthly and annual prices; they are not in the app's code, so none are stated here */}
+Prices are set by EidonCore and can change. The pricing page and **Settings › Plan & Billing** always show today's prices, and annual billing costs less than twelve monthly payments. {/* VERIFY: publish today's Pro and Enterprise prices? They're set in the plan console, not in code (originally $29/$290 Pro, $79/$790 Enterprise) */}
 </Callout>
 
 ---
@@ -160,7 +160,7 @@ A lifetime licence (for example from AppSumo) moves your workspace to a **lifeti
 
 <Steps>
 <Step title="Open the redeem page" icon="key">
-Go to the **Redeem your lifetime licence** page and enter your licence code (capitals, spaces and dashes don't matter). {/* VERIFY: the public address of the redeem page (e.g. on the sign-up site) */}
+Go to the **Redeem your lifetime licence** page at `register.eidoncore.com/redeem` and enter your licence code (capitals, spaces and dashes don't matter).
 </Step>
 <Step title="Check what it includes" icon="list">
 The page shows your tier and what it includes.
@@ -231,7 +231,7 @@ When your plan includes less — a downgrade, a cancellation, or a trial that en
 
 ### Trial
 
-When a trial is offered, a new workspace starts on a trial of a paid plan, and **Your plan** shows the days left. You'll get reminders **7 days** and **1 day** before it ends. If you don't subscribe, the workspace moves to the Free plan and keeps all its data. {/* VERIFY: trial length and trial plan; both are set by EidonCore per plan (previously a 14-day Pro trial) and are not fixed in code */}
+When a trial is offered, a new workspace starts on a trial of a paid plan, and **Your plan** shows the days left. You'll get reminders **7 days** and **1 day** before it ends. If you don't subscribe, the workspace moves to the Free plan and keeps all its data. {/* VERIFY: is a trial offered right now, and is it still 14 days of Pro? */}
 
 ### Seats
 

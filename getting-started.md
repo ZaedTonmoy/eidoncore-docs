@@ -61,12 +61,11 @@ Until you verify, you'll get reminder emails. A workspace that isn't verified wi
 
 ### Free Trial
 <Callout kind="success">
-New workspaces start with a free trial of a paid plan, with no credit card required. When the trial ends, your workspace moves to the Free plan unless you subscribe. You can see your trial and plan under **Settings › Plan & Billing**.
-{/* VERIFY: trial plan and length are configurable (currently expected to be 14 days of Pro); confirm before stating them */}
+When a trial is offered, a new workspace starts with a free trial of a paid plan, with no credit card required. When the trial ends, your workspace moves to the Free plan unless you subscribe. You can see your trial and plan under **Settings › Plan & Billing**.
+{/* VERIFY: is a trial offered right now, and is it still 14 days of Pro? */}
 </Callout>
 
-Have a lifetime licence code? Enter it on the **Redeem your lifetime licence** page to apply it to a new workspace or one you already have.
-{/* VERIFY: public address of the redeem page */}
+Have a lifetime licence code? Enter it on the **Redeem your lifetime licence** page at `register.eidoncore.com/redeem` to apply it to a new workspace or one you already have.
 
 ### Sending Limits for New Workspaces
 

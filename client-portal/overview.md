@@ -62,10 +62,8 @@ A side column shows **Your team**, **Services**, **Billing**, what's **Coming up
 On a phone, a bottom bar shows Home, Projects, Requests, Messages, then Billing or Company. Badges count unread messages, file requests, requests waiting on the client, unpaid invoices and new reports.
 
 <Callout kind="tip">
-Hide navigation items in **Settings › Agency › Branding** on the Client Portal tab. Hiding Invoices hides Billing; clients then reach their payments from **My Account**.
+Hide navigation items in **Settings › Agency › Branding** on the Client Portal tab. Hiding Invoices hides Billing: Owners and Admins then see **My Account** in its place, where they reach their payments, and on a phone the last tab becomes Company.
 </Callout>
-
-{/* VERIFY: when Invoices is hidden, does the Billing rail item become My Account for Owners and Admins, or disappear entirely? */}
 
 ---
 

@@ -132,7 +132,7 @@ A project's health is **declared by people in status updates**. Click **Post upd
 
 Each project expects an update on a cadence (**Weekly**, **Every two weeks**, **Monthly** or a custom number of days). Leads get a reminder on the morning an update is due. If no update is posted in time, the health chip turns grey until the next one.
 
-Set the workspace default under **Settings › Security › Project defaults**, and override it per project on the project's **Settings** tab. {/* VERIFY: the Project defaults card currently sits on the Security settings page; confirm this is its intended home before publishing */}
+Set the workspace default under **Settings › Security › Project defaults**, and override it per project on the project's **Settings** tab.
 
 ### Signals
 
@@ -224,11 +224,30 @@ A template captures a project's lists, milestones and tasks so you can reuse it.
 - Manage templates under **Settings › Templates** (requires the Manage Templates permission)
 - Choose a template in the **New project** dialog under **From a template**. Each template shows its milestone and task counts and how often it has been used
 
+### Managing Templates in Settings
+
+**Settings › Templates › Project Templates** lists every template with its milestone, list and task counts and how often it's been used. From there you can:
+
+- **New template** — build one from scratch, or **From a project** to copy an existing project's structure
+- **Edit**, **Duplicate** or **Delete** a template. Deleting doesn't change projects already made from it
+- **Make default** — the default template is marked **Default**
+
+When building or editing a template you set:
+
+| Section | What you set |
+|---------|--------------|
+| **Template details** | Name, icon, description, default priority and default budget (**No budget**, **Fixed**, **Hourly** or **Retainer**, with an amount) |
+| **New docs and files** | Whether docs and files added to projects made from it start **Internal** or **Shared with client**, or follow the workspace default |
+| **Milestones** | Milestones and the tasks under each |
+| **Lists** | Sections and lists (each shown as a list or a board), with the tasks each starts with |
+
+Each task can have a priority, estimated hours and a checklist. Use **Move up** and **Move down** to reorder.
+
 <Callout kind="info">
 Project templates are available on **Pro** (up to 3 templates) and **Enterprise** (unlimited).
 </Callout>
 
-> **See also:** [Services](./services/overview#service-templates) for service-level project scaffolding
+> **See also:** [Services](./services/overview#project-templates-and-default-team) for service-level project scaffolding
 
 ---
 

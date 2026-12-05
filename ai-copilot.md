@@ -166,7 +166,9 @@ Both start again each month. A request that starts within the allowance always f
 
 Clients share a part of your workspace's AI runs, so client use can't use up your team's allowance. The split is shown as **Client users** and **Your team**.
 
-{/* VERIFY: per-plan AI run and token numbers are configurable, so they are not stated here; confirm whether to publish them */}
+**Settings › Plan & Billing** shows your plan's AI runs and AI tokens and how much of each is used this month.
+
+{/* VERIFY: publish per-plan AI numbers? Intended values in code: runs 50 / 2,000 / 5,000 and tokens 1M / 20M / 50M a month (Free / Pro / Enterprise), applied to live plans by a manual data step */}
 
 ### Seeing Where Your AI Use Went
 

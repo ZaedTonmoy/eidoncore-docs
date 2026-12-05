@@ -33,7 +33,7 @@ The financial views need access to invoices (Owner, Admin and Accountant by defa
 | All other agency views (Advanced reports) | ❌ | ✅ | ✅ |
 | Client reports | ❌ | ✅ | ✅ |
 
-Client users' own report views are available on every plan; **Your reports** shows reports your agency shared with them. On the dashboard, the revenue trend, period comparison and cash flow are on every plan, while the projection, run rate and pipeline value are part of Advanced reports. {/* VERIFY: confirm the revenue projection on the dashboard is gated by Advanced reports, as the run rate and pipeline value are */}
+Client users' own report views are available on every plan; **Your reports** shows reports your agency shared with them. On the dashboard, the revenue trend, period comparison and cash flow are on every plan, while the projection, run rate and pipeline value are part of Advanced reports.
 
 ---
 

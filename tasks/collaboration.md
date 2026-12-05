@@ -93,6 +93,32 @@ Share a task externally using a **public share link** — anyone with the link c
 
 Agency staff can turn the share link on or off from the task panel. Turning it off stops the link from working.
 
+### Sharing a Task by Link
+
+1. Open the task and click **Share** at the top of the task panel.
+2. The public link is created and copied to your clipboard (**Public link copied**). The button now reads **Public link on**.
+3. Paste the link wherever you need it — an email, a chat, a document.
+
+To stop sharing, click **Public link on** again. The old link stops working at once; if you share again later, a new link is created. Sharing and unsharing are recorded in the task's activity log.
+
+Only agency team members who can edit the task, and can open it, can share it. Clients can't create public links.
+
+### What the Link Shows
+
+The shared page is read-only and shows:
+
+- Title, status, priority, project, assignee and due date (marked overdue when it has passed)
+- Who created the task and when
+- The description, labels and checklist
+- Subtasks, except private ones
+- The latest 100 comments, **without internal comments**
+
+Time entries, the task's attachments list and the rest of your workspace are not shown (pictures placed inside the description or a comment do show). If the task is archived, or its project is archived or deleted, the link stops working. A link opened very many times in a short while is paused for a few minutes.
+
+<Callout kind="alert">
+Anyone with the link can read what's listed above. Check the description and comments before sharing, and turn the link off when it's no longer needed.
+</Callout>
+
 > **See also:** [Keyboard Shortcuts](../keyboard-shortcuts#task-drawer) for task keyboard shortcuts
 
 ---

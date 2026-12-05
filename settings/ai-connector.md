@@ -65,8 +65,6 @@ Your browser opens your workspace's consent page. Review which modules the AI ca
 1. In your client's MCP configuration, add a new server with the `streamable-http` transport.
 2. Set the URL to your MCP Server URL.
 3. On first connection, your browser opens for sign-in and authorization.
-
-{/* VERIFY: VS Code-specific menu steps (the settings page shows only the generic steps for VS Code) */}
 </Expandable>
 </ExpandableGroup>
 
