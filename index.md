@@ -1,9 +1,9 @@
 ---
-title: "Eidoncore Platform — Documentation"
-description: "Complete guide to managing your agency, serving clients, and growing your business with the Eidoncore platform."
+title: "EidonCore Platform — Documentation"
+description: "Complete guide to managing your agency, serving clients, and growing your business with the EidonCore platform."
 ---
 
-Welcome to the Eidoncore platform documentation. Eidoncore brings your agency's clients, proposals, projects, tasks, billing, support and team into one workspace, with a branded portal for your clients and an AI Copilot that works across all of it. The app is available in English, Español, Français, Deutsch, 日本語 and বাংলা.
+Welcome to the EidonCore platform documentation. EidonCore brings your agency's clients, proposals, projects, tasks, billing, support and team into one workspace, with a branded portal for your clients and an AI Copilot that works across all of it. The app is available in English, Español, Français, Deutsch, 日本語 and বাংলা.
 
 ---
 
@@ -64,7 +64,7 @@ Invoices, payments, recurring invoices, expenses and the Billing hub
 Revenue, project health, team workload and time tracking
 </Card>
 <Card title="Plans & Billing" icon="dollar-sign" href="/settings/billing">
-Your Eidoncore plan, limits and AI usage
+Your EidonCore plan, limits and AI usage
 </Card>
 </Columns>
 

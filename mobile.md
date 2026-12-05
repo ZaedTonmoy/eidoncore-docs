@@ -37,7 +37,7 @@ graph TD
 
 <Tabs>
   <Tab title="Phone App (iOS & Android)" icon="smartphone">
-    The **EidonCore app** for iPhone and Android. If you can't find it in your phone's app store, use the installable web app on the next tab; it works on any phone. {/* VERIFY: is the app published in the App Store and Google Play? If yes, add the store links */}
+    The **EidonCore app** for iPhone and Android isn't in the App Store or Google Play yet. Until it is, use the installable web app on the next tab; it works on any phone.
 
     In the app:
 
