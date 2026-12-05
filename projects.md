@@ -1,286 +1,258 @@
 ---
 title: "Projects"
-description: "Create and manage projects with budgets, milestones, documents, time tracking, health scoring, and team collaboration."
+description: "Plan and deliver client work in one project workspace: lists, tasks and milestones, status updates with health, files, time and budget, and reusable templates."
 ---
 
-Projects are the central way to organize work for your clients. Each project can contain tasks, milestones, documents, files, and time entries.
+Projects are the central way to organize work for your clients. Each project has its own workspace with tasks organized in lists, a milestone roadmap, status updates, files and docs, time entries, expenses and a budget.
 
 ---
 
 ## Creating a Project
 
-To create a project, navigate to **Projects** in the sidebar and click **"New Project"**.
+Go to **Projects** in the sidebar and click **Project** (or press the new-project shortcut). The **New project** dialog offers three ways to start:
+
+| Start from | What you get |
+|------------|-------------|
+| **From a template** | Milestones, lists and tasks ready to go. Click **Preview** to see what a template contains |
+| **Blank** | Just a name and a client |
+| **Plan with AI** | AI drafts milestones and tasks from **a brief**, **an accepted proposal** or **the contract's onboarding answers**. You tick what to keep before anything is created |
 
 ### Project Details
 
+Step 2 asks for:
+
 | Field | Description |
 |-------|-------------|
-| **Name** | A descriptive project name (a URL-friendly slug is auto-generated) |
-| **Description** | Rich text description of the project scope |
-| **Client** | The client organization this project belongs to |
-| **Status** | Current phase (defaults to Not Started) |
-| **Priority** | Low, Medium, High, or Urgent |
-| **Start Date / Due Date** | Planned timeline |
-| **Service** | Optionally link to a service from your catalog |
-| **Internal Notes** | Agency-only notes (not visible to client users) |
+| **Name** | A descriptive project name (a web address is generated from it) |
+| **Organization** | The client organization, or **Internal (no organization)** for internal work. You can also create a new organization here |
+| **Lead** | You by default |
+| **Team** | The people who work on the project |
+| **Start date / Due date** | Planned timeline |
+| **Priority** | Low, Medium, High or Urgent |
+| **Budget** | Fixed, Hourly or Retainer, with an amount. Only people who can see money see this |
+| **Chat channel** | Optionally create a channel for the project team |
+| **Default visibility for new items** | Whether new docs and files start **Internal** or **Shared with client** |
+
+<Callout kind="info">
+AI suggests plans and wording, but it never sets a project's dates or health. Those always come from people.
+</Callout>
 
 ### Project Statuses
 
-Projects follow a standard lifecycle:
-
-```mermaid
-stateDiagram-v2
-    [*] --> Not_Started
-    Not_Started --> In_Progress
-    In_Progress --> In_Review
-    In_Review --> Completed
-    In_Progress --> On_Hold
-    On_Hold --> In_Progress
-    In_Progress --> Cancelled
-    On_Hold --> Cancelled
-    Completed --> [*]
-```
+Every project has one status: **Not started**, **In progress**, **In review**, **On hold**, **Completed** or **Cancelled**. Change it from the status chip in the project header. Reopening a completed project clears its completion date.
 
 ---
 
-## Projects Portfolio Orchestrator
+## The Projects List
 
-The main Projects page (`/projects`) acts as a high-density portfolio command deck:
+The **Projects** page shows every project with its health and what is waiting on the client.
 
-<Columns cols="2">
-<Card title="AI Delivery Pulse Banner" icon="sparkles">
-Collapsible summary strip surfacing cross-project velocity, delivery risks, and recommended actions, with 1-click AI strategic briefing prompts.
-</Card>
-<Card title="4-Tile KPI Metrics Strip" icon="activity">
-Live counter cards for Total Projects, Active Delivery, At-Risk Health, and Total Hours, with thin completion bars and role-aware financial shielding.
-</Card>
-<Card title="Three View Modes" icon="layout">
-Toggle instantly between Card View (visual project cards with health pills), Table Matrix (dense sortable spreadsheet with sticky columns), and Kanban Board (stage progression by status).
-</Card>
-<Card title="AI Intelligence Drawer" icon="cpu">
-A 420px slide-out diagnostics panel featuring a 0–100 Delivery Health Score ring, underlying operational signals, and 1-click Copilot remediation triggers.
-</Card>
-</Columns>
+- **Delivery overview**: a summary of active delivery, how many projects need attention, updates posted, allocated budget and projects delivered in the last 30 days, plus a **Delivery brief** with quick questions you can ask AI
+- **Presets**: **All**, **Active**, **Needs attention**, **Waiting on client**, **Delivered** and **Archived**
+- **Views**: **Table**, **Board** (drag projects between status columns) and **Cards**, plus a portfolio **Timeline**
+- **Search, Filters, Columns and Sort**, with **Save view** to keep a filtered view for later
+- **Quick view**: peek at a project's signals, next milestones, latest update, hours and budget without opening it
+- **Bulk actions**: select projects to change their status or lead, archive or restore them
+- **Export** the list
 
----
+### Portfolio Timeline
 
-## Project Budget
+The **Timeline** view puts every active project on one calendar. Bars run from start to due date, show the share of work done, and mark milestones as done, planned or late.
 
-Each project can have a budget to track spending:
-
-| Budget Type | How It Works |
-|------------|-------------|
-| **Fixed** | A set total budget amount |
-| **Hourly** | Budget based on total hours × rate |
-| **Retainer** | Recurring budget arrangement |
-
-<Callout kind="info">
-When budget utilization reaches **80% or more**, the agency Owner is automatically notified.
-</Callout>
-
-### Generate Invoice from Time Entries
-
-On the **Budget & Time** tab of any project, agency staff with invoicing permissions can manually generate an invoice from unbilled time entries:
-
-<Steps>
-<Step title="Open invoice generation" icon="file-plus">
-Click **"Generate Invoice"** to open the invoice generation modal
-</Step>
-<Step title="Select date range" icon="calendar">
-Select a **date range** to filter time entries
-</Step>
-<Step title="Configure grouping" icon="layers">
-Choose a **grouping style** (by task, by team member, or flat list) and set the hourly rate
-</Step>
-<Step title="Review and generate" icon="check-circle">
-Review the line items and total, then click **Generate** to create a **draft invoice** and be redirected to the invoice detail page
-</Step>
-</Steps>
-
-Only billable, completed time entries that haven't already been invoiced are included. Written-off entries are excluded.
-
-> **See also:** [Reports](./reports) for budget tracking across all projects
+- Group by **Health**, **Organization** or **Lead**
+- Zoom between **Weeks**, **Months** and **Quarters**, and jump back with **Today**
+- Drag a bar's end to change a project's due date, or use **Set due dates…** to date the projects that have none
+- Closed projects are hidden unless you choose to show them
 
 ---
 
-## Project Health
+## The Project Workspace
 
-Project health is calculated automatically based on task progress, overdue items, and deadline proximity:
+Opening a project shows its header and tabs.
 
-| Health | Meaning |
-|--------|---------|
-| ● **On Track** | Tasks are on pace, no red flags |
-| ● **At Risk** | More than 20% overdue tasks, or deadline approaching with low completion |
-| ● **Off Track** | More than 40% overdue tasks, or project is past deadline |
+**The header** shows the status, health, priority, lead, dates and where the project came from (a contract, proposal or offering). It also holds:
 
-Health status appears on the project list page and the executive dashboard.
+- **Start timer** to time your work on the project
+- **Message** and **AI** (**Catch me up**, **Draft update**, **Ask about this project**)
+- **Post update** (shortcut **U**)
+- **New**: Task, Doc, Milestone, File request, Upload file, Log time, Bill time or Expense
+- **More (⋯)**: **Complete and invoice**, **Save as template**, **Archive** or **Delete project**
+
+### Project Tabs
+
+| Tab | What It Contains |
+|-----|-----------------|
+| **Overview** | The brief, the latest update, the milestone **Roadmap**, **Needs attention** items and recent activity |
+| **Work** | Lists, tasks and milestones in one place |
+| **Updates** | Status updates with health, comments and reactions |
+| **Files** | Files, docs, file requests and approvals |
+| **Time & budget** | Hours, time entries, expenses and budget use |
+| **Team** | The agency team and the client's participants |
+| **Activity** | The full history of the project |
+| **Settings** | Name, web address, description, links, client portal options and archiving |
 
 ---
 
-## Project Team Members
+## Work: Lists, Tasks and Milestones
 
-Add team members to a project under the **Members** tab. Each member has a specific role:
+The **Work** tab holds every task in the project.
 
-| Role | What They Can Do |
-|------|-----------------|
-| **Lead** | Full project management — edit project details, manage members, all task operations |
-| **Member** | Work on tasks, log time, upload files, add comments |
-| **Viewer** | Read-only access to project data |
+- **Lists and sections**: organize tasks into lists, and group lists into sections. Rename lists, give them a colour or icon, and reorder them from the list's menu. The number of lists per project depends on your plan (Free 3, Pro 10, Enterprise unlimited)
+- **Views**: **List**, **Board**, **Calendar** and **Timeline**. See [Tasks](./tasks/overview) for how each view works
+- **Filters and grouping**: filter by assignee, status, priority, milestone, due date, label and visibility, or click **My tasks**. Group by milestone, list, assignee or status
+- **Quick add**: type in **Add a task…** and press Enter to save, or Tab to add details
+- **Bulk actions**: select tasks to move or delete them. Tasks with logged time are archived instead of deleted, so their hours are kept
+- **Add tasks from a plan**: ask AI to plan the work, then pick what to keep
 
-Each user can have only one role per project. When members are added or removed, they receive a notification.
+Each task row shows its visibility (**Shared** or **Internal**), its subtasks, what blocks it and any approval waiting on the client.
 
----
+### Milestones and Approvals
 
-## Milestones & Deliverable Approvals
+Milestones appear on the **Roadmap** on the Overview tab and the client's project page. Each has a name, owner, date and description, and shows how many of its linked tasks are done.
 
-Milestones mark critical project phases and client sign-off gates. 
-
-- **Adaptive Roadmap Layout**: Displays as a horizontal timeline on desktop or a vertical progression on mobile, highlighting the `Current milestone`.
-- **Client Approvals Workflow**: Milestones can link to key deliverables. When submitted for client review:
-  - **Organization Owners & Admins**: Inspect deliverables and click **"Approve Deliverable"** (`APPROVED`) or **"Request Changes"** (`CHANGES_REQUESTED`) with feedback notes.
-  - **Organization Members**: Can review deliverables with clear informational indicators that approval is reserved for client admins.
-- **Task Linkage**: Assign deliverable tasks to specific milestones to monitor completion percentages.
-- **Completion Notifications**: All project members receive a notification when a milestone is completed or approved.
+- **Submit for approval** sends a milestone to the client's approver, who can **approve** it or **request changes**. The roadmap shows how long an approval has been waiting, and you can send a reminder
+- You can cancel a pending request at any time
+- Milestones can be reordered, completed or deleted
 
 > **See also:** [Notifications](./notifications/overview) for milestone and project notifications
 
 ---
 
-## Project Documents
+## Status Updates and Health
 
-Create rich text documents directly within a project (e.g., briefs, meeting notes, specifications).
+A project's health is **declared by people in status updates**. Click **Post update**, choose **On track**, **At risk** or **Off track**, and say what happened, what's next and what's blocked.
 
-- Documents can be **pinned** to appear at the top of the list
-- Requires the **Manage Docs** permission
-- Preserves draft content automatically if network issues interrupt document creation
-- Intake form submissions are automatically saved as pinned documents in the project
+- **Snapshot**: each update includes an automatic snapshot (tasks done, overdue, milestone progress, approvals waiting, and hours logged for the team only)
+- **Draft from activity**: AI can draft the text from recent activity and suggest a health, with the reason. You always choose the health
+- **Team and client versions**: turn on **Share with client** to publish a client version, which leaves out staff hours, budget, internal tasks and warning signals. AI can write a client-friendly version for you
+- **Comments and reactions**: anyone with access can comment on an update, reply and react. Staff choose whether a comment is **Shared** or **Internal**. Clients can ask questions under shared updates
+- **Editing**: authors can edit an update for 24 hours after posting. Deleting an update removes its comments too, and the project keeps its current health
+
+### Update Cadence
+
+Each project expects an update on a cadence (**Weekly**, **Every two weeks**, **Monthly** or a custom number of days). Leads get a reminder on the morning an update is due. If no update is posted in time, the health chip turns grey until the next one.
+
+Set the workspace default under **Settings › Security › Project defaults**, and override it per project on the project's **Settings** tab.
+
+### Signals
+
+Alongside the declared health, rules flag issues the same way for everyone. Signals never change the health; they show what may need attention:
+
+- Past the due date, or due within 7 days with little done
+- More than 15% of open tasks overdue (severe above 30%)
+- A late milestone, an approval or file request waiting
+- No activity for 7 days, or an update past its cadence
+- 80% or more of the budget used, or over budget (shown only to people who can see money)
 
 ---
 
-## Comments
+## Files and Docs
 
-Leave comments directly on a project to discuss scope, share updates, or ask questions.
+The **Files** tab holds the project's files, docs and requests. Filter by **All**, **Shared**, **Internal**, **Awaiting approval**, **Requests** or **Docs**, and switch between list and grid layouts.
 
-- **Internal comments** are only visible to agency staff — not visible to client portal users
-- **Standard comments** are visible to everyone with access to the project
-- Comment threads support replies and @mentions
-- React to comments with emojis for quick feedback
-
----
-
-## Project Files & File Requests
-
-Upload deliverables and request essential assets from clients directly within the project:
-
-- **Drag-and-Drop Upload**: Fast file uploads with automatic virus scanning and Supabase cloud storage.
-- **Pinned Deliverables**: Star key deliverables (`isPinned: true`) to display them prominently on the project overview tab.
-- **Client File Request System**: Agency staff can create formal **File Requests** (with title, description, and due date).
-  - Open requests display a warning-toned **"N pending"** badge in the project workspace, sidebar, and project cards.
-  - Clients fulfill requests by uploading files directly to the request card.
-  - Staff and client users receive instant notifications when deliverables are requested or fulfilled.
+- **Visibility**: every file and doc is **Shared** with the client or **Internal**. New items follow the project's default; anything the client adds is always shared
+- **Versions**: upload a new version of a file, download earlier ones or restore one as current
+- **Approvals**: submit a file for the client's approval; the reviewer is emailed a link to their portal
+- **File requests**: ask the client for files with a title, description and due date. Open requests show under **Waiting on the client**, and you can send a reminder
+- **Docs**: create rich text docs (briefs, meeting notes, specifications) from **New doc**
 
 > **See also:** [File Management](./files) for the agency-wide file browser and storage limits
 
 ---
 
-## Time Tracking
+## Time & Budget
 
-Log time directly on a project or on individual tasks within it.
+The **Time & budget** tab shows hours logged, every time entry and expense, and how much of the budget is used.
 
-| Feature | Description |
-|---------|-------------|
-| **Duration** | Time in minutes |
-| **Time range** | Optional start/end timestamps |
-| **Description** | What you worked on |
-| **Billable flag** | Mark time entries as billable or non-billable |
-| **Task link** | Optionally link to a specific task |
-| **Client service link** | Link to a client's service assignment for balance tracking |
+| Budget type | How use is counted |
+|------------|-------------|
+| **Fixed** / **Retainer** | Labour at each person's cost rate plus expenses |
+| **Hourly** | Every hour logged on the project |
 
-Time entry statistics are aggregated per project and per task, showing:
-- Total logged hours
-- Billable vs. non-billable split
-- Remaining hours against estimated effort
+The budget bar reads **Within budget**, **80% or more used** or **Over budget**. Set a **Default hourly rate** for the project to use when billing its time.
 
-### Start Timer from Project
+### Logging Time
 
-You can start a live timer directly from the project page header using the **Start Timer** button. This works the same as the task-level timer — you can pause, resume, and stop it at any time. When stopped, the elapsed time is saved as a time entry on the project. If a timer is already running on a task within the project, the button shows the active timer instead.
+Use **Start timer** in the header, or **Log time** to add an entry with its duration, date, description, task and billable flag. Time logged on a task by someone other than the assignee notifies the assignee.
 
-When time is logged on a task by someone other than the assignee, the assignee is notified.
+### Bill Time
 
-> **See also:** [Tasks](./tasks/overview) for the task-level timer · [Tickets](./tickets/features#time-tracking--billing) for ticket-level time tracking · [Services](./services/pricing#hours--credits-tracking) for prepaid hour deductions · [Clients](./clients/contracts#time--billing) for organization-level time billing · [Reports](./reports) for time tracking reports
+**Bill time** turns unbilled time and expenses into a draft invoice:
 
----
+<Steps>
+<Step title="Choose what to bill" icon="list-checks">
+This project, everything for the client in a date range, or everything unbilled for the client
+</Step>
+<Step title="Pick the dates" icon="calendar">
+Last month, this month, last 30 days, this quarter, all unbilled or a custom range
+</Step>
+<Step title="Set lines and rate" icon="layers">
+One line per task, team member, project or entry, or a single line. Use the rate rule (the project's rate, else the last rate billed to the client, else your workspace rate) or one fixed rate. Optionally round each entry to 6, 15, 30 or 60 minutes and include billable expenses
+</Step>
+<Step title="Create draft" icon="check-circle">
+Review the preview and click **Create draft**. Tax is added on the draft
+</Step>
+</Steps>
 
-## Activity Log
+Time is billed in the organization's currency, and rates are never converted. Hours covered by a service contract stay out, because the contract bills them. **Complete and invoice** in the ⋯ menu completes the project and creates a draft from the contract's unbilled time.
 
-Every significant action on a project is recorded in an activity log, including:
-
-- Project creation and updates
-- Member additions and removals
-- Milestone changes
-- File uploads
-- Task changes
-
-This provides a full history of what happened and who did it.
+> **See also:** [Tasks](./tasks/collaboration) for task timers · [Reports](./reports) for time export and profitability · [Clients](./clients/contracts#time--billing) for contract billing
 
 ---
 
-## Project Tabs
+## Project Team
 
-Project detail pages are organized into tabs for quick navigation:
+The **Team** tab lists the agency team and the client's participants.
 
-| Tab | What It Contains |
-|-----|-----------------|
-| **Overview** | Project details, health, budget progress, key metrics, and pinned files/documents |
-| **Tasks** | Full task board (Kanban, List, or Workload view) with filters and analytics |
-| **Milestones** | Milestone list with status, owner, and linked tasks |
-| **Files** | Uploaded project files with drag-and-drop upload |
-| **Comments** | Project-level discussion with internal/standard visibility |
-| **Activity** | Full activity log for all project events |
+- Add people with a project role: **Lead**, **Member** or **Viewer**. Project roles are labels for notices and filters; what people can do comes from their workspace role
+- Each person shows their planned capacity for the month, on this project and overall
+- **Client participants** are the client's people who were assigned work or commented. Client users take part through the portal and can't join the project team
+
+---
+
+## Archiving and Deleting
+
+**Archive** takes a project out of the active lists and counts; restore it from the **Archived** preset. **Delete project** removes its tasks, docs, files and updates and can't be undone. A project with logged time can't be deleted; archive it instead.
 
 ---
 
 ## Project Templates
 
-Save time on repetitive project setups with **project templates**. A template captures the structure of a project — milestones, tasks, and checklists — so you can reuse it when creating new projects.
+A template captures a project's lists, milestones and tasks so you can reuse it. People, dates and files are not included.
 
-### Creating Templates
+- **Save as template** from a project's ⋯ menu or its **Settings** tab
+- Manage templates under **Settings › Templates** (requires the Manage Templates permission)
+- Choose a template in the **New project** dialog under **From a template**. Each template shows its milestone and task counts and how often it has been used
 
-Go to **Settings → Agency → Templates** to manage your project templates.
+### Managing Templates in Settings
 
-| Method | How |
-|--------|-----|
-| **From scratch** | Define milestones, tasks, and checklists manually |
-| **From existing project** | Click **"Save as Template"** on any project to capture its current structure |
+**Settings › Templates › Project Templates** lists every template with its milestone, list and task counts and how often it's been used. From there you can:
 
-### Template Structure
+- **New template** — build one from scratch, or **From a project** to copy an existing project's structure
+- **Edit**, **Duplicate** or **Delete** a template. Deleting doesn't change projects already made from it
+- **Make default** — the default template is marked **Default**
 
-Each template can include:
+When building or editing a template you set:
 
-- **Milestones** — key project phases
-- **Tasks** — pre-configured with title, description, priority, and sort order
-- **Checklist items** — per-task checklists for detailed work breakdowns
-- **Default settings** — priority, budget type, and budget amount
+| Section | What you set |
+|---------|--------------|
+| **Template details** | Name, icon, description, default priority and default budget (**No budget**, **Fixed**, **Hourly** or **Retainer**, with an amount) |
+| **New docs and files** | Whether docs and files added to projects made from it start **Internal** or **Shared with client**, or follow the workspace default |
+| **Milestones** | Milestones and the tasks under each |
+| **Lists** | Sections and lists (each shown as a list or a board), with the tasks each starts with |
 
-### Using Templates
-
-When creating a new project, select a template from the **Template** dropdown. The project is automatically populated with the template's milestones, tasks, and checklists.
+Each task can have a priority, estimated hours and a checklist. Use **Move up** and **Move down** to reorder.
 
 <Callout kind="info">
-Project Templates is a **Pro plan** feature. Free plan users can browse templates but cannot create new ones.
+Project templates are available on **Pro** (up to 3 templates) and **Enterprise** (unlimited).
 </Callout>
 
-> **See also:** [Services](./services/overview#service-templates) for service-level project scaffolding
+> **See also:** [Services](./services/overview#project-templates-and-default-team) for service-level project scaffolding
 
 ---
 
 ## Auto-Created Projects
 
-Projects can be automatically created when a client purchases a service through the catalog checkout. These projects:
+Projects can be created automatically from a service purchase, an accepted proposal or a contract. The header shows where the project came from, and it stays linked to that source.
 
-- Are named after the purchased service
-- Have the agency Owner assigned as project Lead
-- Are linked to the client's service assignment
-- Show a source badge indicating they were created from a service purchase
-
-> **See also:** [Services](./services/catalog#cart--checkout-flow) for the purchase flow · [Client Portal](./client-portal/overview) for what clients see after purchasing
+> **See also:** [Services](./services/catalog#cart--checkout-flow) for the purchase flow · [Client Portal](./client-portal/overview) for what clients see

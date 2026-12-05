@@ -1,311 +1,317 @@
 ---
 title: "Messaging"
-description: "Real-time chat with project channels, direct messages, file attachments, reactions, read receipts, and internal messaging."
+description: "Conversations with your team and clients: project and organization conversations, team channels, group and direct messages, Needs reply, Send later, translation, decisions, acknowledgements, turning messages into work, and chat by email."
 ---
 
-Real-time chat for your agency team and client contacts. Communicate within project channels, organization-wide channels, and direct messages — all built into your workspace.
+Messages is where your team and your client contacts talk. Every project and every client organization has its own conversation, and your team can add channels, group messages and direct messages. Open it from **Messages** in the sidebar.
 
----
-
-## Channel Types
-
-Messaging is organized into three types of channels:
-
-| Channel Type | How It's Created | Who Can See It |
-|-------------|-----------------|----------------|
-| **Project Channel** | Automatically created when a project is created | All project members |
-| **Organization Channel** | Automatically created for each client organization | All organization members |
-| **Direct Message (DM)** | Started by any user | Only the two participants |
-
-Project and organization channels keep their membership in sync — when a member is added or removed from a project, the channel updates automatically.
+<Callout kind="info">
+Since version 9.6.0 every workspace uses the Messages experience described on this page. The only part you switch on yourself is **Chat by email** (see [Clients reading and answering by email](#clients-reading-and-answering-by-email)).
+</Callout>
 
 ---
 
-## Sending Messages
+## Conversation Types
 
-### Composing
+| Type | How it's created | Who can see it |
+|------|-----------------|----------------|
+| **Project conversation** | Automatically, with each project | Project members, including the client contacts on the project |
+| **Organization conversation** | Automatically, for each client organization | The organization's members and your team |
+| **Team channel** | **New channel**, by your team | Public channels: anyone on your team can find and join them with **Browse channels**. Private channels: only the people added |
+| **Group message** | **New group message** (three to nine people) | Only the people in it. Use **Make it a channel** when it outgrows a group |
+| **Direct message** | Started from the conversation list | Only the two people in it |
 
-Type your message in the input area at the bottom of the chat view. Messages support:
+Team channels and group messages are for your team only. Project and organization conversations keep their membership in sync with the project or organization.
 
-- **Rich text** — formatting for emphasis
-- **File attachments** — drag and drop or click to attach files
-- **@Mentions** — type `@` followed by a team member's name to mention them
-- **Replies** — click the reply button on any message to start a thread
+> **Note:** Client contacts cannot start direct messages with other client contacts.
 
-Messages appear **instantly** in the chat (optimistic send) — the message is shown immediately while it saves in the background.
-
-Messaging is rate-limited to **10 messages per minute** per user to prevent spam.
-
-### Editing Messages
-
-You can edit your own messages within a **5-minute window** after sending. After 5 minutes, messages become permanent.
-
-### Deleting Messages
-
-- You can delete your own messages at any time
-- Admins and Owners can delete any message
-
-Deleted messages are soft-deleted — they disappear from the chat but are retained briefly for audit purposes.
+The first time you open Messages, a **What's new in Messages** card offers a short tour.
 
 ---
 
-## Reactions
+## The Conversation List
 
-React to any message with an emoji. Click the button that appears when you hover over a message to open the emoji picker.
+The list on the left has four views:
 
-- **One reaction per person per message** — selecting a new emoji replaces your previous reaction
-- Click your existing reaction again to remove it
-- The message author is notified when someone reacts to their message
+| View | What it shows |
+|------|--------------|
+| **All** | Every conversation you're in |
+| **Unreads** | Conversations with messages you haven't read. A **Mentions you** marker flags the ones where you were mentioned |
+| **Activity** | Mentions, replies, reactions, direct messages and reminders for you, each with **Done** and **Snooze until tomorrow**, plus **Clear all** (with Undo). It stays in step with the notifications bell |
+| **Needs reply** | Clients who wrote and haven't heard back yet (team only — see [Needs reply](#needs-reply)) |
 
----
+### Catching up
 
-## Typing Indicators
-
-When someone is composing a message in the same channel, you'll see a **"{Name} is typing..."** indicator with animated dots below the message list. The indicator disappears after 3 seconds of inactivity.
-
----
-
-## Read Receipts
-
-Sent messages show **read receipts** — small avatar circles at the bottom-right corner of your messages, similar to Facebook Messenger. These show which channel members have read up to that message.
-
-Hover over the avatars to see "Seen by {Name}".
+In **Unreads**, **Catch up** walks you through unread conversations one by one: **Mark read and next**, **Skip**, or **Save the latest**. If AI is available to you, **✨ What did I miss?** summarizes everything unread.
 
 ---
 
-## Unread Indicators
+## Inside a Conversation
 
-Stay on top of conversations with multiple unread indicators:
+The header of each conversation has:
 
-| Indicator | Where | What It Shows |
-|-----------|-------|---------------|
-| **Channel badge** | Channel list sidebar | Unread flag on channels with new messages |
-| **Sidebar badge** | Messages nav item | Count of channels with unread messages (1–9, 9+) |
-| **Favicon dot** | Browser tab icon | Colored dot using your agency's brand color |
+- **Catch me up** — a short summary of what you missed
+- **Ask** — opens the Copilot with **Ask about this conversation**, so you can ask questions about what was said
+- **Search in this conversation**
+- **Conversation details** — the details panel (see [Conversation details](#conversation-details))
 
-All indicators update automatically in the background.
+In client conversations, your team also sees the segments **All · Client-visible · Internal** to filter what's shown, and a **Waiting [duration]** chip when a client is waiting for a reply.
 
----
-
-## Internal Messages
-
-In project and organization channels, you can mark messages as **internal**:
-
-- Internal messages are visible **only to agency staff** — client contacts in the channel won't see them
-- This lets you discuss work privately within a shared channel
-- Internal messages are not available in Direct Messages
+While someone is writing, a typing indicator appears under the messages.
 
 ---
 
-## Direct Messages
+## Writing Messages
 
-Start a private conversation with any workspace member:
+### Who reads this
 
-1. Click the **search/new DM** field in the messaging sidebar
-2. Search for a team member by name
-3. Click their name to open or create a DM channel
+In project and organization conversations, your team chooses who each message is for:
 
-DMs are always between exactly two people. Existing DM channels appear in your channel list for quick access.
+- **Send to the client** — everyone in the conversation sees it
+- **Add internal note** — only your team sees it
 
-> **Note:** Client contacts cannot DM other client contacts — DMs are only between agency staff, or between agency staff and client contacts.
+A reply to an internal note stays internal. If you put text from an internal note into a client-visible message, EidonCore warns you first and you can choose **Send anyway**.
+
+### Formatting, files and mentions
+
+- Markdown shortcuts work as you type, and the **Formatting** bar has the same options
+- Type `@` to mention someone
+- Drag files onto the conversation or use the attach button
+- Drafts are saved for you and follow you to your other devices
+
+If people post while you're writing, a line tells you **N new messages since you started writing**, so you can read them before you send.
+
+If a message can't be sent, it stays in the conversation marked as failed, with **Try again** and **Discard**.
+
+### ✨ Writing help
+
+The ✨ menu in the composer can change the tone of your message, make it **Shorter**, **Fix spelling & grammar**, or **Translate to** another language. In client conversations your team also gets **Draft a reply**, which writes a reply in the client's language for you to review. Nothing is sent until you send it.
+
+### Send later
+
+Open the send menu and choose **Send later**:
+
+- **Later today** at 17:00 (offered before 16:00)
+- **Tomorrow** at 9:00
+- **Monday** at 9:00
+- **Or pick a time**
+
+The message is sent as you, at that time. Scheduled messages wait in a **Scheduled** bar above the composer, where you can **Send now** or **Cancel** each one. If a scheduled message can't be sent, you get a notification and can try again from the bar.
+
+### The `/` menu
+
+Type `/` in the composer to see:
+
+| Section | Options |
+|---------|---------|
+| **Actions** | Remind me about this conversation, Send later, Summarize, Translate my message |
+| **Records** | Tasks, projects, organizations, proposals and tickets |
+
+A record you mention shows as a clickable chip in the message. You only see records you have access to.
 
 ---
 
 ## File Attachments
 
-Attach files to messages by dragging and dropping onto the chat view or using the attach button.
-
-Supported file types include images, documents, PDFs, spreadsheets, archives, and media files (30+ file types).
-
-Maximum attachment size depends on your plan:
-
-| Plan | Max Attachment Size |
-|------|--------------------|
-| **Free** | 5 MB |
-| **Pro** | 10 MB |
-| **Enterprise** | 25 MB |
-
----
-
-## Channel Management
-
-### Member Panel
-
-In project and organization channels, click the **member count** in the channel header to reveal a slide-down member list showing all participants in the channel.
-
-### Muting Channels
-
-Mute channels to pause notifications without leaving the conversation:
-
-- Click the **mute** icon on any channel in the sidebar
-- Choose a mute duration (1 hour, 8 hours, 24 hours, 1 week, or until you unmute)
-- Muted channels won't send you email notifications
-- You can still read messages — you just won't be notified
-
-If you send a message in a channel you've muted, the mute is **automatically removed** — since you're actively participating, you'll resume receiving notifications.
-
-> **Note:** Critical notifications (@mentions) may still bypass mute in certain cases.
-
-### Mark All as Read
-
-Click **"Mark all as read"** at the top of the messaging sidebar to clear all unread badges across all your channels at once.
-
-### Channel Browsing
-
-Users with the **Browse All Channels** permission can see every channel in the workspace, even ones they're not a member of. This is useful for Owners and Admins who need to oversee all conversations.
+Drag files onto the conversation or use the attach button. Images, documents, PDFs, spreadsheets, archives and media files are supported. The largest file you can attach depends on your plan (see [Plan Limits](#plan-limits)), and attachments count toward your workspace storage. Every file shared in a conversation is listed under **Files** in the details panel.
 
 ---
 
 ## Message Actions
 
-Hover over any message to see the action bar with quick buttons:
+Open the **⋯** menu on any message:
 
-| Action | What It Does |
+| Action | What it does |
 |--------|-------------|
-| **React** | Add an emoji reaction |
-| **Reply** | Start a threaded reply |
-| **More** | Edit (own, within 5 min), Delete, Forward, Pin/Unpin, Create Ticket |
+| **React** | Add an emoji. **More emoji** opens the full picker. You can add several different reactions to one message |
+| **Reply in thread** | Start or continue a thread (see [Threads](#threads)) |
+| **Edit** | Change your message while the edit window is open. Edited messages show **edited**; click it to see **Earlier versions** |
+| **Delete** | Remove your message. Everyone in the conversation will see that it was deleted. Owners and Admins can delete any message |
+| **Copy link** | Copy a link straight to the message |
+| **Save for later** | Keep the message in **Saved by you** in the details panel |
+| **Remind me…** | In 20 minutes, In 1 hour, In 3 hours, Tomorrow, Next Monday, or pick a time |
+| **Translate** | Show the message in your language, marked **Translated by AI**, with **Hide translation** |
+| **Mark as decision** | Record the message as a decision (team only) |
+| **Ask to acknowledge** | Ask everyone to confirm they've read it |
+| **Turn into work…** | Create tasks, tickets or next steps from the message |
 
-On mobile, **swipe right** on a message to reply.
+How long you can edit is set in **Settings › Messaging** (see [Messaging settings](#messaging-settings)).
 
-### Draft Recovery on Send Failures
+### Translate a message
 
-If a network interruption prevents a message from sending:
-- The failed message remains visible with a distinct warning tone.
-- **Retry**: Reattempts sending the message with attachments and reply targets intact.
-- **Edit**: Restores the message and attachments into your composer draft.
-- **Discard**: Removes the failed attempt.
+**Translate** is available to your team. Client contacts get it when the client portal's AI features are on for them. A translation is shown only to you; the original message doesn't change.
 
----
+### Mark a decision
 
-## Create Ticket from Message
+Your team can use **Mark as decision** on any message. It then shows **Marked as a decision by [name] on [date]** and is listed under **Decisions** in the details panel. Use **Remove decision** to undo it.
 
-Agency staff can convert any message into a formal support ticket directly from chat:
-- Click **"⋮ More"** on the message and select **"Create Ticket"** (or select the **+ Create new ticket** action in the `/` slash popover).
-- The ticket form automatically pre-fills with the message text, links the client organization, and establishes a direct reference back to the conversation thread.
+### Ask for an acknowledgement
 
----
+Use **Ask to acknowledge** on an important message, such as a change of plan or a deadline. The message shows **Please acknowledge · N acknowledged** with an **Acknowledge** button. Client contacts can acknowledge too. Only your team sees who has acknowledged. Use **Stop asking** to remove the request.
 
-## Message Forwarding
+### Turn a message into work
 
-Forward any message to another channel you're a member of:
+**Turn into work…** opens a dialog where you choose what to create: a **Task**, a **Ticket** or a **Next step**.
 
 <Steps>
-<Step title="Open the forward dialog" icon="share">
-Click **"⋮ More"** on any message, then select **"Forward"**
+<Step title="Review the suggestions" icon="list-checks">
+Items found in the message appear under **From the message**. If AI is available, more ideas appear under **Also suggested**.
 </Step>
-<Step title="Choose a destination" icon="search">
-Search or browse your channels to select where to send the message
+<Step title="Edit and choose" icon="pencil">
+Adjust the details and leave out anything you don't want.
 </Step>
-<Step title="Send" icon="send">
-Click the target channel to forward — the message appears with the original sender's attribution
+<Step title="Save" icon="check">
+Nothing is created until you save. Turn on **Tell the client** to post a short note in the conversation, such as "Your request is now tracked as ticket #…".
 </Step>
 </Steps>
 
-Forwarded messages show the **original sender's name and timestamp**, so recipients always know where the message came from. If the original message was marked internal, the forwarded message is also sent as internal.
+To use several messages at once, choose **Turn into work from here…** on the first message and **…up to here** on the last.
 
 ---
 
-## Pinned Messages
+## Threads
 
-Pin important messages so they're easy to find later. Any channel member can pin or unpin messages.
+Reply in a thread to keep a side discussion out of the main conversation.
 
-- Click **"⋮ More"** on a message, then **"📌 Pin"**
-- Pinned messages show a **"📌 Pinned"** indicator in the message list
-- View all pinned messages in the **Channel Info Drawer** (click the ⓘ button)
-- Click a pinned message in the drawer to **scroll to it** in the conversation
-
-Each channel can have up to **50 pinned messages**. Deleted messages are automatically excluded from the pinned list.
+- Tick **Also send to the conversation** to post your reply in both places
+- **Follow** a thread to be notified about new replies (**Following** when you already do)
+- **Summarize thread** gives a quick summary of a long thread
 
 ---
 
-## Link Previews
+## Conversation Details
 
-When you share a URL in a message, a **rich preview card** is automatically generated showing:
+Click **Conversation details** in the header to open the details panel. Depending on the conversation, it contains:
 
-- **Page title and description** from the linked page
-- **Thumbnail image** (when available)
-- **Site favicon and name**
+| Section | What it contains |
+|---------|-----------------|
+| **Facts** | Key facts about the project, organization or person |
+| **Looking after this** | Who owns the conversation, **Mark handled** and **Waiting on client** (team only — see [Needs reply](#needs-reply)) |
+| **Open loops** | Questions waiting for an answer and promises your team made, with **Find more with AI** (team only) |
+| **Decisions** | Messages marked as decisions |
+| **Pinned** | Pinned messages |
+| **Saved by you** | Messages you saved, with any reminders you set |
+| **Files** | Files shared in the conversation |
+| **Notifications** | How much of this conversation notifies you |
+| **Personal notes** | Private notes only you can see |
 
-For **YouTube** and **Vimeo** links, the preview includes a **click-to-play video thumbnail** that opens an embedded player right in the chat.
+In project conversations, an **Approvals** bar above the composer shows items waiting for approval. Client approvers get a **Review** button.
 
-Link previews appear for the first URL in each message. They are fetched from the server and cached for performance.
+### Notification level per conversation
+
+Choose how much each conversation notifies you:
+
+- **Every message**
+- **Mentions, replies and threads** (default)
+- **Mentions only**
+- **Nothing**
+
+Direct messages notify you about every message by default.
 
 ---
 
-## Slash Commands — Entity Mentions
+## Needs Reply
 
-Type `/` in the message editor to **search and mention** platform entities directly in your messages:
+**Needs reply** is your team's list of clients who wrote and haven't heard back, longest wait first. Only your team sees it.
 
-| Entity | Icon | What Happens When Clicked |
-|--------|------|--------------------------|
-| **Tasks** | 📋 | Opens the task drawer inline |
-| **Tickets** | 🎫 | Opens the ticket drawer inline |
-| **Projects** | 📁 | Navigates to the project page |
-| **Clients** | 🏢 | Navigates to the client page |
-| **Proposals** | 📄 | Navigates to the proposal page |
+Filter it by **Mine**, **Nobody's** or **Everyone's**.
 
-Entity mentions appear as **color-coded clickable chips** in the message, making it easy to reference and jump to related work items during conversations. You can also select the **+ Create new ticket** action directly within the popover.
+### Owners
+
+Each client conversation has an owner — the person looking after it. Pick one under **Looking after this** in the details panel (only your team sees this). If nobody is picked, the organization's account manager or the project lead is the owner. Client contacts see "[name] is looking after this conversation".
+
+### Ending a wait
+
+A wait ends when:
+
+- someone on your team sends a client-visible reply
+- someone uses **Mark handled** (nothing more is needed)
+- someone uses **Waiting on client** (the ball is in the client's court). Use **Stop waiting** to undo it
+
+An internal note does **not** end a wait. The client's next message starts a new one. Clients see a **Waiting on you** chip when your team is waiting on them.
+
+### Sorting what comes in
+
+Each waiting conversation shows what kind of message it is — **Billing**, **Problem**, **Approval**, **Request**, **Question** or **Feedback** — and whether it looks **Urgent**. **✨ Suggest** proposes owners for up to 20 conversations at a time; **Assign** or **Dismiss** each suggestion.
+
+### Response target
+
+If you set a response target (see [Messaging settings](#messaging-settings)), the owner is told once when a wait gets close to the target and once when it passes it.
+
+---
+
+## What Clients See
+
+Client contacts use the same conversations through the [client portal](./client-portal/overview). Depending on your settings, they also see:
+
+- **Seen by your team** under their messages once your team has read them
+- your **usual reply time**
+- your **office hours**, and an **away message** outside them
+- who is looking after the conversation
+
+Client contacts never see internal notes, Needs reply, owner tools or who acknowledged a message.
+
+---
+
+## Clients Reading and Answering by Email
+
+With **Chat by email** on, clients don't have to sign in to keep up.
+
+- When a client contact has had a client-visible message unread for 15 minutes in a project or organization conversation, they get an email titled **New messages in [conversation]** with the latest messages (up to 10)
+- They can **reply to the email to answer in the conversation**. The reply is posted for them, with attachments (up to 10 files), and marked **by email**
+- Internal notes are never emailed
+- Only clients whose notification level for the conversation is **Mentions, replies and threads** or **Every message** get these emails
+- The unsubscribe link in the email footer turns these emails off for that person
+
+When you first turn Chat by email on, messages older than three days are not emailed.
 
 <Callout kind="info">
-Entity mentions respect your role permissions — you'll only see entities you have access to in the search results.
+Chat by email needs a plan with inbound email (Pro and above) and is off by default. Turn it on in **Settings › Messaging**.
 </Callout>
 
 ---
 
-## Channel Info Drawer
+## Messaging Settings
 
-Click the **ⓘ** button in the chat header to open the Channel Info Drawer — a side panel with channel details and tools:
+Owners and anyone with the **Manage Channels** permission can change how conversations work in **Settings › Messaging**.
 
-| Section | What It Contains |
-|---------|-----------------|
-| **Search** | Search messages within the channel — click a result to jump to it with a highlight animation |
-| **Pinned Messages** | All pinned messages with click-to-scroll |
-| **Members** | Collapsible list of all channel members |
-| **Personal Notes** | Private notes visible only to you (see below) |
-| **Mute/Unmute** | Toggle channel mute from the header |
+| Card | Setting | Default |
+|------|---------|---------|
+| **Response target** | Off, 30 minutes, 1 hour, 2 hours, 4 hours, 8 hours or 1 day. Measured in the business hours from **Settings › Tickets**. Needs Pro or above | Off |
+| **What clients see** | **Seen by your team** | On |
+| | **Usual reply time** — your typical reply time over the last 30 days, shown once there are enough replies | Off |
+| | **Office hours** — uses the business hours from **Settings › Tickets** | Off |
+| | **Away message** — up to 280 characters, shown outside office hours | — |
+| **Chat by email** | **Email unread messages to clients** | Off |
+| **Editing** | How long people can edit **messages clients can read**: 5 minutes, 15 minutes, 1 hour, 24 hours or Always | 15 minutes |
+| | How long people can edit **internal notes and team conversations** (same choices) | 24 hours |
+| | **Who sees edit history**: everyone who reads the message, or your team only | — |
 
 ---
 
-## Personal Notes
+## Conversation Automations
 
-Keep private, per-channel notes that only you can see. Perfect for tracking context, to-dos, or reminders about a conversation.
-
-- Open the **Channel Info Drawer** and expand the **Personal Notes** section
-- Write notes using the rich text editor
-- Notes **auto-save** as you type (800ms debounce)
-- Click **"Clear"** to delete your notes (with confirmation)
-
-Personal notes are stored per-channel and per-user — no one else can see them.
+[Automations](./automations) can react to conversations. Triggers include **Client sent a message**, **Client waiting too long** and **Team reacted to a message**. Actions include **Post in the conversation** and **Turn the message into a ticket**.
 
 ---
 
 ## Floating Chat Widget
 
-A **Messenger-style floating chat bubble** appears in the bottom-right corner of every page (except the Messages page), giving you quick access to messaging without navigating away from your current work.
-
-| Feature | Detail |
-|---------|--------|
-| **Unread badge** | Shows real-time unread message count |
-| **Channel list** | Search and browse your channels |
-| **Mini chat view** | Send and receive messages in a compact panel |
-| **Notification sound** | Plays for new messages (respects channel mute) |
-| **Mobile** | Takes full width on small screens |
+A chat bubble in the bottom-right corner of every page (except Messages) gives quick access to your conversations without leaving your work. It shows your unread count, lets you search conversations, and opens a compact chat view. In the widget you can also forward and pin messages, and links show previews.
 
 ---
 
 ## Plan Limits
 
-Messaging features scale with your subscription plan:
-
 | Resource | Free | Pro | Enterprise |
 |----------|------|-----|------------|
-| Channels | 10 | 50 | Unlimited |
-| Members per channel | 10 | 30 | Unlimited |
-| Message retention | 30 days | 90 days | Unlimited |
-| Max attachment size | 5 MB | 10 MB | 25 MB |
+| Chat messages per month | 900,000 | Unlimited | Unlimited |
+| Largest file | 5 MB | 10 MB | 10 MB |
+| Deleted messages kept for | 30 days | 90 days | Unlimited |
+| Response target | — | ✓ | ✓ |
+| Chat by email | — | ✓ | ✓ |
 
-Messages older than the retention period are **permanently deleted** by an automated cleanup process. This runs weekly to ensure your workspace stays within plan limits.
+Your conversation history itself is never trimmed. The retention period only applies to messages people deleted.
 
 > **See also:** [Settings](./settings/billing#plans--billing) for plan details
 
@@ -313,30 +319,35 @@ Messages older than the retention period are **permanently deleted** by an autom
 
 ## Notifications
 
-You'll receive notifications for key messaging events:
-
-| Event | Who Gets Notified |
+| Event | Who gets notified |
 |-------|-------------------|
-| @mentioned in a message | Mentioned user |
-| Reply to your message | Original message author |
-| Reaction to your message | Message author |
+| @mentioned | The person mentioned |
+| Reply to your message, or in a thread you follow | You |
+| Reaction to your message | The message author |
+| New direct message | The recipient |
+| Any new message (with **Every message** chosen) | You |
+| A reminder you set | You |
+| A scheduled message couldn't be sent | The sender |
+| A client wait is close to or past the response target | The conversation's owner |
 
-### Chat Digest
+### Chat digest
 
-If you've been away for more than 10 minutes, an **hourly chat digest email** summarizes any unread messages across your channels. This runs in addition to your regular notification digest.
+If you have unread messages, a **daily chat digest** email summarizes them. You get it at most once a day.
 
-> **See also:** [Notifications](./notifications/overview) for notification preferences · [Settings](./settings/overview#notification-preferences) for digest settings
+> **See also:** [Notifications](./notifications/overview) for notification preferences
 
 ---
 
 ## Permissions
 
-| Permission | What It Allows | Default Roles |
+| Permission | What it allows | Default roles |
 |-----------|---------------|---------------|
-| **View Messages** | See messages in channels you're a member of | All roles |
+| **View Messages** | See conversations you're in | All roles |
 | **Send Messages** | Post messages and attachments | All roles |
-| **Delete Any Message** | Delete messages from any user | Owner, Admin |
-| **Manage Channels** | Create and configure channels | Owner, Admin |
-| **Browse All Channels** | See all channels in the workspace | Owner, Admin |
+| **Delete Any Message** | Delete anyone's messages | Owner, Admin |
+| **Manage Channels** | Create and configure channels, and change **Settings › Messaging** | Owner, Admin |
+| **Browse All Channels** | See every project, organization and public team conversation | Owner, Admin |
 
-> **See also:** [Team](./team) for configuring role permissions · [Projects](./projects) for project channel membership · [Client Portal](./client-portal/overview) for client messaging access · [Keyboard Shortcuts](./keyboard-shortcuts#messaging) for messaging keyboard shortcuts
+**Browse All Channels** never includes direct messages, group messages or private channels. Nobody can read other people's direct messages.
+
+> **See also:** [Team](./team) for configuring role permissions · [Projects](./projects) for project conversation membership · [Client Portal](./client-portal/overview) for client messaging access · [Keyboard Shortcuts](./keyboard-shortcuts#conversation) for messaging keyboard shortcuts

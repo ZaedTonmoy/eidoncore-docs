@@ -19,6 +19,9 @@ jobs:
           token: ${{ secrets.WEBSITE_SYNC_TOKEN }}
           path: website
 
+      # build-docs.sh writes nextjs-homepage/src/data/docs.json, the file the
+      # website's /docs page reads; the website then rebuilds itself
+      # (deploy-docs.yml in the website repo).
       - name: Build docs.json
         run: |
           chmod +x website/build-docs.sh
@@ -29,7 +32,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/docs.json
+          git add nextjs-homepage/src/data/docs.json
           if git diff --staged --quiet; then
             echo "No changes to docs.json"
           else

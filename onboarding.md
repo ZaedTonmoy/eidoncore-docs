@@ -1,266 +1,193 @@
 ---
-title: "Onboarding System"
-description: "Four unified onboarding surfaces: First-run welcome, role-aware Getting Started setup guide, contextual page tours (19 modules × 5 role groups), and post-acceptance project kickoff."
+title: "Onboarding"
+description: "The welcome dialog, the role-based Getting started guide, guided tours you can replay, and the project kickoff your clients see."
 ---
 
-Eidoncore features a comprehensive onboarding architecture designed to guide every user—from agency founders and accountants to project managers, contractors, and client stakeholders—toward rapid platform proficiency. 
+Eidoncore helps every new person get going, from agency owners and accountants to project managers, team members and your clients. Each person sees a guide written for their role, and their progress is saved per workspace.
 
-All four onboarding surfaces share a unified design language, per-member state persistence, and full multilingual localization across English, Spanish, French, German, Japanese, and Bengali.
-
----
-
-## The Four Onboarding Surfaces
-
-```mermaid
-graph TD
-    A["New User Login"] --> B["1. First-Run Welcome Dialog"]
-    B --> C["Take a Quick Tour"]
-    B --> D["Open Setup Guide"]
-    B --> E["Explore on My Own"]
-    F["Header Launcher & Menu"] --> G["2. Getting Started Setup Guide"]
-    G --> H["Sectioned Checklist & Auto-Detection"]
-    G --> I["Guided Tours Replay Grid"]
-    J["Module Navigation"] --> K["3. Contextual Page Tours (19 Modules)"]
-    K --> L["Interactive Spotlights & Overlays"]
-    M["Proposal Acceptance & Deposit"] --> N["4. Project Kickoff Celebration"]
-    N --> O["5-Step Workspace Tour"]
-```
-
-| Surface | Location | Target Audience | Primary Function |
-|---------|----------|-----------------|------------------|
-| **1. First-Run Welcome** | `/dashboard` | New users on first workspace visit | Role-aware greeting, 3 value-delivery highlights, and 1-click launch into the setup guide or dashboard tour. |
-| **2. Getting Started Guide** | Header launcher ring (`done/total`) & Account menu | All active workspace members | Sectioned, role-specific checklist with server-side progress auto-detection, "Show me" interactive tour links, and manual Done/Skip controls. |
-| **3. Contextual Page Tours** | First visit to any of 19 supported modules | Role groups encountering new features | Intro card (outline & duration) followed by 1–5 anchored spotlight steps with keyboard navigation and focus trapping. |
-| **4. Project Kickoff** | `/projects/[id]?welcome=true` | Client users upon accepting a proposal | Post-deposit celebration card with project scope summary and a guided 5-step workspace walkthrough. |
+Onboarding is available in all six app languages: English, Español, Français, Deutsch, 日本語 and বাংলা.
 
 ---
 
-## 1. First-Run Welcome Dialog
+## The Four Parts of Onboarding
 
-The **Welcome Dialog** appears immediately when a user visits `/dashboard` for the first time in an agency workspace:
-
-<Steps>
-<Step title="Role-Aware Orientation" icon="user-check">
-Greets you by name with your specific workspace role, establishing clear expectations for your permissions and capabilities.
-</Step>
-<Step title="Core Highlights" icon="sparkles">
-Presents 3 immediate high-value actions you can perform in the workspace (e.g., agency owners see branding and invoicing; team members see personal task queues and time tracking).
-</Step>
-<Step title="Flexible Next Steps" icon="compass">
-Choose how you want to proceed:
-- **"Open setup guide"**: Launches the comprehensive Getting Started drawer.
-- **"Take a quick tour"**: Launches the interactive 5-step dashboard tour.
-- **"Explore on my own"**: Dismisses the dialog with a 10-minute cooldown before any automated contextual tour prompts.
-</Step>
-</Steps>
+| Part | Where | Who | What it does |
+|------|-------|-----|--------------|
+| **Welcome dialog** | Your dashboard, on your first visit | Everyone new to the workspace | A short welcome with three highlights for your role and your first steps |
+| **Getting started guide** | **Get started** in the header, or account menu › **Getting started** | Everyone | A checklist for your role that completes itself as you work |
+| **Guided tours** | The first time you open an area | Everyone | Short walkthroughs of each area's main controls |
+| **Project kickoff** | A new project, after a client accepts a proposal | Clients | A "Project launched" welcome and a short tour of the project |
 
 ---
 
-## 2. Getting Started Setup Guide
+## 1. Welcome Dialog
 
-The **Getting Started Guide** is an intelligent, persistent slide-out panel accessible anytime by clicking the **progress ring** (`done/total`) in the top navigation header or via **Account Menu → Getting Started**.
+The welcome dialog appears the first time you open your dashboard in a workspace. It greets you by name, shows three things you can do in your role, and lists **Your first steps**. Then choose:
 
-```
-Header Launcher ───▶ [ 5/12 Complete ] ───▶ Setup Guide Panel
-                                               ├── Progress Ring & Minutes Remaining
-                                               ├── 10 Organized Functional Sections
-                                               ├── Plan Gating & Upgrade Actions
-                                               └── "Guided Tours" Replay Grid
-```
+- **Open setup guide**: opens the Getting started guide.
+- **Take a quick tour**: starts the dashboard tour.
+- **Explore on my own**: closes the dialog. Tours wait 10 minutes before appearing; after that, a small prompt (for example, **New to Projects? … Start tour**) offers each tour instead of starting it for you.
 
-### Role-Specific Checklists
+The dialog doesn't appear if you've paused tours, or if you have already taken several tours.
 
-Checklists are curated specifically for five distinct role groups:
+---
+
+## 2. Getting Started Guide
+
+Open the guide from **Get started** in the header (it shows how many steps you've done) or from the account menu › **Getting started**. The guide shows your progress, about how many minutes are left, and your next step under **Up next**.
+
+Each step has **Show me**, which takes you to the right page and, where there is one, starts its tour. You can also **Mark as done** or **Skip** a step, and **Undo** either. Steps marked **Optional** don't count toward finishing.
+
+### Steps by Role
 
 <Tabs>
 <Tab title="Agency Owner" icon="crown">
 
-The founder and executive checklist covers full business setup, client acquisition, and operations:
+| Section | Step |
+|---------|------|
+| **Your account** | Add your name and photo · Turn on two-step verification |
+| **Make it yours** | Add your logo and colors · Connect your own domain* |
+| **People** | Invite your team · Add your first client · Give a client portal access |
+| **Work** | Package a service · Start a project · Add a task · Send a proposal |
+| **Get paid** | Connect Stripe · Send an invoice |
+| **Level up** | Explore the support desk* · Automate a routine task* · Turn emails into work* · Set up a support inbox* |
 
-| Section | Step Item | Key Action | Auto-Detected When |
-|---------|-----------|------------|-------------------|
-| **Setup** | `profile` | Customize profile & avatar | Profile name or avatar updated |
-| **Setup** | `secure_account` | Enable two-factor authentication (2FA) | Two-factor auth activated |
-| **Workspace** | `brand` | Upload logo, colors, and favicon | Custom branding saved |
-| **Workspace** | `custom_domain`* | Connect custom domain or subdomain | Domain record verified |
-| **Team** | `invite_team` | Invite colleagues to workspace | First team member invited |
-| **Clients** | `add_client` | Create first client organization | Client organization created |
-| **Clients** | `invite_client` | Invite client contact to portal | Portal user contact linked |
-| **Work** | `create_service` | Publish service to catalog | First service created |
-| **Work** | `create_project` | Launch your first project | Project created |
-| **Work** | `add_task` | Create project deliverable tasks | First task created |
-| **Money** | `send_proposal` | Issue a client proposal | Proposal created & sent |
-| **Money** | `connect_stripe` | Connect Stripe for payments | Stripe account connected |
-| **Money** | `send_invoice` | Generate and dispatch invoice | First invoice issued |
-| **Support** | `support_desk`* | Configure support ticket desk | Support settings configured |
-| **Scale** | `create_automation`* | Set up automated workflow rule | Automation rule created |
-| **Scale** | `capture_email`* | Connect Gmail add-on or capture inbox | Inbound email link created |
-| **Scale** | `support_inbox`* | Set up inbound support mailbox | Support mailbox registered |
-
-*\* Optional items that do not block overall completion status.*
+*\* Optional.*
 
 </Tab>
-<Tab title="Agency Staff & PM" icon="briefcase">
+<Tab title="Admin & Project Manager" icon="briefcase">
 
-Designed for project managers and operational administrators:
+| Section | Step |
+|---------|------|
+| **Your account** | Add your name and photo · Turn on two-step verification |
+| **Work** | Get to know your clients · Start a project · Add a task · Draft a proposal* |
+| **People** | Invite your team (if you can manage the team) · Check your team's workload · Send your first message |
+| **Support** | Look at the support queue* |
 
-- **Setup**: Customize personal profile and activate 2FA security.
-- **Clients**: Explore CRM client directory and portfolio relationships.
-- **Work**: Create client projects and assign deliverable tasks.
-- **Team**: Invite team members and inspect team workload balancing.
-- **Money**: Draft client proposals for review.
-- **Support**: Triage inbound support tickets and manage resolution queues.
-- **Collaboration**: Say hello in team messaging channels.
+*\* Optional.*
 
 </Tab>
 <Tab title="Accountant" icon="dollar-sign">
 
-Focused on billing workflows, receivables, and tax compliance:
+| Section | Step |
+|---------|------|
+| **Your account** | Add your name and photo · Turn on two-step verification |
+| **Get paid** | Open the Billing hub · Send an invoice · Record a payment · Set up a recurring invoice* |
+| **Insights** | Explore your reports · Review client accounts |
+| **Work** | Turn emails into work* |
 
-- **Setup**: Profile setup and 2FA authentication.
-- **Money**: Review centralized Billing Hub (`/billing`), issue draft invoices, record manual payments, and configure auto-renewing subscriptions.
-- **Insights**: Explore agency financial reports, revenue forecasting, and client payment health standing.
-- **Work**: Set up email capture for invoice receipts.
-
-</Tab>
-<Tab title="Team Member" icon="user">
-
-Focused on personal execution, time tracking, and collaboration:
-
-- **Setup**: Profile customization and 2FA authentication.
-- **Work**: Review **My Tasks** queue, inspect assigned projects, log billable time with the global timer, and comment on task deliverables.
-- **Collaboration**: Post updates in project messaging channels.
-- **Tools**: Connect the Gmail add-on or browser extension to capture client tasks.
+*\* Optional.*
 
 </Tab>
-<Tab title="Client User" icon="building">
+<Tab title="Agency Member" icon="user">
 
-Tailored for client stakeholders using the Organization Portal:
+| Section | Step |
+|---------|------|
+| **Your account** | Add your name and photo · Turn on two-step verification · Choose your notifications* |
+| **Work** | See your assigned tasks · Explore your projects · Log your first hours · Turn emails into work* |
+| **People** | Comment on a task · Send your first message |
 
-- **Setup**: Profile customization and security settings.
-- **Deliverables**: View active projects, milestones, and deliverable statuses.
-- **Collaboration**: Submit task requests, review milestones, and chat with the agency project lead.
-- **Support**: Submit support tickets or report urgent issues.
-- **Finances**: Review billing history, view receipts, and pay outstanding invoices via Stripe.
-- **Email**: Submit requests directly via client email forwarding.
-
-</Tab>
-</Tabs>
-
-### Automated Progress Detection
-
-You never need to manually check off steps. Eidoncore executes non-blocking, multi-tenant scoped existence queries in the background:
-- Actions taken anywhere in the app (e.g., inviting a member, creating an invoice, connecting Stripe) are **instantly marked complete**.
-- Manual **Done** and **Skip** actions are available for optional preferences.
-- Plan-gated items (such as automations or custom domains) display an **Upgrade** badge for agency owners and are hidden for restricted roles.
-- When all required items are finished, a **"You're all set!"** card activates with a **Finish Setup** button that triggers a celebration and dispatches an official completion notification.
-
----
-
-## 3. Contextual Page Tours
-
-When you visit a feature page for the first time, a non-intrusive **Contextual Page Tour** provides an interactive walkthrough of key controls and layouts:
-
-```mermaid
-graph LR
-    A["Visit Module Page"] --> B["Check Seen Status"]
-    B -->|Unseen| C["Intro Card (Duration & Summary)"]
-    C --> D["Anchored Spotlight Step 1"]
-    D --> E["Spotlight Step 2"]
-    E --> F["Complete / Marked Seen"]
-    B -->|Seen| G["Tour Idle / Available in Replay Grid"]
-```
-
-### Tour Features & Interaction Rules
-
-- **Introductory Card**: Displays the module title, an outline of what will be covered, and estimated completion time (typically 30–60 seconds).
-- **Target Spotlights**: Dynamically illuminates active UI components (e.g., view switchers, action toolbars, AI drawers) with an anchored callout card and arrow caret.
-- **Smart Target Skipping**: If a target is hidden due to permissions or plan limits, the tour gracefully skips the step without interrupting flow.
-- **Mobile Responsive**: On screens ≤640px, tour cards seamlessly transition into a docked bottom sheet to avoid obscuring mobile controls.
-- **Keyboard & Focus Navigation**: Full support for `Tab`, `Shift+Tab`, `Arrow Keys`, and `Escape` dismissal, with strict focus traps to maintain accessibility.
-
-### Supported Module Tours (19 Modules × 5 Role Groups)
-
-| Module Key | Navigation Route | Primary Tour Focus |
-|------------|------------------|-------------------|
-| `dashboard` | `/dashboard` | Command band, subsystem board, personal launch window, and KPI grids |
-| `organizations` | `/clients` | Client directory, CRM pipeline stages, and organization creation |
-| `projects` | `/projects` | AI delivery strip, KPI metrics bar, view switchers (Card/Table/Board) |
-| `project_workspace` | `/projects/[id]` | Overview tab, milestone timeline, deliverable docs, and file requests |
-| `tasks` | `/tasks` | List/Board/Workload views, quick-add task composer, and task drawers |
-| `invoices` | `/invoices` | Invoice creation, Stripe sync status, tax exports, and client pay links |
-| `billing` | `/billing` | Centralized Billing Hub, receivables aging, subscriptions, and activities |
-| `proposals` | `/proposals` | Block-based proposal builder, pipeline board, and e-signatures |
-| `automations` | `/automations` | Trigger categories, nested condition builders, and action recipes |
-| `files` | `/files` | Agency file manager, virtual folders, quota bars, and lightboxes |
-| `intake_forms` | `/intake-forms` | Multi-page form builder, conditional logic, and service linking |
-| `messages` | `/messages` | Channel navigation, slash entity mentions, and Channel Info Drawer |
-| `offerings` | `/offerings` | Service catalog builder, pricing packages, and digital deliverables |
-| `team` | `/team` | Directory, capacity timeline, workload benchmark, and invitations |
-| `members` | `/members` | Client contact directory and portal invitation management |
-| `tickets` | `/tickets` | Support desk queues, AI reply drafting, and SLA indicators |
-| `reports` | `/reports` | Financial performance, delivery utilization, and client growth reports |
-| `settings` | `/settings` | Agency branding, domains, email SMTP, roles, and security |
-| `bug_reports` | `/bug-reports` | System diagnostics and user feedback submission |
-
----
-
-## 4. Post-Acceptance Project Kickoff
-
-When a client accepts an online proposal (and completes any required upfront deposit via Stripe), they are redirected directly to `/projects/[id]?welcome=true`:
-
-<Columns cols="2">
-<Card title="Project Launched Celebration" icon="party-popper">
-A vibrant celebration modal acknowledging the proposal sign-off, displaying client name, deposit receipt confirmation, budget summary, and initial project status.
-</Card>
-<Card title="5-Step Workspace Tour" icon="compass">
-An automated interactive tour switching through the project's core workspace tabs: **Overview**, **Deliverable Tasks**, **Documents & Files**, **Milestone Timeline**, and **Agency Team Contacts**.
-</Card>
-</Columns>
-
----
-
-## Managing Tours & Replay Controls
-
-You retain total control over your onboarding experience:
-
-<Tabs>
-<Tab title="From the Account Menu" icon="user">
-
-- Click your user avatar in the top right.
-- Select **"Getting started"** to reopen the setup guide at any time, restoring it even if previously dismissed.
+*\* Optional.*
 
 </Tab>
-<Tab title="From Profile Settings" icon="sliders">
+<Tab title="Client" icon="building">
 
-Navigate to **Settings → Profile → Guided Walkthroughs**:
-- **Progress Counter**: View total module tours completed out of 19.
-- **Reset All Page Tours**: Clears your tour history, first-run welcome record, and checklist marks so you can experience all walkthroughs afresh.
-- **Pause / Re-Enable Tours**: Temporarily suppress automatic tour popups while keeping on-demand replays active.
+| Section | Step |
+|---------|------|
+| **Your account** | Add your name and photo · Turn on two-step verification · Choose your notifications* |
+| **Work** | See your projects · Request some work |
+| **Work with your team** | Message your team · Know where to get help* · Invite your colleagues* · Send requests by email* |
+| **Services and billing** | Browse services* · Open the Billing hub |
 
-</Tab>
-<Tab title="From the Setup Guide Drawer" icon="layout">
-
-- Expand the **"Guided Tours"** grid at the bottom of the setup guide to replay any individual module tour on demand with a single click.
+*\* Optional.*
 
 </Tab>
 </Tabs>
+
+Steps only appear when your role can do them.
+
+### Progress Is Automatic
+
+You don't need to tick steps off. When you do something anywhere in the app, such as inviting a teammate, starting a project or connecting Stripe, the matching step completes itself.
+
+- Steps that need a feature your plan doesn't include show **Not in your plan** with **View plans** for the agency owner, and are hidden for everyone else.
+- When every required step is done, **You're all set** appears with **Finish setup**.
+
+### Replaying Tours and Hiding the Guide
+
+- The **Guided tours** grid at the bottom of the guide replays any tour you can see.
+- **Hide guide** puts the guide away. You can reopen it from the account menu at any time.
+- **Pause tours** stops tours from starting by themselves. **Turn tours back on** restarts them.
+
+---
+
+## 3. Guided Tours
+
+The first time you open an area, a short tour introduces it. Each tour starts with an intro card (**Quick tour**, **Welcome to** the area and about how long it takes) where you choose **Show me around** or **Not now**.
+
+- Steps highlight one control at a time. Use **Next**, **Back** and **Done**, or **Skip tour**. **Don't show tours** pauses all tours.
+- Steps for controls you can't see, because of your role or plan, are skipped.
+- On phones, tour cards appear as a sheet at the bottom of the screen.
+- Use `←` and `→` to move between steps and `Esc` to close.
+
+### Areas With Tours
+
+| Area | What the tour covers |
+|------|----------------------|
+| Dashboard | Your status, what needs attention and where everything stands |
+| Organizations | Client companies, contacts, pipeline and history |
+| Projects | Your projects, views and project health |
+| Project workspace | A project's overview, tasks, files, timeline and team |
+| Tasks | Task views, quick add and the task drawer |
+| Invoices | Creating, sending and getting paid |
+| Billing | The Billing hub, receivables and subscriptions |
+| Proposals | Building proposals, the pipeline and e-signatures |
+| Services | Your offerings catalog and packages |
+| Team | Your team, workload and invitations |
+| Members | Client contacts and portal access |
+| Tickets | Support queues, replies and SLAs |
+| Reports | Financial, delivery and client reports |
+| Settings | Branding, domains, email, roles and security |
+| Automations | Triggers, conditions and actions |
+| Files | Folders, uploads and storage |
+| Intake Forms | The form builder and linking forms to services |
+| Messages | Channels, conversations and mentions |
+| Bug Reports | Reporting a problem |
+| Requests | Asking your agency for work (clients) |
+
+---
+
+## 4. Project Kickoff
+
+When a client accepts a proposal (and pays any deposit it asks for), they arrive in their new project with a **Project launched** welcome. It shows the client, budget and status, and three things that happen next.
+
+The client can choose **Take a quick tour** for a 5-step walkthrough of the project's **Overview**, **Tasks**, **Files**, **Timeline** and **Team**, or **Explore on my own**.
+
+---
+
+## Managing Onboarding in Settings
+
+Go to **Settings › Profile** and find **Guided tours and onboarding**. It shows how many tours you've seen (or that tours are paused), and has:
+
+- **Reset all page tours**: brings back every tour and your setup guide.
+- **Open setup guide**: reopens the Getting started guide.
+- **Pause all tours** / **Turn tours back on**: stops tours from starting by themselves. You can still replay them from the guide.
 
 ---
 
 ## Related References
 
 <Columns cols="2">
-<Card title="Getting Started Tutorial" icon="book-open" href="/getting-started">
-Step-by-step registration, workspace setup, and first login guide.
+<Card title="Getting Started" icon="book-open" href="/getting-started">
+Registration, workspace setup and your first sign-in.
 </Card>
-<Card title="Mission Control Dashboard" icon="layout" href="/dashboard">
-Learn about the Executive Mission Control deck, Staff My Day, and Client Portal.
+<Card title="Dashboard" icon="layout" href="/dashboard">
+Mission Control, My Day and the client Home.
 </Card>
 <Card title="Keyboard Shortcuts" icon="command" href="/keyboard-shortcuts">
-Boost your productivity with global hotkeys and navigation shortcuts.
+Shortcuts and the command palette.
 </Card>
 <Card title="Roles & Permissions" icon="shield" href="/settings/roles">
-Explore permission mappings and access levels across all 5 built-in roles.
+What each built-in role can do.
 </Card>
 </Columns>

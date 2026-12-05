@@ -1,111 +1,267 @@
 ---
 title: "Payments & Credits"
-description: "Record payments, set up reminders, issue credit notes, and process refunds."
+description: "Get paid online or by bank, follow up with reminders and late fees, split invoices into payment plans, set up autopay, and handle credit notes and refunds."
+---
+
+## Ways to Get Paid
+
+Set up how clients pay you under **Settings › Invoices › Ways to get paid**. Only the owner, Admins and Accountants (anyone with **Manage Billing**) can change these settings.
+
+### Stripe
+
+Connect Stripe to take online payments by card, wallets and bank payments. In the same section:
+
+| Setting | Description |
+|---------|-------------|
+| **Business country** | Where your business is registered — decides which ways to get paid are suggested |
+| **Hide card payments above** | Above this amount (in your main currency), clients see bank transfer and your other methods instead of card. Card fees are a percentage; a bank payment costs a small fixed fee |
+
+To offer bank payments through Stripe, turn on **Bank transfers** and **ACH Direct Debit** in your Stripe Dashboard's payment methods.
+
+### Ways to Pay Online
+
+| Setting | Description |
+|---------|-------------|
+| **Pay on the invoice page** | Clients pay inside the invoice page with Stripe's payment form instead of going to Stripe Checkout |
+| **Apple Pay, Google Pay and Link** | Wallet buttons above the payment form. Apple Pay needs your pay domains registered with Stripe — an owner clicks **Register** under **Wallet domains** |
+| **Bank first above** | Above this amount the pay panel leads with **Pay by bank** |
+| **Methods offered** | Card, Link, ACH Direct Debit, SEPA Direct Debit, Bank transfer, Bacs, BECS and pre-authorized debit. With none chosen, your Stripe Dashboard decides |
+
+### Bank Accounts, Wallets and Payment Links
+
+Add up to 20 ways to get paid **per currency**, shown on invoices and the pay page with copy buttons and the reference to use:
+
+- **Bank transfer** — ACH (US), IBAN with BIC/SWIFT (a SEPA QR code is shown for EUR), UK sort code, or a local bank
+- **Wise** and **Payoneer** accounts, or **PayPal**, **Wise** and **Payoneer** payment links
+- **bKash**, **Nagad** and **Bangla QR** for BDT
+- **Other** — free-text instructions
+
+Mark one as the **default** for each currency. Every change asks for your password (and two-factor code), and the workspace owners are told. Invoices already sent keep the details they were sent with.
+
+---
+
+## The Pay Page
+
+Every sent invoice has a secure pay link that clients open without logging in. The page is shown in the client's language (English, Spanish, German, French, Japanese or Bengali) and lets them:
+
+- See the invoice, download its PDF and pay online (card, wallets or bank payment — whatever you offer)
+- Enter a part payment, when partial payments are allowed on the invoice
+- Pay a deposit or the full amount, take an early-payment discount, or pay the next instalment
+- See your bank and wallet details, and tap **I've already paid** after paying another way
+- Ask a **Question about this invoice** (it becomes a ticket) or **Promise to pay by…** a date
+- See their payments and receipts once paid
+
+Anyone with the link can pay. Scheduling a later payment, turning on autopay or saving a card for later needs the client to sign in to the portal. Clients' Organization Owners and Admins can also pay from **Billing** in their portal.
+
+| Link State | When |
+|-----------|------|
+| **Active** | Until 120 days after the due date while money is due |
+| **Receipts** | 90 days after the invoice is paid |
+| **Cancelled notice** | 30 days after the invoice is voided |
+
+When a link has expired, the client can enter the email address the invoice was sent to and get a fresh link. **Replace pay link** on the invoice issues a new one straight away.
+
+### Partial Payments
+
+Turn on **Partial payments** in the editor's **Payment** section and set the **Minimum first payment** (default 25% of the amount due). Clients then enter the amount they want to pay. Recording a payment yourself allows any amount.
+
 ---
 
 ## Recording Payments
 
-Record payments on any sent invoice:
+Click **Record payment** on an invoice:
 
 | Field | Description |
 |-------|-------------|
 | **Amount** | Payment amount |
-| **Method** | Manual, Bank Transfer, Stripe, PayPal, Cash, Wise, or Other |
-| **Reference** | External reference (check number, wire reference, etc.) |
-| **Date** | When the payment was received |
+| **Method** | Cash, Bank transfer, Wise, Stripe, PayPal, Cheque, Manual or Other |
+| **Reference** | Transaction or cheque reference |
+| **Date received** | When the payment arrived — can't be in the future |
 | **Notes** | Payment notes |
 
-When a payment is recorded:
-- If the paid amount equals or exceeds the total → status changes to **Paid**
-- If partial payment → status changes to **Partially Paid**
-- Client contacts are notified automatically
+- A payment that covers the amount due marks the invoice **Paid**; less marks it **Partially paid**
+- If a payment is more than the amount due, keep the difference as **client credit** or reduce the payment
+- Online payments are recorded automatically, with the Stripe fee and net amount shown on the payment
+- A **receipt** is emailed to the client automatically when an invoice is paid (and retried if sending fails). **Send receipt** sends it again
 
-### Stripe Payments
+### "I've Paid" Claims
 
-Clients can pay invoices online via Stripe through the invoice's public share link or from their portal. For invoices linked to proposals with recurring services, the payment method is saved automatically for future auto-renewal.
-
----
-
-## Invoice Reminders
-
-Set up automated payment reminders:
-
-| Reminder Type | When It Sends |
-|--------------|--------------| 
-| **Before Due** | X days before the due date |
-| **On Due Date** | The day payment is due |
-| **After Due** | X days after the due date (for overdue invoices) |
-
-Each reminder can have a custom message. Delivery is tracked so you can see when reminders were sent.
-
-Additionally, the platform automatically sends a **payment reminder** to client contacts when an invoice is due within 3 days.
+When a client taps **I've already paid**, they add the method, date, transaction ID and an optional proof (photo or PDF, up to 5 MB). Reminders pause for 5 business days, the invoice shows **Payment claimed**, and anyone with **Record Payment** clicks **Confirm** (which records the payment) or **Not received**.
 
 ---
 
-## Credit Notes
+## Reminders & Collections
 
-Issue credit notes against invoices when refunds or adjustments are needed:
+### Reminder Policies
 
-- Credit notes are numbered automatically (e.g., CN-00001)
-- Each credit note tracks a **remaining balance**
-- Apply credit notes as payment to any invoice — the credit's balance is reduced and the invoice's paid amount is increased
-- Credits can be applied in full or partially
+Reminders follow a **policy** set under **Settings › Invoices › Reminders & late fees**. Start from a preset — **Gentle**, **Standard** or **Firm** — or duplicate one to customise it.
 
-### Issuing a Credit Note
+| Policy Setting | Description |
+|---------------|-------------|
+| **Steps** | Days before or after the due date, each with a tone (Friendly to Final), an email and options: attach the PDF, Cc, tell the invoice owner, include the late-fee notice |
+| **Minimum amount due** | Invoices with less due get no reminders |
+| **Send at** | The hour, in each client's time zone |
+| **Repeat the last step** | Keep reminding every *N* days until paid |
+| **Business days only** | A step that falls on a weekend goes out on Monday |
+| **Combine reminders** | Several invoices of one client due the same day go out as one statement email |
 
-On the invoice detail page, click **"Credit Note"** to issue a credit against the invoice. Enter the credit amount and an optional reason.
+The workspace default applies to every client and invoice without its own policy. Set a client's policy (or pause their reminders) on the client record under **Commercial › Time & billing**, and skip, pause, resume or **Send now** from the invoice's **Reminders** card.
 
-### Applying a Credit
+Reminders also pause on their own while something is pending: a payment claim, a promise to pay, an open question, a payment plan request or a client-chosen payment date.
 
-Click **"Apply Credit"** on any invoice with an outstanding balance to apply an existing credit note's balance as payment.
+### Client Replies
+
+If you capture email with the Gmail integration, a client's reply to an invoice email becomes a suggestion on the invoice — a promise to pay, "already paid", a dispute (turned into a ticket) or a question. Accept it in one click or dismiss it.
+
+> **See also:** [Reports](../reports) for collections metrics (collected after reminders, reminder coverage, dispute rate and Stripe fees)
+
+---
+
+## Late Fees
+
+Late fees are **opt-in**. Create policies under **Settings › Invoices › Reminders & late fees**:
+
+| Fee Type | How It Works |
+|---------|-------------|
+| **Flat fee** | A fixed amount after the due date |
+| **% of the unpaid balance** | A percentage of what is still due |
+| **Monthly interest** | Interest each month on the unpaid balance |
+| **UK statutory** / **EU statutory** | Statutory interest and fixed compensation |
+
+Each policy can add the fee again every few days while the balance is unpaid and cap the total. A policy is printed on each invoice before its due date — invoices sent before you turn it on are never charged. The first fee waits for your review (**Apply now**), and each late fee is its own invoice, numbered in its own series. Fees can be waived or stopped on any invoice. Clients and individual drafts can use a different policy.
+
+<Callout kind="alert">
+Rules on late fees and statutory interest differ by country and state. Check local law before you turn a policy on.
+</Callout>
+
+---
+
+## Deposits, Payment Schedules & Plans
+
+### Deposits
+
+On a draft, **Request a deposit** (a percentage or an amount). The client pays the deposit first; the rest is due on the invoice's due date. The pay page lets them pay the deposit or the full amount.
+
+### Payment Schedules
+
+In the editor's **Payment** section, choose how the client pays: **Pay in full**, **Deposit + balance**, **Instalments** or **Milestones**.
+
+- 2 to 24 payments that add up to the total, split evenly or by hand
+- Instalments every week, 2 weeks, month, or on custom dates
+- A milestone can be due **On approval** — click **Mark reached** when it is, and it becomes due that day
+- An invoice has a deposit or a schedule, not both. After sending, a schedule changes only through **Revise**
+
+### Payment Plans After Sending
+
+To give a client more time on a sent invoice, click **Set up a payment plan…** (needs **Record Payment**). Choose the number of payments, how often (weekly, every two weeks, monthly) and the first date. Paid amounts stay as they are, reminders follow the plan, and the invoice and its PDF don't change.
+
+Turn on **Payment plan requests** in **Ways to get paid** to let clients ask for a plan from the pay page or portal (2 to 12 payments, the first within 30 days of the due date). A request pauses reminders (at most 10 business days) and holds late fees until you **accept** or **decline** it.
+
+### Early-Payment Discounts
+
+Reward clients who pay in full by a date: in the editor's **Payment** section, turn on **Early-payment discount** (a percentage or an amount) and choose the **Pay by** date. The pay page shows "Pay early and save", and the discount is booked as a credit note when the payment arrives. Set a workspace suggestion for new drafts under **Ways to get paid**. Not available with a deposit or a payment schedule; requires credit notes on your plan.
+
+---
+
+## Autopay
+
+Autopay charges a client's saved payment method automatically, with an email before each charge.
+
+1. Turn on **Card autopay** in **Settings › Invoices › Ways to get paid** and choose how many days before each charge the client is emailed
+2. Turn it on for each client on their record under **Commercial › Time & billing**
+3. The client saves a card when paying an invoice or from their portal (or use **Copy a link for the client to save a card**)
+
+Autopay charges sent, unpaid invoices of clients with a saved card: recurring invoices whose schedule has **Charge the saved card automatically** on, and retainer invoices. A declined card is retried after 1, 3 and 7 days. **Charge saved card now** charges one invoice on the spot.
+
+More options in **Ways to get paid**:
+
+- **Collect each instalment automatically** — charge each instalment of a payment schedule on its due date
+- **Client-chosen payment dates** — clients pick the day they're charged, up to the due date plus 0–30 grace days; reminders pause until then
+- **Bank-debit autopay** — clients pay from a US bank account (ACH, USD invoices) or by SEPA Direct Debit (EUR invoices), or save Link details
+
+Turning autopay on or changing its settings asks for your password, and every owner is told.
+
+---
+
+## Statements & Pay All
+
+From a client's statement in the [Billing Hub](./analytics#billing-hub), **Download statement of account** or **Send statement** — the email carries a **Pay all** link so the client can settle every open invoice in that currency in one payment (requires Stripe). Clients can also download a statement for any period and pay everything at once from **Billing › Statements** in their portal.
+
+---
+
+## Credit Notes & Client Credit
+
+Credit notes are documents of their own, numbered in their own series, with a PDF the client receives.
+
+### Adjust
+
+Click **Adjust…** on a sent invoice to issue a credit note in five steps:
+
+<Steps>
+<Step title="Lines" icon="list">
+Credit an amount of a line, a quantity at the line's rate, or add a custom line
+</Step>
+<Step title="Amount" icon="calculator">
+See the credit before and after tax and how the amount due changes
+</Step>
+<Step title="Reason" icon="message-square">
+A reason printed for the client, plus an internal note
+</Step>
+<Step title="Paid money" icon="wallet">
+If the credit covers money already paid: keep it as client credit, refund it through Stripe, or record that you refunded it outside Stripe
+</Step>
+<Step title="Review" icon="check-circle">
+Preview the credit note and choose whether to email it to the client
+</Step>
+</Steps>
+
+The invoice itself stays as issued. A credit note can be voided while none of it has been used.
+
+### Client Credit
+
+Unused credit stays with the client for their other invoices in the same currency. Click **Apply credit** on an invoice, or turn on **Apply client credit to new invoices automatically** under **Settings › Invoices › Numbering** to use the oldest credit first whenever an invoice is issued. Clients see their available credit in the portal.
 
 <Callout kind="info">
-Credit notes are available on **Pro** plans and above.
+Credit notes and client credit are available on **Pro** plans and above.
 </Callout>
 
 ---
 
 ## Refunds
 
-Issue refunds against specific payments or entire invoices:
+Open **Refund…** on a paid or partly paid invoice:
 
-<Steps>
-<Step title="Validate refund amount" icon="shield-check">
-The refund amount is validated against the paid amount
-</Step>
-<Step title="Decrease paid amount" icon="minus-circle">
-The invoice's paid amount is decreased
-</Step>
-<Step title="Update invoice status" icon="refresh-cw">
-If fully refunded, the invoice status changes to **Refunded**
-</Step>
-<Step title="Process Stripe refund" icon="credit-card">
-Stripe refunds are processed automatically for online payments
-</Step>
-</Steps>
+- **Refund via Stripe** — sends money back to the card or bank account the client paid with, fully or in part. You confirm the amount, method and client first; it can take 5–10 business days to arrive and can't be undone
+- **Record refund (already refunded elsewhere)** — records money you already returned yourself. Choose how it went back: **Through Stripe** (a refund made in your Stripe Dashboard), **Bank transfer**, **Cash** or **Other**
 
-Refund statuses: Pending → Processed / Failed.
+A refund made in your Stripe Dashboard and the same refund recorded here count once, in either order, and the client is told once. Amounts are rounded the way the invoice's currency does; an amount too small to pay back is refused. A fully refunded invoice becomes **Refunded**; a partly refunded invoice becomes due again while money is still owed.
+
+Refund statuses: Pending → Refunded / Failed.
 
 ---
 
-## Action Bar
+## Invoice Actions
 
-The invoice detail page shows action buttons based on your role and the invoice's current status:
+The invoice page shows the next action as its main button and the rest under **More actions**, based on your permissions and the invoice's state:
 
 | Action | When Available | Required Permission |
 |--------|---------------|:-------------------:|
-| **Edit** | Not Void or Bad Debt | Edit Invoices |
-| **Send** | Draft or Scheduled | Send Invoices |
-| **Record Payment** | Unpaid invoices | Record Payments |
-| **Refund** | Paid or Partially Paid | Issue Refunds |
-| **Credit Note** | Non-terminal statuses | Issue Refunds or Record Payments |
-| **Apply Credit** | When balance is due | Record Payments |
-| **Bad Debt** | Non-terminal, unpaid | Mark Bad Debt |
-| **Void** | Non-terminal, not paid | Void Invoices |
-| **Delete** | Draft only | Delete Invoices |
+| **Review & send** / **Schedule** | Drafts | Send Invoices (own invoices for PMs and Team Members) |
+| **Submit for approval** / **Approve & send** | When approvals are on | Creator / Send Invoices |
+| **Edit** | Drafts | Edit Invoices |
+| **Send reminder** | Open invoices | Send Invoices |
+| **Record payment** / **Confirm payment** | Open invoices | Record Payment |
+| **Apply credit** | Balance due and client credit available | Record Payment |
+| **Set up a payment plan…** | Sent, unpaid invoices | Record Payment |
+| **Charge saved card now** | Autopay set up for the client | Record Payment |
+| **Adjust…** | Sent invoices | Issue Refunds |
+| **Refund…** | Paid or partly paid | Issue Refunds |
+| **Revise…** / **Compare versions** | Sent, before money moves | Edit and Send Invoices |
+| **Convert to invoice…** / **Create final invoice…** | Pro formas and deposits | See [Tax & Compliance](./tax-compliance#document-types) |
+| **Write off** | Unpaid invoices | Mark Bad Debt |
+| **Void** | Not paid | Void Invoice |
+| **Delete** | Drafts only | Delete Invoices |
 
 <Callout kind="info">
-Buttons that you don't have permission for are hidden — you'll never see a button that would fail when clicked.
+Buttons you don't have permission for are hidden — you'll never see a button that would fail when clicked. Money actions are also unavailable while you're viewing as another member.
 </Callout>
-
----

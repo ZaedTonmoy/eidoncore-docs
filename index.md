@@ -3,103 +3,119 @@ title: "Eidoncore Platform — Documentation"
 description: "Complete guide to managing your agency, serving clients, and growing your business with the Eidoncore platform."
 ---
 
-Welcome to the Eidoncore platform documentation. This guide covers everything you need to manage your agency, serve your clients, and grow your business.
+Welcome to the Eidoncore platform documentation. Eidoncore brings your agency's clients, proposals, projects, tasks, billing, support and team into one workspace, with a branded portal for your clients and an AI Copilot that works across all of it. The app is available in English, Español, Français, Deutsch, 日本語 and বাংলা.
 
 ---
 
 ## Getting Started
 <Columns cols="3">
 <Card title="Getting Started" icon="rocket" href="/getting-started">
-Create your workspace, first login, and onboarding
+Create your workspace, verify your email, sign in, pick a language
 </Card>
 <Card title="Onboarding" icon="clipboard" href="/onboarding">
-Role-specific setup checklist for your first steps
+Getting started guide by role and replayable guided tours
 </Card>
 <Card title="Dashboard" icon="layout" href="/dashboard">
-Executive, team member, and client dashboards
+Mission Control, My Day, and the client Home
 </Card>
 </Columns>
 
 ---
 
-## Core Features
+## Work & Clients
 <Columns cols="3">
-<Card title="Projects" icon="briefcase" href="/projects">
-Create and manage projects, budgets, milestones
-</Card>
-<Card title="Tasks" icon="check-square" href="/tasks/overview">
-Kanban boards, subtasks, global timer, overtime tracking
-</Card>
-<Card title="AI Copilot" icon="sparkles" href="/ai-copilot">
-Role-aware conversational AI, 1-click workspace actions
-</Card>
-<Card title="Tickets" icon="life-buoy" href="/tickets/overview">
-Client support desk, SLA accumulator, CSAT ratings
-</Card>
-<Card title="Invoicing & Billing Hub" icon="credit-card" href="/invoicing/overview">
-Invoices, payments, recurring retainers, Billing Hub
+<Card title="Organizations & CRM" icon="users" href="/clients/overview">
+Client organizations, contacts, CRM pipeline, next steps and health
 </Card>
 <Card title="Proposals" icon="file-text" href="/proposals/overview">
 Proposals, e-signatures, auto-conversion to projects
 </Card>
-<Card title="Services & Products" icon="box" href="/services/overview">
-Service catalog, pricing quotas, public storefront
+<Card title="Projects" icon="briefcase" href="/projects">
+Projects, budgets, milestones, health and client updates
 </Card>
-<Card title="Clients & CRM" icon="users" href="/clients/overview">
-Organizations, contacts, CRM timeline, health scoring
+<Card title="Tasks" icon="check-square" href="/tasks/overview">
+List, board, workload, calendar and timeline views, time tracking
+</Card>
+<Card title="Offerings" icon="box" href="/services/overview">
+Services, products, sales, cart links and your storefront
+</Card>
+<Card title="Tickets" icon="life-buoy" href="/tickets/overview">
+Support desk, triage, SLAs and CSAT ratings
 </Card>
 <Card title="Messaging" icon="message-circle" href="/messaging">
-Real-time chat, channels, DMs, reactions, read receipts
-</Card>
-</Columns>
-
----
-
-## Team & Workflow
-<Columns cols="3">
-<Card title="Team Management" icon="users" href="/team">
-Invite members, assign roles, custom permissions
-</Card>
-<Card title="Automations" icon="refresh-cw" href="/automations">
-Automate workflows with triggers, conditions, and AI triage
-</Card>
-<Card title="Mobile App" icon="smartphone" href="/mobile">
-Native iOS & Android app, action-first Home, live timers
-</Card>
-<Card title="Email & Gmail" icon="mail" href="/email-integration">
-Gmail Add-on, capture addresses, email-to-ticket
-</Card>
-<Card title="Reports" icon="bar-chart" href="/reports">
-Revenue, project health, team workload, time tracking
-</Card>
-<Card title="Notifications" icon="bell" href="/notifications/overview">
-Bell alerts, email digests, quiet hours, Slack webhook
-</Card>
-</Columns>
-
----
-
-## Configuration
-<Columns cols="3">
-<Card title="Settings" icon="settings" href="/settings/overview">
-Branding, email, domains, integrations, plans & billing
-</Card>
-<Card title="AI Connector (MCP)" icon="bot" href="/settings/ai-connector">
-Connect Claude, Cursor, and Windsurf via MCP protocol
-</Card>
-<Card title="Client Portal" icon="globe" href="/client-portal/overview">
-Client experience, portal roles, self-service billing
+Real-time chat, channels, DMs, threads and catch up
 </Card>
 <Card title="Files" icon="folder" href="/files">
-Upload, organize, and manage workspace files
+Upload, organize and share workspace files
 </Card>
 <Card title="Intake Forms" icon="edit" href="/intake-forms">
 Custom forms for collecting client briefs
 </Card>
-<Card title="Security" icon="lock" href="/security/overview">
-Passkeys, 2FA, session policies, audit logs
+</Columns>
+
+---
+
+## Finance
+<Columns cols="3">
+<Card title="Invoicing & Billing" icon="credit-card" href="/invoicing/overview">
+Invoices, payments, recurring invoices, expenses and the Billing hub
+</Card>
+<Card title="Reports" icon="bar-chart" href="/reports">
+Revenue, project health, team workload and time tracking
+</Card>
+<Card title="Plans & Billing" icon="dollar-sign" href="/settings/billing">
+Your Eidoncore plan, limits and AI usage
 </Card>
 </Columns>
+
+---
+
+## Team, AI & Automation
+<Columns cols="3">
+<Card title="Team" icon="users" href="/team">
+Invite your team, assign roles, custom permissions
+</Card>
+<Card title="AI Copilot" icon="sparkles" href="/ai-copilot">
+Ask questions and take confirmed actions across your workspace
+</Card>
+<Card title="Automations" icon="refresh-cw" href="/automations">
+Triggers, conditions and actions for routine work
+</Card>
+<Card title="Email & Capture Inbox" icon="mail" href="/email-integration">
+Gmail add-on, capture addresses, email-to-ticket
+</Card>
+<Card title="Notifications" icon="bell" href="/notifications/overview">
+Bell alerts, email digests, quiet hours, Slack
+</Card>
+<Card title="Mobile App" icon="smartphone" href="/mobile">
+iOS and Android app with an action-first Home
+</Card>
+</Columns>
+
+---
+
+## Clients & Configuration
+<Columns cols="3">
+<Card title="Client Portal" icon="globe" href="/client-portal/overview">
+Home, projects, requests, messages, billing and company for your clients
+</Card>
+<Card title="Settings" icon="settings" href="/settings/overview">
+Branding, email, domains, integrations, plan and billing
+</Card>
+<Card title="AI Connector (MCP)" icon="bot" href="/settings/ai-connector">
+Connect external AI tools, with approvals for actions
+</Card>
+<Card title="Security" icon="lock" href="/security/overview">
+Passkeys, two-step verification, session policies, audit logs
+</Card>
+<Card title="Keyboard Shortcuts" icon="command" href="/keyboard-shortcuts">
+Shortcuts and the command palette
+</Card>
+</Columns>
+
+<Callout kind="info">
+Some modules depend on your plan. In the sidebar, a module your plan doesn't include shows a lock with **Not included in your plan**.
+</Callout>
 
 ---
 
@@ -108,12 +124,12 @@ Passkeys, 2FA, session policies, audit logs
 | I want to… | Go to |
 |-------------|-------|
 | Set up my workspace for the first time | [Getting Started](./getting-started) |
-| Complete my onboarding checklist | [Onboarding](./onboarding) |
-| Customize my branding & colors | [Settings](./settings/branding#agency-branding) |
-| Create my first project | [Projects](./projects#creating-a-project) |
-| Invite my team | [Team Management](./team#inviting-team-members) |
-| Add a client and give them portal access | [Clients](./clients/overview#portal-access) |
+| Work through my setup guide | [Onboarding](./onboarding) |
+| Customize my branding & colors | [Branding](./settings/branding) |
+| Create my first project | [Projects](./projects) |
+| Invite my team | [Team](./team) |
+| Add a client and give them portal access | [Organizations](./clients/overview) |
 | Send a message to my team | [Messaging](./messaging) |
 | Set up automated workflows | [Automations](./automations) |
 | Understand what my clients see | [Client Portal](./client-portal/overview) |
-| Choose the right plan for my agency | [Settings — Plans & Billing](./settings/billing#plans--billing) |
+| Choose the right plan for my agency | [Plans & Billing](./settings/billing) |

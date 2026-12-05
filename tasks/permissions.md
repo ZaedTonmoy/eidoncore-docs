@@ -1,35 +1,42 @@
 ---
 title: "Visibility & Permissions"
-description: "Control task visibility by role, configure assignee rules, and manage task notifications."
+description: "Control who sees tasks, who can be assigned, and which task notifications people receive."
 ---
 
 ## Task Visibility
 
-Control who can see specific tasks using four visibility levels:
+Every task in a project is either **Shared** with the client or **Internal**:
 
 | Visibility | Who Can See |
 |-----------|-------------|
-| **Organization** (default) | Everyone in the workspace |
-| **Project** | Only members of the task's project |
-| **Team** | Specific users you grant access to, plus project members |
-| **Private** | Only specific users you explicitly grant access to |
+| **Shared** (default) | Your team, plus the client's portal users for that project |
+| **Internal** | Only the people the task was given to, plus the agency Owner. Client users never see it |
 
-Set the visibility level in the task drawer. For Team and Private visibility, add individual users to the access list.
+The **Work** tab shows each task's visibility, and you can filter by it. Internal tasks are left out of client-facing places such as the client's project page and project templates. {/* VERIFY: no web or phone screen lets staff switch a task between Shared and Internal today; add a control, or leave the docs silent on how? */}
 
-Client users (Organization Owner/Member) always see only tasks in their organization's projects, regardless of the visibility setting.
+### What Each Role Sees
+
+| Role | Tasks they can see |
+|------|-------------------|
+| **Owner** | Every task |
+| **Admin** / **Project Manager** | Every task, except Internal tasks they weren't given |
+| **Team Member** | By default, only the tasks assigned to them or created by them. An admin can grant **View All Tasks** in a custom role |
+| **Client users** | Only Shared tasks in their organization's projects |
+
+> **See also:** [Team](../team#built-in-roles) for roles and custom permissions
 
 ---
 
 ## Assignee Rules
 
-The assignee dropdown shows different people depending on context:
+The assignee list shows different people depending on context:
 
 | Context | Who Appears |
 |---------|------------|
-| Task inside a project | Project team members + Agency Owner |
-| Task without a project | All agency staff + Agency Owner |
+| Task inside a project | The project team, the agency Owner, and the client's users linked to the project's organization |
+| Task without a project | All agency staff and the agency Owner |
 
-Client users (Organization Owner / Organization Member) **cannot be assigned tasks** — only agency staff appear in the assignee dropdown.
+Client users can assign tasks in their own projects to the project team, the agency Owner or people from their own organization. When a client adds a task with no assignee, the project's leads are notified (or the account manager or owners when the project has no lead).
 
 ---
 
@@ -40,13 +47,25 @@ You'll receive automatic notifications for key task events:
 | Event | Who Gets Notified |
 |-------|------------------|
 | Task assigned to you | Assignee |
-| Task status changed | Assignee + creator (excludes the person who made the change) |
+| A task is taken off you by someone else | Previous assignee |
+| Task completed | Assignee + creator |
+| Task moved into a review status | Creator + project leads (agency staff only) |
+| Task sent back from review | Assignee (changes requested) |
+| Task reopened | Assignee + creator |
+| Task unblocked (all its blockers are done) | Assignee |
+| Due date moved by someone else | Assignee |
+| Task due tomorrow / due today | Assignee |
+| Logged time reaches the estimate | Assignee, creator and project leads |
 | New comment on your task | Assignee |
 | Reply to your comment | Comment author |
 | Reaction on your comment | Comment author |
 | @mentioned in a comment | Mentioned user |
-| Task due tomorrow | Assignee |
 | Sub-task completed | Parent task assignee + creator |
 | All checklist items completed | Task assignee + creator |
+| Timer stopped because the task was done | The person timing it |
+| Last open task of a milestone or project done | Milestone owner or project leads |
+| A client asks for work | Project leads |
+
+You are never notified about your own changes. Other status moves (for example To Do to In Progress) don't send a notification; they appear in the task's activity log.
 
 > **See also:** [Notifications](../notifications/overview) for setting up preferences and digest frequency · [Automations](../automations) for automating task actions

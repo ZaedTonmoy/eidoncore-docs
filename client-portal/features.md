@@ -1,158 +1,120 @@
 ---
 title: "Portal Features"
-description: "Explore client features including the service catalog, purchasing, and guest checkout."
+description: "Explore what clients can do: requests, projects, messages and chat by email, services, company details, and buying from your store."
 ---
 
 ## Client Features
 
+### Requests
+
+**Requests** brings every request into one list: support tickets, work requests, tasks, service work and quotes. Filter by **All**, **Waiting on you**, **Open** or **Closed**, and by type.
+
+Clients start one with **New request**, which asks **What do you need?**
+
+| Choice | Creates |
+|--------|---------|
+| **Something isn't working** | A support ticket |
+| **New work on a service I have** | A work request against one of their services |
+| **A task on a project** | A task request on a project |
+| **A quote for something new** | A quote request |
+| **Just a question** | A message to your team |
+
+**Prefer email? Get your request address** gives clients an address to send requests from their inbox. It appears when **Email integration is on for this workspace** is switched on in **Settings › Integrations › Gmail & email**, you're on **Pro** or higher, the organization has **Client requests by email** turned on, and the client's role has **Send Requests by Email**.
+
 ### Projects
 
-Clients can view all projects assigned to their organization:
-
-- Project name, status, and progress
-- Task lists within each project
-- Milestones and their completion status
-- Uploaded files and documents
-- Comments and discussions
-
-Organization Owners can **add comments** on projects — these are always visible to the agency team (never internal-only).
-
-### Messages
-
-Clients can participate in real-time messaging:
-
-- **Organization channel** — A shared channel for all organization members to communicate with the agency
-- **Project channels** — Chat within each project they're a member of
-- **Direct Messages** — Private conversations with agency staff members
-
-Clients can see standard messages but **not internal messages** — agency staff can discuss work privately within shared channels.
-
-<Callout kind="info">
-Internal messages are never visible to client contacts. Use them for private team discussions within shared project channels.
-</Callout>
-
-> **See also:** [Messaging](../messaging) for full messaging features
+Clients see the projects assigned to their company: status and progress, tasks, milestones, files and discussions. They approve deliverables and answer file requests from here, and comments they add are always visible to your team.
 
 ### Tasks
 
-Clients see tasks in projects assigned to their organization:
+Clients see tasks on their projects with title, status, priority and due date, plus details, comments and history.
 
-- Task title, status, priority, and due date
-- Task details and description
-- Comments and activity history
+### Messages
 
-Organization Owners can **update task statuses** (e.g., mark as In Review or Done).
+Clients message your team in real time:
 
-### Invoices
+- **Organization channel**: one shared channel for the whole client company
+- **Project channels**: a channel for each project they belong to
+- **Direct messages**: private conversations with your staff
 
-Clients can view all invoices billed to their organization:
+<Callout kind="info">
+Internal messages are never shown to clients. Use them for private team discussion inside shared channels.
+</Callout>
 
-- Invoice number, amount, status, and due date
-- Payment history
-- Outstanding balance
+#### Chat by Email
 
-### Services
+Turn on **Email unread messages to clients** in **Settings › Workspace › Messaging** under **Chat by email**. When a client hasn't read a message in the app for 15 minutes, they get it by email and can reply straight from their inbox. Internal notes never leave the app. It's off by default, and changing it needs permission to manage channels.
 
-Clients see services assigned to their organization:
+> **See also:** [Messaging](../messaging) for all messaging features
 
-- Active, paused, and cancelled services
-- Remaining hours or credits balance
-- Billing period information
-- Linked project (if applicable)
+### Billing
 
-### Files
+Organization Owners and Admins see the company's invoices, payments and outstanding balance, and pay invoices online. Members don't see billing.
 
-Clients can access files across all their projects:
+### My Services
 
-- View files uploaded to their projects
-- Download files
+**My services** shows everything the client has bought from you:
 
-### Digital Assets
+- Usage and what's left of their hours, tasks or credits
+- **Request work** on a service, or add more hours, tasks or credits
+- Downloads and licence keys for digital products
+- Onboarding questions still to answer, with **Answer now**
+- **Change plan**: upgrade, downgrade, switch billing period, pause, or cancel at the end of the period. Changes take effect at the next renewal, and you may need to approve them
 
-If a client has purchased any **digital products**, a **Digital Assets** page appears in their sidebar. This page shows all purchased products in a table with status, pricing, purchase date, and renewal information.
+Prices show only to people with billing access.
 
-Clicking a product opens a detail panel where clients can:
+> **See also:** [Services](../services/overview#digital-products) for digital products
 
-- **Download** the product file (when fulfilled and a delivery URL is set)
-- **View delivery instructions**
-- **Submit an intake form** (if the product has one assigned)
-- **Cancel a recurring subscription** with a cancellation reason
-- View purchase timeline and cancellation details
+### Company
 
-> **See also:** [Services](../services/overview#digital-products) for the full digital products feature
-
-### My Account
-
-Clients have a dedicated **My Account** page (in the Finance section of the sidebar) for managing their account:
+**Company** holds the client's company details:
 
 | Tab | What It Shows |
 |-----|--------------|
-| **Subscriptions** | Active, paused, and past service subscriptions with status, pricing, billing period, remaining hours/credits, and project links. Cancel subscriptions directly from here |
-| **Payments** | Combined spending summary (total spent, invoice payments, service purchases), service purchase history, and invoice payment history |
-| **Billing Info** | Organization billing details and saved payment methods (card brand, last 4 digits, expiry) |
+| **Profile** | Company details, read-only, with **Request a change** |
+| **People & access** | Who has portal access, their roles and when they last signed in. Members see this as **People** |
+| **Services** | The company's services |
+| **Billing** | A link to billing, for Owners and Admins |
 
-When cancelling a subscription, clients select a reason and can add additional details. The agency is notified immediately.
+Organization Owners manage people here; see [Account & Notifications](./management#managing-people).
+
+### Reports
+
+Clients see the reports you send them, with a badge when a new one arrives.
 
 ---
 
-## Service Catalog & Purchases
+## Your Store and Purchases
 
-Clients can browse your service catalog and make purchases directly:
+Clients can browse your store and buy services and digital products.
 
-### Browsing the Catalog
+### Browsing
 
-At `/catalog/services`, clients see:
+The store lists your published services and digital products by category, with search and filters. Each offering shows its description, deliverables, FAQ and pricing.
 
-- **My Active Services** — Services they already have, with remaining hours/credits and a link to the project
-- **Available Services** — All published services, organized by category
-- **Search and filter** by text, category, or pricing type
+### Buying
 
-### Making a Purchase
+1. Open an offering and add it to the cart
+2. Review the cart and check out
+3. After payment, the confirmation page shows what happens next and any onboarding questions to answer
 
-1. Click a service to view details (description, deliverables, FAQ, pricing, reviews)
-2. Click **"Add to Cart"**
-3. Review cart at `/cart`
-4. **Checkout** with card, Apple Pay, or Google Pay
-5. After payment, a confirmation page shows:
- - Project cards for each purchased service
- - Account manager details
- - "What happens next" steps
- - Intake form (if the service has one)
-
-After purchase, a project is automatically created and immediately visible in the client's project list.
+For services, a project is created automatically and appears in the client's project list. Answers the client already gave, for example in a quote request or at checkout, are filled in so they're never asked twice.
 
 ### Saved Payment Methods
 
-During checkout, clients can opt to **save their card** for future purchases. Saved cards are:
-- Displayed at checkout for one-click payments
-- Visible in **My Account → Billing Info** (card brand, last 4 digits, expiry)
-- Used for **automatic recurring billing** on subscription services
+At checkout, clients can save their card for later purchases and recurring billing. Saved cards appear under **My Account › Billing Info** with brand, last four digits and expiry.
 
-Clients can uncheck the "Save card" option during checkout if they prefer a one-time payment.
+### Guest Checkout
 
-### Public Catalog (Guest Checkout)
-
-Your service catalog is also accessible to **visitors who don't have an account**:
-
-1. Visitor browses the public catalog at your workspace URL
-2. Clicks **"Purchase This Service"** on a service detail page
-3. Fills in registration details (company name, name, email, password)
-4. Completes payment through Stripe
-5. An account, project, and service assignment are **automatically created after payment**
-6. Visitor can log in immediately to access their new project
-
-Guest checkout creates the full client setup in one step — no pre-registration needed.
+Your store is also open to visitors without an account. A visitor picks an offering, enters their company and contact details, and pays. Their account, project and service are created after payment, and they can sign in straight away.
 
 ```mermaid
 graph LR
-    A["Browse Catalog"] --> B["Purchase Service"]
-    B --> C["Enter Details"]
-    C --> D["Pay via Stripe"]
-    D --> E["Account Created"]
-    E --> F["Project Ready"]
-    F --> G["Login & Start"]
+    A["Browse store"] --> B["Choose offering"]
+    B --> C["Enter details"]
+    C --> D["Pay"]
+    D --> E["Account created"]
+    E --> F["Project ready"]
 ```
 
-> **See also:** [Services](../services/catalog#cart--checkout-flow) for the full purchase flow from the agency perspective
-
----
+> **See also:** [Services](../services/catalog#cart--checkout-flow) for the purchase flow from your side

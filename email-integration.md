@@ -1,210 +1,252 @@
 ---
 title: "Email & Gmail Integration"
-description: "Turn emails into tasks, tickets, comments, and CRM records with the Gmail Add-on, browser extension, and dedicated capture email addresses."
+description: "Turn emails into tasks, tickets, comments and CRM records with the Gmail add-on, the browser extension, capture addresses and the Capture inbox, and let clients reply by email."
 ---
 
 ## Overview
 
-The EidonCore Email & Gmail integration bridges your email inbox and your agency workspace. You and your team can convert inbound client emails into actionable tasks, support tickets, CRM activity logs, and project comments without leaving your email client — and clients can reply to ticket notifications directly from their email inbox.
+The EidonCore email integration connects your inbox with your workspace. Your team can turn client emails into tasks, tickets, CRM notes and comments without leaving their email, and clients can answer tickets, comments and conversations straight from their inbox.
+
+Set it up in **Settings › Integrations › Gmail & email**. EidonCore never reads your mailbox — it only sees the emails you send to it or open it on.
 
 ```mermaid
 graph TD
-    A["Client or Team Email"] --> B{"Capture Surface"}
-    B -->|Gmail Add-on| C["In-Inbox Sidebar"]
-    B -->|Browser Extension| D["Chrome / Edge Extension"]
-    B -->|Direct Forward / BCC| E["Dedicated Capture Address"]
-    B -->|Client Reply| F["Inbound Reply Webhook"]
-    C --> G["EidonCore Capture Service"]
-    D --> G
-    E --> G
-    F --> H["Public Ticket Reply (DKIM-Verified)"]
-    G --> I["Task / Ticket / CRM Note / Comment Created"]
+    A["An email"] --> B{"How it reaches EidonCore"}
+    B -->|Gmail add-on| C["Sidebar in Gmail"]
+    B -->|Browser extension| D["Button in Gmail, menu, shortcut"]
+    B -->|Forward or BCC| E["Your capture addresses"]
+    B -->|Upload| F[".eml file"]
+    B -->|Client reply| G["Reply to a notification"]
+    C --> H["Task / Ticket / Note / Comment"]
+    D --> H
+    E --> I["Command in the subject?"]
+    I -->|Yes| H
+    I -->|No| J["Capture inbox"]
+    F --> J
+    J --> H
+    G --> K["Posted on the ticket, comment or conversation"]
 ```
 
 <Columns cols="3">
-  <Card title="Gmail Add-on" icon="mail" href="#gmail-add-on">
-    Native Google Workspace Add-on running in Gmail on web, desktop, and Android.
+  <Card title="Gmail Add-on" icon="mail" href="#ways-to-capture-email">
+    A sidebar in Gmail on the web and in the Gmail app on iPhone and Android.
   </Card>
-  <Card title="Capture Addresses" icon="at-sign" href="#dedicated-capture-addresses">
-    Forward or BCC emails to unique project, task, or client capture email addresses.
+  <Card title="Capture Addresses" icon="at-sign" href="#capture-addresses">
+    Forward or BCC emails to your own private addresses.
   </Card>
-  <Card title="Email-to-Ticket" icon="life-buoy" href="#email-to-ticket--inbound-replies">
-    Clients reply directly to email notifications to post ticket replies.
+  <Card title="Reply by Email" icon="life-buoy" href="#reply-by-email">
+    Clients answer tickets, comments and conversations from their inbox.
   </Card>
 </Columns>
 
 ---
 
-## Multiple Capture Surfaces
-
-EidonCore provides flexible ways to capture emails depending on how your team works:
+## Ways to Capture Email
 
 <Tabs>
   <Tab title="Gmail Add-on" icon="mail">
-    Install the **EidonCore for Gmail** add-on directly from the Google Workspace Marketplace:
+    Install **EidonCore for Gmail** from the Google Workspace Marketplace. It works in Gmail on the web and in the Gmail app on iPhone and Android. To link it, sign in with the same email address as your EidonCore account.
 
-    - Works in Gmail web, Google Workspace desktop, and the Gmail mobile app
-    - Automatically identifies matching client organizations based on sender email address
-    - 1-click conversion to a new task, ticket, or project comment
-    - Attachments are automatically imported into the workspace file manager
+    **For your team**, the add-on offers: **Create task**, **Create ticket**, **Add comment**, **Reply on ticket**, **CRM note**, **New organization**, **Log time**, **Link to record** and **Summarize**. Logging an email and creating a follow-up from a CRM note need Advanced CRM.
+
+    **For clients**, the add-on shows **Send to agency**: **Report an issue**, **Request work**, **Add task** or **Reply to ticket**.
+
+    When you write an email, **Keep EidonCore in the loop** adds a copy address so replies on that thread are added automatically.
   </Tab>
 
   <Tab title="Browser Extension" icon="chrome">
-    Install the official EidonCore extension available on **Microsoft Edge Add-ons** and **Firefox Add-ons (AMO)** (with Chrome developer sideloading):
+    Install the EidonCore extension from **Microsoft Edge Add-ons** or **Firefox Add-ons**. For Chrome, use the bookmarklet offered in **Settings › Integrations › Gmail & email**.
 
-    - **In-Gmail Button**: Displays a direct **"→ EidonCore"** capture button on open emails in webmail (reads only that message, strictly on click).
-    - **Global Hotkey (`Alt+Shift+E`)**: Instantly capture the current web page or highlighted selection from any browser tab into a task, ticket, or client note.
-    - **Popup Search**: Search workspace tasks, projects, and client records directly from the browser extension popup.
-    - **Live Timer Control**: View your active timer and stop/pause it directly from the browser toolbar.
+    - **Button in Gmail** — a **→ [workspace]** button on the email you have open. It reads only that email, and only when you click it
+    - **Right-click menu** — capture the page, a link or selected text from any website
+    - **Keyboard shortcut** — **Alt+Shift+E**
+    - **Search** — find tasks, projects and organizations from the extension's popup
+    - **Timer** — see your running timer and stop it
+
+    In a white-labelled workspace, the extension shows your brand.
   </Tab>
 
-  <Tab title="Inbound Email Addresses" icon="inbox">
-    Forward or BCC incoming emails to your agency's dedicated capture addresses:
+  <Tab title="Capture Addresses" icon="inbox">
+    Forward or BCC emails to your private capture addresses. See [Capture Addresses](#capture-addresses).
+  </Tab>
 
-    - **Personal Auto-Log BCC** — Add your secret BCC address on client emails to auto-log them to the organization's CRM timeline.
-    - **Project Capture Address** — Forward project briefs directly into a project task backlog (`tasks+project-slug@...`).
-    - **Support Mailbox** — Point your support email (e.g. `support@yourdomain.com`) to EidonCore to auto-create tickets.
-    - **Client "Send to Agency"** — Clients receive a dedicated email address to submit work requests directly into the portal.
+  <Tab title="Upload" icon="upload">
+    In the Capture inbox, use **Upload .eml** to add a saved email (up to 15 MB).
   </Tab>
 </Tabs>
 
 ---
 
-## Dedicated Capture Addresses
+## Capture Addresses
 
-Every agency receives a secure capture subdomain (e.g. `@mail.youragency.eidoncore.com`). You can use five distinct address types:
+Your addresses are listed in **Settings › Integrations › Gmail & email**. Each one is private and random, so keep it to yourself. If one gets out, click **New address** to replace it — the old one stops working.
 
-### 1. Support Mailbox Addresses & Email Triage
+| Address | What it does | Plan |
+|---------|-------------|------|
+| **Capture address** | Your personal address. Forward an email here to capture it | All plans |
+| **Log address** | Add it in **BCC** when you email a client, and the email is logged to that client's timeline | Pro+ |
+| **Thread addresses** | Added by **Keep EidonCore in the loop**, so replies on a thread are added automatically | Pro+ |
+| **Project address** | Set in the project's **Settings** tab. Emails sent here become tasks in that project. Only members of your workspace can send to it | Pro+ |
+| **Support mailbox address** | Forward your support inbox here to turn emails into tickets (see [Support Mailboxes](#support-mailboxes)) | Pro+ |
+| **Request address** | Clients send work requests from their own inbox. Clients find theirs under **Send requests by email** | Pro+ |
 
-Point your agency's customer support inbox to your EidonCore support alias:
+### Addresses allowed to send here
 
-```text
-support@youragency.com ──(Forward)──► support+acme@mail.youragency.eidoncore.com
-```
+Your account email can always send to your addresses. Under **Addresses allowed to send here** you can add up to **5** more. Each one is confirmed with a **6-digit code** that expires after 30 minutes. Emails from other senders are not captured.
 
-- When an email arrives from a known contact, EidonCore creates a new support ticket with status **Open** or **Triaged**.
-- **Email Triage Queue (`/tickets?view=email-triage`)**: When unknown senders email support, messages are placed into the triage queue. Support agents can review, convert to a new client ticket, or dismiss with 1 click.
-- Routing rules (Enterprise plan) automatically assign tickets by sender domain, keywords, or destination.
-- HTML content, inline images, and file attachments are preserved cleanly.
+### Forwarding from Gmail
 
-### 2. Project Task Capture
+If you set up Gmail to forward to your capture address, EidonCore shows Gmail's confirmation for you. On Pro+, a wizard creates a Gmail filter that forwards your clients' emails automatically.
 
-Send or forward emails directly to a project's unique inbound address:
+### Commands
 
-```text
-tasks+website-redesign@mail.youragency.eidoncore.com
-```
+Tell EidonCore what to do by starting the subject with a command (or adding it as a plus tag to the address):
 
-- Creates a new task in the target project with the email subject as the title.
-- The email body becomes the rich text description.
-- Attachments are linked to the newly created task.
+| Command | What happens |
+|---------|-------------|
+| `task:` | Creates a task |
+| `ticket:` | Creates a ticket |
+| `note:` | Adds a CRM note |
+| `log:` | Logs the email to a client's timeline |
+| `private:` | Keeps the email with personal details removed and visible only to you |
 
-### 3. Personal CRM Log Address & Auto-Forward Wizard
+Add details anywhere in the subject: `#project` for the project, `@person` to assign, `!high` or `!urgent` for priority, and `due:friday` for a due date.
 
-When emailing clients from your everyday email app, include your personal logging address in **BCC**:
+Clients can use `issue:`, `work:`, `task: #project` and `private:`.
 
-```text
-log+user-token@mail.youragency.eidoncore.com
-```
-
-- EidonCore inspects the **To:** recipient, identifies the matching client organization, and logs the email thread to the client's **Communication Timeline** in your CRM.
-- **Auto-Forward Filter Wizard**: Go to **Settings → Integrations → Gmail** to generate a custom Gmail filter string (`from:(...)`) that automatically forwards correspondence from your clients' domains into your agency log.
-
-### 4. Allowed Senders Verification
-
-To prevent address spoofing and spam:
-- Each staff member can register up to **5 allowed sender email addresses**.
-- When adding an address, EidonCore sends a **6-digit verification code** to confirm ownership.
-- Inbound capture emails sent from unauthorized addresses are safely quarantined or dropped.
+Without a command, the email goes to your [Capture inbox](#the-capture-inbox). Either way, you get a confirmation email.
 
 ---
 
-## The Capture Inbox (`/inbox/capture`)
+## The Capture Inbox
 
-When emails are forwarded without a specific project or task tag, they arrive in your agency's **Capture Inbox**:
+Open **Capture inbox** in the sidebar to sort captured emails. Only you can see emails in your Capture inbox.
 
 <Steps>
-  <Step title="Open Capture Inbox" icon="inbox" titleType="p">
-    Navigate to **Inbox → Captured Emails** in the sidebar.
+  <Step title="Pick an email" icon="inbox" titleType="p">
+    The **To do** tab lists new emails. **Added** and **Dismissed** keep the ones you've handled.
   </Step>
 
-  <Step title="Review the Email" icon="eye" titleType="p">
-    Review the sender, subject, sanitized body, and attachments in a clean split-panel preview.
+  <Step title="Review it" icon="eye" titleType="p">
+    Check the sender, subject, text and attachments.
   </Step>
 
-  <Step title="Convert with 1-Click" icon="check-circle" titleType="p">
-    Choose how to route the message:
-    - **Create Task** — select target project and assignee
-    - **Create Ticket** — assign support priority and category
-    - **Log to Client CRM** — attach as meeting note or email log
-    - **Archive / Dismiss** — ignore promotional or spam emails
+  <Step title="Create something or dismiss it" icon="check-circle" titleType="p">
+    Choose what to create — such as a task, ticket or CRM note — and click **Create [item]**. Or click **Dismiss** for emails you don't need.
   </Step>
 </Steps>
 
 ---
 
-## Email-to-Ticket & Inbound Replies
+## Bookmarklet and Share
 
-Clients and stakeholders do not need to log into the portal to respond to support tickets or comments:
+Capture a web page, not just an email:
 
-```mermaid
-sequenceDiagram
-    participant Agency as Agency Agent
-    participant System as EidonCore System
-    participant Client as Client Email Inbox
-    Agency->>System: Posts public reply on TKT-104
-    System->>Client: Sends branded notification email (Reply-To: tkt-104@mail.agency.com)
-    Note over Client: Client reads email in Outlook/Gmail & clicks Reply
-    Client->>System: Sends email reply: "Thanks! That resolved the issue."
-    System->>System: Verifies DKIM & matches message ID
-    System->>Agency: Appends public reply to TKT-104 & notifies assignee
-```
+- **Bookmarklet (Chrome)** — in **Settings › Integrations › Gmail & email**, click **Bookmarklet (Chrome)**. Show your bookmarks bar (**Ctrl/Cmd + Shift + B**) and drag the **Send to [workspace]** button onto it, or create a bookmark yourself and paste the code shown as its address. On any page, select some text if you like and click the bookmark. It sends only the page title, address and your selection, and only when you click it.
+- **Share from your phone** — with EidonCore installed as an app on Android, choose it in your phone's share menu (see [Installable App](./notifications/integrations#installable-app)).
 
-### Security & Authenticity
-
-To protect your workspace from email spoofing, EidonCore enforces strict cryptographic authentication:
-
-- **DKIM & SPF Verification** — Inbound replies must pass DKIM validation matching the sender domain.
-- **Unique Message Fingerprints** — Every notification email contains a signed cryptographic identifier in the headers, ensuring replies can only attach to the legitimate ticket thread.
-- **Server-Side Sanitation** — Tracking pixels, quoted email reply chains, and marketing disclaimers are automatically stripped, leaving only the author's real response.
+Either way, a small window shows what was shared. Choose **Create a task or ticket** to open the same capture form, with its privacy options, or **Share in Messages** to post it in a conversation (not offered from the bookmarklet). Clients see **Send to your agency** instead. Shared pages count toward your monthly inbound emails.
 
 ---
 
-## Privacy & Redaction Controls
+## Support Mailboxes
 
-Agency emails often contain sensitive personal data, tracking cookies, or confidential billing numbers. EidonCore applies privacy controls before saving any email:
+Forward your support inbox (for example `support@yourdomain.com`) to your support mailbox address, and emails become tickets.
 
-| Privacy Mode | What Is Stored |
-|--------------|----------------|
-| **Full** | Complete email subject, sender, recipients, and formatted body |
-| **Content Only** | Subject and body content stored; personal recipient headers omitted |
-| **Redacted** | Email body is scanned for credit card numbers, passwords, and PII; sensitive strings replaced with `[REDACTED]` |
-| **No Trace** | Only records that an email was received; raw email body is discarded after task creation |
+- Emails from known contacts become tickets
+- For unknown senders, choose what happens: **Triage** (the default — they wait for review), **Create** a ticket anyway, or **Reject**
+- Review waiting emails with the **Email triage** button on the Tickets page
+- Routing rules that assign tickets automatically are available on Enterprise
+- Answer from EidonCore, or send replies through a shared Gmail connection so they come from your own address
+
+Support mailboxes are available on Pro (1 mailbox) and Enterprise (unlimited). If your monthly inbound email allowance runs out, support emails still wait in triage.
+
+---
+
+## Reply by Email
+
+People don't need to sign in to answer. They can reply to:
+
+- **Ticket notifications** — the reply is added to the ticket
+- **Task comment notifications** — the reply is added to the comments
+- **Conversation emails** — with **Chat by email** on, the reply is posted in the conversation (see [Messaging](./messaging#clients-reading-and-answering-by-email))
+
+EidonCore checks that each reply comes from the address the email was sent to, and removes quoted earlier messages. If a reply can't be added, the sender gets an email saying their reply wasn't posted.
+
+---
+
+## Privacy Controls
+
+Choose **What to include** when an email is saved:
+
+| Option | What is stored |
+|--------|----------------|
+| **Everything, with sender details** | The full email, with sender and recipients |
+| **Only the message content** | Subject and text, without the people's details |
+| **Content with personal details removed** | Subject and text, with personal details removed |
+| **Removed details, don't keep the original** | The text with personal details removed; the original email isn't kept |
+
+Choose **Who can see the original email**: **Everyone who can see the record**, **Owners and admins only**, or **Only me**.
+
+Card numbers, bank account numbers (IBANs) and codes are always masked. On Enterprise, owners can enforce a minimum privacy level and set how long emails are kept.
+
+Clients using the Gmail add-on choose between full and redacted.
+
+---
+
+## Organization Emails
+
+An organization's **Emails** view shows the email threads linked to that client. On Pro+, you can import an **.mbox** file of past emails.
 
 ---
 
 ## Automations with Email
 
-The automations engine supports two email triggers:
+[Automations](./automations) have two email triggers (Pro+):
 
-- **`email_linked`** — Fires whenever an email is converted into a task, ticket, or client note.
-- **`email_received`** — Fires when an inbound message arrives at a support mailbox or capture address.
+- **Email linked to a record** — when an email is turned into a task, ticket, comment or note
+- **Email received on a capture address** — when an email arrives at a capture or support address
 
 ### Example Automation Rule
 
-> **Trigger**: `email_received` (channel = Support Mailbox)  
-> **Condition**: Subject contains "urgent" or "down"  
-> **Action**: `ai_triage_ticket` → `send_notification` (Critical priority to On-Call PM)
+> **Trigger**: Email received on a capture address (your support mailbox)
+> **Condition**: Subject contains "urgent" or "down"
+> **Action**: Send a notification to your on-call PM
 
 ---
 
 ## Plan Limits
 
-| Feature | Free Plan | Pro Plan ($29/mo) | Enterprise ($79/mo) |
-|---------|:---------:|:-----------------:|:-------------------:|
-| **Inbound Emails** | 200 / month | 5,000 / month | Unlimited |
-| **Email AI Runs** | 25 / month | 1,000 / month | Unlimited |
-| **Support Mailboxes** | 0 | 1 mailbox | Unlimited mailboxes |
-| **Email Retention** | 90 days | 365 days | Unlimited |
-| **Gmail Add-on** | ✓ | ✓ | ✓ |
-| **Enforced Privacy Policies** | ✗ | ✗ | ✓ |
+| Feature | Free | Pro | Enterprise |
+|---------|:----:|:---:|:----------:|
+| **Inbound emails** | 200 / month | 5,000 / month | Unlimited |
+| **Email AI runs** | 25 / month | 1,000 / month | 5,000 / month {/* VERIFY: was the Nov 29 plan update (Enterprise email AI runs 5,000, previously unlimited) applied to the live plans? */} |
+| **Support mailboxes** | — | 1 | Unlimited |
+| **Captured emails kept** | 90 days | 365 days | Unlimited |
+| **Gmail add-on, extension, capture address, .eml upload** | ✓ | ✓ | ✓ |
+| **Log and thread addresses, project addresses, auto-forwarding** | — | ✓ | ✓ |
+| **Replying from your own Gmail** | — | ✓ | ✓ |
+| **Clients sending requests by email** | — | ✓ | ✓ |
+| **Advanced email AI** | — | ✓ | ✓ |
+| **Enforced privacy policies** | — | — | ✓ |
+
+**Inbound emails** count every email captured in a month — including ones you add by hand from the web, an .eml upload, the extension, the Gmail add-on or the share page. Once the allowance is used up, new emails are refused until next month. Stored emails don't count toward your storage.
+
+**Email AI runs** also use your plan's monthly AI allowance. When either runs out, triage and reply drafts fall back to rules and templates.
+
+Lifetime plans have their own limits. See [Settings](./settings/billing#plans--billing).
+
+---
+
+## Permissions
+
+| Permission | What it allows |
+|-----------|---------------|
+| **Use Email Capture** | Capture emails with the Gmail add-on, browser extension and your capture addresses (team) |
+| **Send Requests by Email** | Send requests to your agency from Gmail or by forwarding (clients) |
+| **View Linked Emails** | Read stored emails on records you can already see |
+| **View Restricted Originals** | See originals restricted to admins, including hidden ticket requesters |
+| **View Organization Emails** | See automatically logged client email on an organization's timeline |
+| **Manage Integrations** | Set up support mailboxes and workspace email settings |
+
+In **Settings › Agency › Roles & Permissions** the first five sit in the **Email & Integrations** group and **Manage Integrations** in **Agency & Account**.

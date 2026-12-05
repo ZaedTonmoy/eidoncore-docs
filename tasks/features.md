@@ -5,35 +5,45 @@ description: "Monitor task health, manage subtasks, create checklists, and set u
 
 ## Task Health
 
-Each task is automatically assessed for health based on its due date, dependencies, and activity:
+Each open task is automatically assessed for health based on its due date, dependencies and activity:
 
 | Indicator | Condition |
 |-----------|-----------|
 | ● **On Track** | On schedule, no issues |
-| ● **At Risk** | Due within 2 days and still in To Do |
-| ● **Overdue** | Past due date and not completed |
+| ● **At Risk** | Due today or within the next 2 days |
+| ● **Overdue** | The due day has passed and the task isn't done |
 | ● **Blocked** | Waiting on a dependency that isn't done |
-| ○ **Stale** | No updates for 3+ days while still active |
-| ✓ **Completed** | Task is Done |
+| ○ **Stalled** | No changes for 3 or more days while still open |
 
-Health is evaluated in order of severity: Completed → Overdue → Blocked → At Risk → Stale → On Track.
+Health is evaluated in this order: Blocked → Overdue → At Risk → Stalled → On Track. Tasks in a status that counts as done have no warning.
 
 ```mermaid
 graph TD
-    A[Evaluate Task] --> B{Completed?}
-    B -->|Yes| C["✓ Completed"]
-    B -->|No| D{Overdue?}
-    D -->|Yes| E["● Overdue"]
-    D -->|No| F{Blocked?}
-    F -->|Yes| G["● Blocked"]
-    F -->|No| H{At Risk?}
+    A[Evaluate Task] --> B{Done?}
+    B -->|Yes| L["● On Track"]
+    B -->|No| D{Blocked?}
+    D -->|Yes| E["● Blocked"]
+    D -->|No| F{Past due day?}
+    F -->|Yes| G["● Overdue"]
+    F -->|No| H{Due within 2 days?}
     H -->|Yes| I["● At Risk"]
-    H -->|No| J{Stale?}
-    J -->|Yes| K["○ Stale"]
-    J -->|No| L["● On Track"]
+    H -->|No| J{No changes for 3+ days?}
+    J -->|Yes| K["○ Stalled"]
+    J -->|No| L
 ```
 
-Health indicators appear on the task card and in the task drawer.
+Due dates are judged on your own calendar day, so a task is never shown as overdue on its due day. Health indicators appear on task cards, in the list and in the task panel.
+
+---
+
+## AI Help on a Task
+
+In the task panel, AI can suggest a breakdown of the work:
+
+- **Break down** proposes subtasks, with optional hour estimates
+- **Acceptance criteria** proposes checklist items that describe when the task is done
+
+Nothing is added until you pick the items you want and click **Add selected**. Estimates are saved only if you accept them.
 
 ---
 
@@ -78,7 +88,7 @@ A task cannot be marked as Done if it has unfinished dependencies. Complete the 
 
 ## File Attachments
 
-Attach files to tasks via the **📎 paperclip button** in the rich text editor toolbar (available in task descriptions and comments).
+Attach files to tasks via the **paperclip button** in the rich text editor toolbar (available in task descriptions and comments).
 
 ### Upload Process
 
@@ -107,10 +117,10 @@ While uploading, a placeholder in the editor shows real-time progress:
 
 | Phase | Message |
 |-------|---------|
-| **Uploading** | "Uploading {filename}..." |
-| **Scanning** | "Scanning {filename} for security..." |
-| **Long scan** | "Still scanning {filename}... almost done" |
+| **Uploading** | "Uploading [filename]..." |
+| **Scanning** | "Scanning [filename] for security..." |
+| **Long scan** | "Still scanning [filename]... almost done" |
 
-All uploaded files are accessible in the **Attachments tab** of the task drawer. Project members can view and download all task attachments.
+All uploaded files are accessible in the **Attachments** section of the task panel. Project members can view and download all task attachments.
 
 ---

@@ -3,63 +3,91 @@ title: "Portal Overview"
 description: "Learn what the client portal is, understand portal roles, and see what clients can access."
 ---
 
-The client portal gives your clients a dedicated space to view their projects, tasks, invoices, services, and files — all branded with your agency's identity.
+The client portal gives your clients one place to see what needs them, follow their projects, send requests, message your team, and handle billing, all under your agency's name and branding.
 
 ---
 
 ## What Is the Client Portal?
 
-When you grant a client contact **portal access**, they can log in to your agency's workspace and see information scoped to their organization. They see your agency's branding (logo, colors, fonts) and interact with the platform through a streamlined interface.
+When you give a client contact **portal access**, they sign in to your workspace and see only what belongs to their company. The portal shows your agency's name, icon and branding.
 
-Clients access the portal via your workspace URL (`yourslug.eidoncore.com`) or your custom domain (`app.youragency.com`).
+Clients reach the portal at your workspace address (`yourslug.eidoncore.com`) or your custom domain (`app.youragency.com`). From the organization's **People** tab, **Share portal** gives you the address, invitation text and a QR code. Clients can also **Install this app** on their phone or computer and **Turn on notifications**.
 
-> **See also:** [Clients](../clients/overview#portal-access) for how to grant portal access to contacts
+> **See also:** [Clients](../clients/overview#portal-access) for how to give contacts portal access
 
 ---
 
 ## Portal Roles
 
-| Role | Display Name | What They Can Do |
-|------|-------------|-----------------|
-| **Organization Owner** | Client admin | View projects, tasks, invoices, and services. Can comment on tasks, create tasks, and change task statuses. Can view reports |
-| **Organization Admin** | Client manager | Same views and capabilities as Organization Owner. Can view reports |
-| **Organization Member** | Client viewer | Same views. Can create, edit, and assign tasks. Can add comments. Cannot view reports |
+| Role | What They Can Do |
+|------|-----------------|
+| **Organization Owner** | Everything an Admin can do, plus invite and remove people and change their roles |
+| **Organization Admin** | Projects, tasks, files, requests and messages. Approves deliverables. Sees and pays invoices |
+| **Organization Member** | Projects, tasks, files, requests and messages. No billing; approves only when asked |
+
+All three roles can see client reports. A person who works with several of your client companies has one login, switches between companies, and has the same role in each.
 
 ---
 
 ## What Clients See
 
-### Client Dashboard
+### Home
 
-After logging in, clients see a dedicated dashboard showing:
+**Home** opens with how many things need the client, projects in progress and the next delivery, with buttons to message your team or ask for support. If the account manager left a note, it shows here until the client dismisses it.
 
-- **Project progress bars** — Visual completion status of each project
-- **Task breakdown** — Tasks grouped by status (To Do, In Progress, Done, etc.)
-- **Recent invoices** — Latest invoices and their payment status
-- **Active services** — Services assigned to their organization
+| Section | What It Shows |
+|---------|--------------|
+| **Needs you** | Approvals, file requests, onboarding forms, overdue tasks, invoices, top-up requests, failed renewals, agreements ending, proposals, tickets and quotes waiting on them, new reports, and conversations waiting on the client |
+| **My projects** | Their projects and progress |
+| **Updates from [agency]** | Project updates you've shared |
 
-If you've configured a **welcome message** in portal branding, it appears as a banner at the top.
+A side column shows **Your team**, **Services**, **Billing**, what's **Coming up**, the latest report and announcements. Each item appears only for people who can act on it; for example, invoices show only to Owners and Admins.
 
-### Sidebar Navigation
+### Navigation
 
-Clients see a simplified sidebar:
+| Item | Who Sees It |
+|------|-------------|
+| **New request** | Everyone |
+| **Home** | Everyone |
+| **Messages** | Everyone |
+| **Projects** | Everyone |
+| **Tasks** | Everyone |
+| **Requests** | Everyone |
+| **My services** | Everyone |
+| **Proposals** | Everyone, once the client has a proposal |
+| **Billing** | Owners and Admins |
+| **Reports** | Everyone |
+| **Company** | Everyone |
 
-| Nav Item | Organization Owner | Organization Member |
-|----------|:-----------------:|:-------------------:|
-| Dashboard | ✓ | ✓ |
-| Projects | ✓ | ✓ |
-| Tasks | ✓ | ✓ |
-| Messages | ✓ | ✓ |
-| Services | ✓ | ✓ |
-| Cart | ✓ | ✓ |
-| Digital Assets | ✓ | ✓ |
-| Invoices | ✓ | ✓ |
-| My Account | ✓ | ✓ |
-| Reports | ✓ | ✗ |
-| Settings (Account) | ✓ | ✓ |
+On a phone, a bottom bar shows Home, Projects, Requests, Messages, then Billing or Company. Badges count unread messages, file requests, requests waiting on the client, unpaid invoices and new reports.
 
 <Callout kind="tip">
-You can further customize what clients see by **hiding nav items** in Settings → Agency → Branding → Portal.
+Hide navigation items in **Settings › Agency › Branding** on the Client Portal tab. Hiding Invoices hides Billing: Owners and Admins then see **My Account** in its place, where they reach their payments, and on a phone the last tab becomes Company.
 </Callout>
 
 ---
+
+## Languages
+
+The portal is available in English, Spanish, German, French, Japanese and Bengali. Client screens and the emails clients receive follow each client's own language. German client screens use the formal *Sie* or neutral wording.
+
+---
+
+## Preview as Client
+
+See the portal exactly as a client does before you share something.
+
+- Start from the organization header, its **People** tab, or a project header, and pick a portal user
+- A blue banner reads **Previewing [company] as [name]**. Everything is read-only
+- Only the agency owner can preview, on the **Enterprise** plan. If your workspace requires two-factor sign-in, set it up first
+- Preview isn't available in the phone app
+
+**View as** on a person is for support work. It shows an amber banner and blocks approving, signing, paying, onboarding forms and file requests.
+
+---
+
+## Client Portal AI
+
+Clients can use AI in the portal: the assistant, help drafting tasks, tickets and messages, Ask AI, and invoice questions. Turn it off in **Settings › Agency › Security** with the **Client portal AI** switch; your team keeps AI either way. Under it, **Invoice questions** lets Organization Owners and Admins ask AI about an invoice.
+
+Client AI use comes out of your plan's AI allowance, with clients able to use up to a fifth of it.

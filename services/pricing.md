@@ -1,180 +1,167 @@
 ---
 title: "Pricing & Quotas"
-description: "Five pricing models, hours and credits tracking, quota management, top-ups, and subscription lifecycle management."
+description: "Five pricing models, what each price covers, hours and credits tracking, top-ups, renewals and cancellations."
 ---
 
-Configure pricing models for your services and manage hours/credits tracking with automatic quota management.
+Set an offering's price and allowance in the Studio's **Pricing** section. Each model is explained in one plain sentence under the fields (for example "Renews every month with 3 hours included; time beyond them is billed at the overtime rate."), so you can check what a client will get.
 
 ---
 
 ## Pricing Models
 
-Eidoncore supports 5 pricing models to fit different agency service types:
-
 | Model | How It Works | Example |
 |-------|-------------|---------|
-| **One-Time Fixed** | Single flat fee for a deliverable | Website redesign — $5,000 |
-| **Recurring Monthly** | Ongoing subscription (monthly, quarterly, or yearly) | SEO retainer — $2,000/mo |
-| **Hourly Rate** | Bill per hour worked | Consulting — $150/hr |
-| **Hourly Block** | Prepaid block of hours per period | Support package — 20 hours/mo |
-| **Credit Pack** | Prepaid credits for work units | Design credits — 100 credits/mo |
+| **One-time price** | Paid once | Website redesign: $5,000 |
+| **Recurring** | Renews every month, quarter or year | SEO retainer: $2,000/month |
+| **Hourly, billed as used** | The client is billed for the hours you log, in steps you choose (for example 15 minutes) | Consulting: $150/hour |
+| **Prepaid hour block** | The client pays up front for a number of hours; logged time uses them up | Support pack: 10 hours |
+| **Credit pack** | Tasks use credits; clients can buy more packs | Design credits: 100 credits |
 
-### Billing Configuration
+Each offering has its own **currency**, starting from your workspace's default currency. Digital products are one-time or recurring (for example a yearly licence) and carry no allowance.
 
-Each service specifies:
+### What the Price Covers
 
-- **Billing type**: One-Time, Recurring, or Usage-Based
-- **Billing interval**: Monthly, Quarterly, or Yearly (for recurring)
-- **Billing mode**: Manual or Stripe (for automated payment collection)
+For one-time prices and recurring plans, choose what the price includes:
 
----
+| Allowance | Behavior |
+|-----------|----------|
+| **No limit** | Work isn't capped |
+| **A number of tasks** | New tasks stop at the limit |
+| **Included hours** (recurring) | Time beyond them is billed at the **overtime rate**. An optional **internal rate** is used for profitability only, never charged |
+| **Credits** (recurring) | Each task uses a set number of credits |
+| **Hours billed on top** (recurring) | Logged hours are billed at your rate, in your billing steps |
 
-## Included Hours & Credits
+### Rollover and Expiry
 
-For Hourly Block and Credit Pack services:
+| Setting | Options |
+|---------|---------|
+| **Unused hours / Unused credits** | Expire at the end of the period · Carry over, up to a limit (a number of periods) · Carry over without a limit · Workspace default |
+| **Hours expire after / Credits expire after** | For prepaid hour blocks and credit packs: a number of days. Leave empty and they never expire |
 
-| Setting | Description |
-|---------|-------------|
-| **Included Hours / Credits** | Amount included per billing period |
-| **Rollover Policy** | None (reset each period), Capped, or Unlimited |
-| **Expiry Days** | Number of days before unused hours/credits expire |
-| **Minimum Billable Increment** | Smallest time unit for billing (e.g., 15 minutes) |
-| **Overtime Rate** | Hourly rate charged when included hours are exceeded (for Hourly Block services) |
+### Priced on Request
 
-### Quota Top-Ups
+Turn off **Checkout › Show the price** and the offering becomes **priced on request**: the store shows "Priced for your project" and **Request a quote** instead of a cart button. See [Quote requests](/services/sales#quote-requests).
 
-When a client's included hours or credits are running low, additional quota can be added:
-<Tabs>
-<Tab title="Agency-Side" icon="building">
-
-**Immediate top-up** — On the project's quota section, click **"+ Add Quota"** to add hours, credits, or tasks directly.
-
-- Top-ups are added to a separate top-up balance that carries over indefinitely (regular renewals only reset the base balance)
-- Not available for Usage-Based services
-</Tab>
-<Tab title="Client-Side" icon="user">
-
-**Request & Approve Flow:**
-<Steps>
-<Step title="Client requests" icon="plus-circle">
-On their project page, clients click **"Request Top-Up"** and enter the desired amount
-</Step>
-<Step title="Agency reviews" icon="eye">
-The request appears as **Pending** — the agency owner can **Approve** or **Reject** it
-</Step>
-<Step title="Client pays" icon="credit-card">
-If approved, the client sees a **"Pay"** button that redirects to Stripe checkout
-</Step>
-<Step title="Balance updated" icon="check-circle">
-After payment, the top-up balance is updated immediately
-</Step>
-</Steps>
-</Tab>
-</Tabs>
-
-Both agency and client can view the full **top-up history** on the project, showing each entry's amount, status (Pending, Approved, Paid, Rejected), and date.
+<Callout kind="info">
+**Changing a price never changes existing contracts.** Every purchase or assignment keeps the price, currency, allowance, rates and rollover rules it was sold with. New terms apply only to new purchases, and the Studio tells you how many contracts keep their current terms before you save.
+</Callout>
 
 ---
 
 ## Hours & Credits Tracking
 
-### Hours Tracking
+### Hours
 
-For services with included hours (Hourly Block):
+For offerings with included hours or a prepaid block:
 
-- When time is logged against a service assignment, the remaining hours balance is automatically reduced
-- If time entries are deleted, the balance is restored
-- When all hours are depleted, the agency owner and client contacts are notified
-- If a recurring subscription's auto-renewal payment fails, the service status changes to **Past Due**
+- Billable time logged on the project, its tasks, related tickets, or by AI is taken from the remaining hours, then from top-ups
+- Once the balance is used up, further time is recorded as **overtime** and billed at the overtime rate
+- The hourly and overtime rates are saved on each time entry when it's logged, so later rate changes don't affect past entries
+- Deleting an unbilled time entry gives the hours back
+- Once a time entry is **billed** (on an invoice), it can't be edited or deleted; **written-off** entries are left out of invoice totals
 
-### Credits Tracking
+### Credits and Tasks
 
-For credit-based services (Credit Pack):
+- Each new task uses the offering's **credits per task** (credit allowances) or one task (task allowances)
+- Credits are tracked in a ledger: **Add** (initial or top-up), **Spend** (work) and **Adjust** (manual correction)
+- Deleting a task shortly after creating it can refund its quota if no time was logged on it; completing a task never refunds
 
-- Credits are tracked via a **ledger** system
-- Credit entries can be: **Add** (initial or top-up), **Spend** (work performed), or **Adjust** (manual correction)
-- Each entry includes the amount, reference type, and a note
-- When all credits are depleted, the agency owner and client contacts are notified
+### When the Allowance Runs Out
 
-### Service Assignment Statuses
+<Callout kind="alert">
+When a task or credit allowance is used up, new tasks on that contract are refused until the client tops up or the next period starts. Hour-based allowances never block tasks: extra time becomes overtime. A paused or cancelled contract takes no new tasks.
+</Callout>
 
-| Status | Meaning |
-|--------|---------|
-| **Pending** | Just purchased, awaiting setup |
-| **Active** | Currently in use |
-| **Paused** | Temporarily suspended |
-| **Past Due** | Auto-renewal payment failed |
-| **Cancelled** | Terminated by the client or agency |
-| **Completed** | One-time service delivered |
+The project and the client's service page show usage for the current period with a progress bar, with top-ups shown separately.
 
 ---
 
-## Quota Management on Projects
+## Top-Ups
 
-When a project is linked to a service, the project page shows real-time quota information:
+Clients can add hours, credits or tasks to a contract. Top-ups go into a separate balance that is never reset by renewals, so it carries over.
 
-### Quota Progress Bar
+<Tabs>
+<Tab title="Client-Side" icon="user">
 
-| Display | Meaning |
-|---------|---------|
-| **Green** | Normal usage — plenty of balance remaining |
-| **Amber** | Over 75% consumed |
-| **Red** | Over 90% consumed or fully exhausted |
+<Steps>
+<Step title="Client requests" icon="plus-circle">
+On their service page (portal **Offerings** page), the client clicks **Add hours**, **Add credits** or **Add tasks** and enters an amount
+</Step>
+<Step title="Agency reviews" icon="eye">
+The request shows as waiting. Approve it with a price, approve it free of charge, or decline it, from the contract panel on the project or in **Billing › Subscriptions**
+</Step>
+<Step title="Client pays" icon="credit-card">
+For a priced top-up, the client sees **Pay** (people with billing access) and pays online
+</Step>
+<Step title="Balance updated" icon="check-circle">
+The balance is added once Stripe confirms the payment, or at once for a free top-up
+</Step>
+</Steps>
+</Tab>
+<Tab title="Agency-Side" icon="building">
 
-The progress bar shows remaining allocation (e.g., "15 / 20 hours remaining"). Top-up balances are displayed as a separate segment.
+Add hours, credits or tasks to a contract yourself as a free grant: in the contract panel's **Manage** section, click **Add hours** (or **Add credits** / **Add tasks**), enter the amount and click **Add**. It's credited immediately. Top-ups aren't available for **Hours billed on top** contracts.
+</Tab>
+</Tabs>
 
-### Quota Exhaustion Guard
-<Callout kind="alert">
-When a service's quota is fully consumed, the **"+ New Task"** button on the project is **disabled**. A tooltip explains that the quota is exhausted. Agency owners can bypass this restriction.
-</Callout>
+Both sides see the full top-up history: amount, status (waiting, approved, paid, declined) and date.
 
-### Complete & Invoice (One-Time Projects)
+---
 
-For one-time service projects, a **"Complete & Invoice"** button appears in the project header. Clicking it:
+## Contract Statuses
 
-1. Automatically stops all running timers on the project
-2. Sweeps all unbilled time entries into a **draft invoice**
+| Status | Meaning |
+|--------|---------|
+| **Pending** | Just purchased, waiting for setup or delivery |
+| **Active** | In use |
+| **Paused** | Temporarily on hold (no renewals; running timers stop) |
+| **Past Due** | A renewal payment failed |
+| **Cancelled** | Ended by the client or the agency |
+| **Completed** | A one-time service that has been delivered |
+
+---
+
+## Complete & Invoice (One-Time Projects)
+
+For one-time service projects, **Complete & Invoice** in the project header:
+
+1. Stops all running timers on the project
+2. Gathers the unbilled time into a **draft invoice**
 3. Marks the project as **Completed**
 
-### Time Entry Behaviors
+---
 
-When time is logged against a service with included hours:
+## Renewals
 
-- Time is split into **regular** (within balance) and **overtime** (beyond balance) minutes
-- The hourly rate and overtime rate are **snapshotted** at the time of logging — changes to the service rate don't retroactively affect past entries
-- Once a time entry is **billed** (linked to an invoice), it becomes **immutable** and cannot be edited or deleted
-- **Written-off** entries (agency comp) are excluded from invoice totals
-<Callout kind="info">
-When a time entry is deleted (before being billed), the consumed balance is automatically restored.
-</Callout>
+Recurring contracts renew automatically at the end of each period:
+
+- The saved payment method is charged for the next period, at the contract's agreed price
+- The allowance resets, with unused hours or credits rolled over by the offering's rules
+- Unbilled usage-based and overtime time is gathered into a draft invoice
+- If the payment fails, the contract becomes **Past Due** and both sides are told
+
+Clients in a [family](/services/families#plan-changes) can change tier, switch billing period, pause, or stop renewing at the end of the period from their service page; changes take effect at the next renewal.
 
 ---
 
 ## Cancelling a Subscription
 
-When a subscription is cancelled (by the client or agency):
+When a subscription is cancelled (by the client or the agency):
 <Steps>
 <Step title="Timers stopped" icon="clock">
-Any **active timers** are automatically stopped
+Any **running timers** on it are stopped
 </Step>
 <Step title="Closing invoice" icon="file-text">
-All **unbilled time entries** are swept and added to a closing draft invoice
+Unbilled usage-based and overtime time is gathered into a closing draft invoice (when anything is owed)
 </Step>
 <Step title="Status updated" icon="x-circle">
-The subscription status changes to **Cancelled** with a reason recorded
+The contract becomes **Cancelled**, with the reason recorded
 </Step>
 <Step title="Notifications sent" icon="bell">
-The agency Owner and Admin are notified
+The agency is notified
 </Step>
 </Steps>
 
-### Auto-Renewal
+Clients cancel from their service page (**Cancel service**), which first shows what cancelling means for them. Only people in the client's organization with billing access (by default the Organization Owner and Admin) can cancel or change plans.
 
-Recurring subscriptions automatically renew at the end of each billing period:
-
-- The saved payment method is charged off-session
-- On success, the billing period extends by one month and included hours/credits reset
-- On failure, the subscription moves to **Past Due** status and both parties are notified
-- The `autoRenew` toggle can be managed from the subscription settings
-
-> **See also:** [Tasks](../tasks/collaboration#time-tracking) for task-level time tracking · [Projects](../projects#time-tracking) for project-level time tracking · [Tickets](../tickets/features#time-tracking--billing) for ticket-level time tracking · [Clients](../clients/contracts#time--billing) for organization-level time billing · [Invoicing](../invoicing/overview) for invoice creation and management · [Reports](../reports) for time tracking reports
+> **See also:** [Tasks](../tasks/collaboration#time-tracking) for task-level time tracking · [Projects](../projects#time-tracking) for project-level time tracking · [Tickets](../tickets/features#time-tracking--billing) for ticket-level time tracking · [Clients](../clients/contracts#time--billing) for organization-level time billing · [Invoicing](../invoicing/overview) for invoices · [Reports](../reports) for time reports

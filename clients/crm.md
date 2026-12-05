@@ -1,156 +1,171 @@
 ---
 title: "CRM & Intelligence"
-description: "Track client health, manage leads, identify upsell opportunities, and use follow-up tools."
+description: "Track client health with reasons, act on what needs attention, log interactions and next steps, and use AI briefs with sources."
 ---
 
-## CRM Features
+## Advanced CRM
 
-### Follow-Ups
+Every plan includes the Organizations list, search and filters, the table and cards layouts, notes, tags, pins, the activity timeline, health, CSV import and export, merging and custom fields.
 
-Schedule and track follow-up tasks for each client:
+**Advanced CRM** is included on **Pro** and **Enterprise**. It adds:
 
-- Set a **title**, **due date**, and **priority** (Low, Medium, High, Urgent)
-- Assign to a team member
-- Track status: Open → Completed / Cancelled
-- Receive notifications when follow-ups are due or overdue
+| Feature | Where |
+|---------|-------|
+| **Pipeline board** and **forecast** | Organizations list |
+| **Saved views** | Organizations list |
+| **Bulk changes** (status, manager, tags, delete) | Organizations list |
+| **Next steps** (follow-ups) | Organization Overview |
+| **Interaction logs** (calls, meetings, emails, decisions and more) | Organization Activity |
+| **Profitability** | Reports |
 
-### Communication Logs
-
-Record interactions with clients:
-
-| Type | Use For |
-|------|---------| 
-| **Call** | Phone conversations |
-| **Meeting** | In-person or virtual meetings |
-| **Email Summary** | Key email correspondence |
-| **Decision** | Important decisions (can be pinned) |
-| **Issue** | Problems that arose |
-| **Change Request** | Scope or requirement changes |
-
-Each log includes details, outcome, duration, and which contact was involved.
-
-#### Email Logging
-
-Use the dedicated **"📧 Log Email"** button to record email interactions with structured fields — subject, from contact, to contacts (with auto-suggestions), and outcome (Positive, Neutral, or Negative).
-
-#### Inline Editing
-
-Click any communication log summary to edit it inline. Press `Cmd+Enter` to save or `Escape` to cancel. Pin important entries as decisions using the clickable ★ badge on each entry.
-
-### Notes
-
-Add internal notes about a client:
-
-- Types: General, Call, Meeting, Warning, Opportunity
-- Rich text formatting with @mentions and inline styling
-- Pin important notes to keep them at the top (highlighted background)
-- Fully internal — not visible to client portal users
-- Searchable by content, type, and author
-
-### Comments
-
-Leave comments directly on a client organization for team discussion:
-
-- **Internal comments** — only visible to agency staff
-- **Standard comments** — visible to anyone with access to the client
-- Supports threaded replies, @mentions, and emoji reactions
-- Great for quick team discussions about the account without creating a formal note
-
-### Documents
-
-Upload and manage client-related documents:
-
-| Document Type | Examples |
-|--------------|---------| 
-| **Contract** | Service agreements |
-| **NDA** | Non-disclosure agreements |
-| **SOW** | Scope of work documents |
-| **Proposal** | Project proposals |
-| **Brand Asset** | Logo files, brand guides |
-| **Report** | Deliverable reports |
-
-Documents support version tracking and contain metadata like file size and upload date.
+Your plan's features are listed in **Settings › Plan & Billing**.
 
 ---
 
-## Client Health Scoring
+## Client Health
 
-Client health is automatically calculated based on:
+Every Active or Paused organization gets a health score from 0 to 100, updated daily. Other stages show **Not scored**. Health is available on every plan.
 
-- Overdue invoices
-- Payment delays
-- Activity gaps (how recently you've interacted)
-- Overdue tasks
+| Health | Score |
+|--------|-------|
+| ● **Healthy** | 70 or above |
+| ● **Watch** | 40 to 69 |
+| ● **Churn risk** | Below 40 |
 
-| Health State | Meaning |
-|-------------|---------| 
-| ● **Healthy** | Active engagement, payments on time |
-| ● **At Risk** | Some warning signs (late payments, inactivity) |
-| ● **Churn Risk** | Significant issues — requires immediate attention |
+### How the Score Is Worked Out
 
-An info tooltip on the client Overview tab explains the composite health formula and rating thresholds.
+The score starts at 100 and loses points for each warning sign:
+
+| Sign | Points Lost |
+|------|-------------|
+| Overdue invoices | 15 each, up to 45 |
+| Late payment | 3, 8 or 15 when paid invoices were, on average, more than 7, 14 or 30 days late |
+| No contact | 5, 12 or 20 after 30, 60 and 90 days |
+| Overdue tasks | 5 each, up to 20 |
+| SLA breaches in the last 30 days | 10 each, up to 20 |
+| Low satisfaction rating (below 3) | 15 |
+| Open tickets past their SLA | 5 each, up to 10 |
+
+Churned and Lost organizations score 0.
+
+### Health With Reasons
+
+Click the health chip on a record (or **Why** in the list's quick view) to see **Why [health]**: the date it was scored and each factor that counted. Editors can **Set manually for 30 days** with a required reason, or **Go back to the rules**.
+
+When the score changes, **Why did it change?** uses AI to put the change into words. The score itself is always rule-based.
 
 <Callout kind="danger">
-Health changes from At Risk → Churn Risk trigger **critical notifications** to agency owners.
+When an organization moves to Watch or Churn risk, agency owners and the account manager are notified. They're told again when it recovers.
 </Callout>
 
-> **See also:** [Reports](../reports) for client analytics · [Notifications](../notifications/overview) for health change alerts
+---
+
+## Needs Attention
+
+The **Overview** tab of each organization starts with **Needs attention**, a rule-based list marked **Urgent**, **Soon** or **Heads-up**. It flags:
+
+- An overdue next step
+- An approval waiting more than 3 days
+- A file request past its due date
+- An overdue invoice
+- An agreement ending within its notice period
+- No contact for 30 days (active clients only; paused while there isn't enough data)
+- A project at risk or off track, or without an update for two cycles
+- A ticket past its SLA
+- An onboarding form not submitted 3 days after the contract started
+- An upgrade signal
+- Overdue tasks
+
+On each item, **Draft with AI** writes a suggested next action. **Snooze** hides it for 7 days with a reason; only you stop seeing it.
+
+To reach out to several quiet clients at once, select them on the Organizations list and choose **Draft re-engagement…** — see [Re-engagement Drafts](./reengagement).
 
 ---
 
-## Saved Views
+## Next Steps
 
-Save your current filter and sort combination as a named view for quick access later:
-
-- Click **"💾 Save View"** when filters are active
-- Views appear as clickable pills above the content area
-- Choose between **Shared** (visible to all team members) or **Personal** views
-- Collapsible when more than 3 views are saved
-
----
-
-## 360° Activity Timeline
-
-The Activity tab on each client shows a **unified timeline** merging data from 8+ sources:
-
-| Source | What It Shows |
-|--------|--------------|
-| **Audit Log** | CRUD operations (created, updated, deleted) |
-| **Follow-Ups** | Follow-up created and completed events |
-| **Communications** | Logged calls, meetings, emails, decisions |
-| **Notes** | Notes added to the client |
-| **Invoices** | Invoices created, sent, and paid |
-| **Projects** | Projects created and status changes |
-| **Tickets** | Tickets created and resolved |
-| **Documents** | Documents uploaded |
-
-Each entry shows an icon, timestamp, actor, and content preview. The timeline uses scroll-based pagination for performance.
-
----
-
-## Upsell & Expansion Tracking
-
-Track expansion opportunities for each client:
+Next steps are the follow-ups you owe a client. Add them from the **Overview** tab or **New › Next step**.
 
 | Field | Description |
 |-------|-------------|
-| **Upsell Probability** | Likelihood of expanding the account |
-| **Estimated Expansion Value** | Projected additional revenue |
-| **Upsell Notes** | Context and strategy notes for expansion |
+| **Title** | What needs to happen |
+| **Due date** | When it's due |
+| **Owner** | Who does it |
+| **Contact** / **Project** | Optional links |
+| **Priority** | Low, Medium, High or Urgent |
+| **Notes** | Extra context |
 
-These fields are visible on the client detail page and help your account managers identify growth opportunities.
+Filter by **Open**, **Done**, **Mine** or **All**. **Extract from call notes** turns notes into proposed next steps for you to keep or discard. Your next steps also show in **My Day**, and owners are notified when one is assigned, due today or overdue.
+
+---
+
+## Activity
+
+The **Activity** tab is one timeline for the relationship. Filter it with **All**, **Notes**, **Interactions**, **Emails**, **Tickets**, **Chat**, **Work**, **Invoices** and **System**, or by search, person, date and project. Pinned items stay at the top.
+
+### Logging
+
+The composer at the top has several modes:
+
+| Mode | Use For |
+|------|---------|
+| **Note** | Internal notes, typed General, Warning or Opportunity |
+| **Call** / **Meeting** | Conversations |
+| **Email** | An email, with subject, from, to and outcome (Positive, Neutral or Negative) |
+| **Decision** | Something agreed |
+| **Issue** | A problem that came up |
+| **Change request** | A change to scope or requirements |
+
+Add who was involved (**With**), **When**, a project, and **Pin** or **Mark as decision**. You can also **Import .mbox** to bring in emails.
+
+<Callout kind="info">
+Logging calls, meetings and other interactions is part of Advanced CRM. Notes are available on every plan.
+</Callout>
+
+Notes are internal and never shown to clients. The **AI** menu in the composer offers **Extract from notes**, **Tidy my writing** and **Draft a follow-up email**.
+
+### Last Contact
+
+**Last contact** counts calls, meetings, emails, ticket replies, client chat and portal sign-ins. It feeds the list column, the record header, the no-contact check and the health score.
 
 ---
 
-## Lead Pipeline
+## AI Briefs With Sources
 
-When a client is in the **Lead**, **Contacted**, or **Proposal Sent** stage, additional lead tracking fields become available:
+AI on a record is for your team only. Nothing runs until you ask, and every sentence links to the records it came from.
 
-| Field | Description |
-|-------|-------------|
-| **Expected Value** | Estimated deal value |
-| **Deal Probability** | Likelihood of closing (%) |
-| **Expected Close Date** | Target close date |
-| **Pipeline Source** | Where the lead came from |
+| Tool | What It Does |
+|------|--------------|
+| **Account brief** | A summary of the account as of now, based on what you can see. **Use as next step** turns a point into a next step |
+| **Ask about this client** | Ask a question about the organization |
+| **Extract from notes** | Pulls a summary, decisions, next steps, tasks and open questions from notes. You choose what to keep |
+| **Draft with AI** | Drafts a next action for a Needs attention item |
+| **Why did it change?** | Explains a health change |
+| **Portfolio brief** | On the Organizations list, a brief across all clients |
+
+Without Advanced CRM, Extract from notes keeps a summary note and tasks only.
+
+### Client Summary
+
+**AI › Client summary** drafts an update for the client about the last 7 days or last month, written in the client's language. Edit the subject, opening, sections and closing, check the sources, and click **Preview as the client sees it**. Then:
+
+- **Save as [month] report**: saves a draft client report you send from **Reports**
+- **Share as update**: posts it as a project update; you pick the project and its health
+- **Copy**: copy the text
+
+Nothing reaches the client until you send it. It's available to people who can edit the organization, view reports and use AI drafting.
+
+> **See also:** [Reports](../reports) for client reports · [Notifications](../notifications/overview) for health alerts
 
 ---
+
+## Pipeline and Expansion
+
+The facts panel on each record holds deal and growth figures, shown to people with financial access:
+
+| Group | Fields |
+|-------|--------|
+| **Pipeline** | Deal value, probability, weighted value, close date, deal source, expected budget |
+| **Expansion** | Upsell probability, expansion value, notes |
+
+Weighted values add up to the **Pipeline forecast** on the Organizations list (Advanced CRM).

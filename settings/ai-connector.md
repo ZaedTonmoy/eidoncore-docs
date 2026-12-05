@@ -1,93 +1,124 @@
 ---
 title: "AI Connector"
-description: "Connect AI assistants like Claude, Cursor, and Windsurf to your workspace with the AI Connector (MCP)."
+description: "Connect AI assistants like Claude, Cursor, Windsurf and VS Code to your workspace with the AI Connector (MCP)."
 ---
 
-Integrate AI-powered coding and productivity tools directly into your workspace. The AI Connector uses the Model Context Protocol (MCP) standard to let compatible AI assistants read and manage your projects, tasks, invoices, and more.
+Connect AI assistants and AI code editors to your workspace. The AI Connector uses the Model Context Protocol (MCP) standard to let compatible AI tools read and manage your projects, tasks, invoices and more, within each person's own permissions.
 
 <Callout kind="info">
-The AI Connector is available on **Pro** and **Enterprise** plans. See [Plans & Billing](./billing) for plan comparison.
+The AI Connector is available on **Pro**, **Enterprise** and every **lifetime** plan. What it may change depends on your plan (see [What the AI Connector Can Change](#what-the-ai-connector-can-change)). See [Plan & Billing](./billing) for the plan comparison.
 </Callout>
 
 ---
 
 ## Compatible Tools
 
-The AI Connector works with any MCP-compatible AI assistant, including:
+The AI Connector works with any MCP client that supports OAuth sign-in, including:
 
-| Tool | Type | Connection |
-|------|------|------------|
-| **Claude** (Anthropic) | AI assistant | Direct MCP integration |
-| **Cursor** | AI code editor | Built-in MCP support |
-| **Windsurf** | AI code editor | Built-in MCP support |
+| Tool | Type |
+|------|------|
+| **Claude Desktop** (Anthropic) | AI assistant |
+| **Cursor** | AI code editor |
+| **Windsurf** | AI code editor |
+| **VS Code** (and VS Code Insiders) | Code editor with AI tools |
+| **Any MCP client** | Any client that supports the Streamable HTTP transport and OAuth 2.1 with PKCE |
 
 ---
 
 ## Setting Up
 
-Navigate to **Settings → Agency → Integrations → AI Connector**.
+Go to **Settings › Integrations › AI Connector**.
 
 <Steps>
 <Step title="Enable the connector" icon="toggle-right">
-Toggle **AI Connector** to On. This activates the MCP server for your workspace.
+Turn on **Enable AI Connector**. It is off until an owner or admin turns it on.
 </Step>
-<Step title="Connect from your AI tool" icon="link">
-Use your AI tool's MCP configuration to connect to your workspace URL. The tool will redirect you to authorize access.
+<Step title="Copy the MCP Server URL" icon="copy">
+Copy the **MCP Server URL** from **Connection Details**. No API key is needed: your AI tool asks you to sign in.
 </Step>
-<Step title="Authorize access" icon="shield-check">
-Review the requested permissions on the consent page. You'll see which modules the AI can access based on your role, and approve the connection.
+<Step title="Add it to your AI tool" icon="link">
+Add the URL as an MCP server in your tool (see the steps below).
 </Step>
-<Step title="Start using" icon="sparkles">
-Once connected, your AI assistant can read and interact with your workspace data using natural language.
+<Step title="Sign in and authorize" icon="shield-check">
+Your browser opens your workspace's consent page. Review which modules the AI can use with your role, and approve the connection.
 </Step>
 </Steps>
 
+<ExpandableGroup>
+<Expandable title="Claude Desktop" default-open="true">
+1. Open Claude Desktop › **Settings** and go to the **Developer** tab.
+2. Click **Edit Config** and add a new entry under `mcpServers` with your MCP Server URL.
+3. Restart Claude Desktop. It asks you to sign in.
+</Expandable>
+<Expandable title="Cursor">
+1. Open Cursor › **Settings** › **MCP**.
+2. Click **+ Add new global MCP server**.
+3. Paste the MCP Server URL and set the transport to **Streamable HTTP**.
+4. Save. Cursor opens a browser window for sign-in.
+</Expandable>
+<Expandable title="Windsurf">
+1. Open Windsurf › **Settings** › **MCP Configuration**.
+2. Click **Add Server** and choose the **Streamable HTTP** transport.
+3. Paste the MCP Server URL and save. Windsurf opens your browser for sign-in.
+</Expandable>
+<Expandable title="VS Code and any other MCP client">
+1. In your client's MCP configuration, add a new server with the `streamable-http` transport.
+2. Set the URL to your MCP Server URL.
+3. On first connection, your browser opens for sign-in and authorization.
+</Expandable>
+</ExpandableGroup>
+
+<Callout kind="alert">
+AI features must be turned on for the workspace. If an owner or admin turns them off in **Settings › Agency › Security**, AI assistants can't connect.
+</Callout>
+
 ### OAuth Authorization
 
-The AI Connector uses **OAuth 2.1 with PKCE** for secure authentication. When connecting:
+The AI Connector uses **OAuth 2.1 with PKCE**. When connecting:
 
-1. Your AI tool redirects to your workspace's consent page
-2. You review the requested permissions — the page shows which capabilities are available and which are restricted based on your role
+1. Your AI tool opens your workspace's consent page
+2. You review which capabilities are available and which are restricted for your role
 3. You approve the connection
 4. The AI tool receives secure, time-limited tokens
 
-Tokens are automatically rotated for security. You can revoke access at any time from your settings.
+Refresh tokens are single-use and rotate automatically. You can revoke access at any time (see [Active Sessions](#active-sessions)).
 
 ---
 
 ## Available Modules
 
-The AI Connector provides access to **19 modules** with over **111 tools** across your workspace:
+The AI Connector provides **20 modules** with over 120 tools. In the settings page, click any module under **Module Reference** to see its tools and example prompts.
 
 <ExpandableGroup>
 <Expandable title="Work Management" default-open="true">
 
 | Module | Capabilities |
 |--------|-------------|
-| **Projects** | List, view, create, and update projects |
-| **Tasks** | Create tasks, update statuses, assign members, track time |
-| **Automations** | View and manage automation workflows |
-| **Templates** | Access project and service templates |
+| **Projects** | Projects, milestones, budgets, templates, timers |
+| **Tasks** | Task management, time tracking, checklists, subtasks |
+| **Automations** | Workflow automation rules, creation and logs |
+| **Templates** | Project templates and creating projects from them |
 
 </Expandable>
 <Expandable title="Financial" default-open="false">
 
 | Module | Capabilities |
 |--------|-------------|
-| **Invoices** | View and create invoices, record payments |
-| **Recurring** | View and manage recurring invoices |
-| **Proposals** | View, create, and manage proposals |
-| **Services** | View service catalog and manage offerings |
+| **Invoices** | Invoice listing, creation, sending, payments, recurring |
+| **Recurring Invoices** | Recurring invoice schedules and creation |
+| **Proposals** | Proposal viewing and management |
+| **Services** | Service catalog, creation and management |
 
 </Expandable>
 <Expandable title="People & Communication" default-open="false">
 
 | Module | Capabilities |
 |--------|-------------|
-| **Clients** | View and manage client organizations |
-| **Team** | View team members and roles |
-| **Messaging** | View and send messages in channels |
-| **Tickets** | View, create, update, and resolve support tickets |
+| **Clients** | CRM contacts, notes, follow-ups, client management |
+| **Team** | Team members, workload and profiles |
+| **Messaging** | Team and client messaging, direct messages, search |
+| **Tickets** | Support tickets, replies and assignment |
+| **Email** | Linked client email threads and the Capture inbox |
 | **Notifications** | View and manage notifications |
 
 </Expandable>
@@ -95,91 +126,113 @@ The AI Connector provides access to **19 modules** with over **111 tools** acros
 
 | Module | Capabilities |
 |--------|-------------|
-| **Dashboard** | View workspace stats and activity overview |
-| **Reports** | Access analytics and generate reports |
-| **Client Reports** | Generate and view client summary reports |
-| **Files** | List and manage workspace files |
-| **Search** | Search across all workspace data |
+| **Dashboard** | Executive, personal and organization briefings |
+| **Reports** | Analytics and financial summaries |
+| **Client Reports** | Generate and send client reports |
+| **Files** | Document and file management |
+| **Search** | Global search across all records |
+| **Settings** | Workspace configuration and information |
 
 </Expandable>
 </ExpandableGroup>
 
-<Callout kind="alert">
-Write access to modules depends on your plan configuration. Some modules may be read-only on certain plans. Enterprise plans have full write access to all modules.
-</Callout>
+### What the AI Connector Can Change
+
+| Plan | Read | Write |
+|------|------|-------|
+| Pro / Lifetime tier 1 | Every module | Tasks only |
+| Enterprise / Lifetime tiers 2–5 | Every module | Every module |
+
+AI tools always act with the connected person's own permissions. What an AI tool writes (messages, ticket replies, proposal sections, task text, automation emails) is kept to the formatting your own editor supports, and the AI is told when something was simplified.
+
+### Monthly Calls
+
+AI Connector calls count toward a monthly allowance, shown in **Settings › Plan**:
+
+| Plan | Calls per Month |
+|------|-----------------|
+| Pro | 5,000 |
+| Enterprise | 100,000 |
+| Lifetime tier 1 / 2 / 3 / 4 / 5 | 1,000 / 5,000 / 15,000 / 30,000 / 60,000 |
 
 ---
 
-## Managing Modules
+## AI Approvals
 
-Agency Owners and Admins can control which modules are available to AI assistants:
+Before the AI Connector deletes something or sends anything to a client, **you** approve it in EidonCore. The AI tool can't approve on your behalf.
 
-1. Go to **Settings → Agency → Integrations → AI Connector**
-2. Scroll to **Exposed Modules**
-3. Toggle individual modules on or off
+- The request appears in your **notification bell** with **Approve** and **Deny**, and in **Settings › Integrations › AI Connector** under **Waiting for your approval**.
+- Each request says exactly what will happen: the record, the recipients, the total, the full message, and every link with the site it really opens. Text your client wouldn't be able to read (for example, words in the background color or too small to see) is pointed out.
+- An approval works **once**, for that exact request, within **10 minutes**. If the record changes in the meantime, the AI must ask again.
+- Up to 20 requests can wait for one person at a time.
+- Only you can answer your own requests, from your own web session, never while "viewing as" someone.
 
-When a module is disabled, AI assistants cannot read or write data in that module — even if the user has the necessary permissions.
+<ExpandableGroup>
+<Expandable title="Actions that need approval">
 
----
+- Sending an invoice, or voiding one
+- Sending a proposal
+- Sending a client report
+- Deleting a client, task or file
+- Removing a member from a project
+- Sending a message in a client conversation, or to anyone outside your team
+- Replying to a ticket (internal notes excepted)
+- Adding a task comment that clients can read (AI comments are internal by default)
+- Creating an automation with a step that reaches clients, or turning such a rule on
+- Changing an offering that is live in your store, or switching one back on
 
-## Role Eligibility
+Messages in team-only conversations, internal replies and notes, and turning a rule off don't need approval.
 
-Control which team roles can use the AI Connector:
-
-1. Go to **Settings → Agency → Integrations → AI Connector**
-2. Configure **Eligible Roles**
-3. Only users with eligible roles can authorize AI connections
-
-If a user with an ineligible role tries to connect, they'll see a dedicated error page directing them to contact their admin.
-
----
-
-## Rate Limiting
-
-AI tool calls are rate-limited per workspace to prevent abuse:
-
-| Setting | Default | Range |
-|---------|---------|-------|
-| **Rate Limit** | 100 calls/minute | Configurable by admin |
-
-If the rate limit is exceeded, the AI tool receives a temporary error and can retry after a brief delay.
+</Expandable>
+</ExpandableGroup>
 
 ---
 
-## Workspace Instructions
+## Configuration
 
-Provide custom instructions that AI assistants will follow when interacting with your workspace:
+Only Agency Owners and Admins can change AI Connector settings; other members see them read-only.
 
-1. Go to **Settings → Agency → Integrations → AI Connector**
-2. Enter text in the **AI Instructions** field
-3. These instructions are included in every AI session
+### Exposed Modules
+
+Choose which modules AI assistants can use under **Exposed Modules**. Unchecking a module hides its tools from all connected sessions, even if the person has the permissions. When none are selected, all modules are available.
+
+### Eligible Roles
+
+Choose which agency roles can connect AI assistants under **Eligible Roles**. Until you change it, **Owner**, **Admin** and **Project Manager** can connect. People with other roles are refused at sign-in and on every request. Client portal users can never connect.
+
+### Rate Limit
+
+Set the maximum number of AI tool calls per minute for the whole workspace: **10**, **25** or **60** (the default is 60). Lower values reduce load. If the limit is reached, the AI tool gets a temporary error and can retry shortly.
+
+### AI Instructions
+
+Enter workspace-wide guidance in **AI Instructions**. These instructions are included in every AI session.
 
 <Callout kind="tip">
-Use workspace instructions to set naming conventions, task formatting rules, preferred workflows, or any workspace-specific guidance. For example: "Always prefix task names with the project code" or "Use ISO date format in descriptions".
+Use AI instructions to set naming conventions, tone and preferred workflows. For example: "Always prefix task names with the project code" or "Use ISO date format in descriptions".
 </Callout>
 
 ---
 
 ## Active Sessions
 
-View and manage active AI connections under **Settings → Agency → Integrations → AI Connector → Active Sessions**:
+View and manage connected AI tools under **Active Sessions**:
 
-- See which users have active AI connections
-- View when each session was created
-- Revoke individual sessions at any time
+- See who is connected, when each session was connected, when it was last active and when it expires
+- Revoke one session with **Revoke**, or every session with **Revoke All**
+
+**Recent Activity** lists recent AI tool calls with the person, the tool, the result and the time. Resetting your password also signs out your connected AI tools.
 
 ---
 
 ## Security
 
-The AI Connector is built with enterprise-grade security:
-
-- **OAuth 2.1 with PKCE** — Industry-standard authorization with proof key for code exchange
-- **Token rotation** — Refresh tokens are single-use; old tokens are automatically revoked
-- **Audit logging** — Every AI tool call is logged with the user, action, and timestamp
-- **Tenant isolation** — AI assistants can only access data within your workspace
-- **Live permission checks** — Permissions are verified on every request, ensuring instant revocation
-- **Scope enforcement** — AI tools can only access the modules and actions you've approved
+- **OAuth 2.1 with PKCE**: industry-standard sign-in, with no API keys stored in config files
+- **Token rotation**: refresh tokens are single-use; old tokens are revoked automatically
+- **Audit trail**: every tool call is logged with the person, action, input and result
+- **Live permission checks**: permissions are checked on every request, so revocations take effect instantly
+- **Workspace isolation**: AI tools can only reach data in your workspace
+- **Your approval for deletes and sends**: see [AI Approvals](#ai-approvals)
 
 ---
 

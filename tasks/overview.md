@@ -1,48 +1,44 @@
 ---
 title: "Task Basics"
-description: "View tasks in Kanban, list, or workload view, create and edit tasks, and manage statuses and labels."
+description: "View tasks as a list, board, calendar, timeline or workload, create and edit tasks, and manage statuses, lists and labels."
 ---
 
-Tasks are the building blocks of project work. Assign them to team members, organize them with labels and checklists, track time, and collaborate through comments.
+Tasks are the building blocks of project work. Assign them to team members, organize them in lists, schedule them with start and due dates, track time, and collaborate through comments.
+
+You'll find tasks in two places: the **Tasks** page in the sidebar (all your tasks across projects) and the **Work** tab of each project.
 
 ---
 
 ## Task Views
 
-Tasks can be viewed in multiple ways:
-
 | View | Best For |
 |------|----------|
-| **Kanban Board** | Visual workflow — drag and drop tasks between status columns |
-| **List View** | Detailed table with sorting, filtering, and drag-and-drop between status groups |
-| **Workload View** | See task distribution, capacity levels, and overdue counts per team member |
+| **List** | A detailed table with sorting, filtering and grouping |
+| **Board** | A visual workflow: drag tasks between status columns |
+| **Calendar** | Tasks on a month calendar by due date |
+| **Timeline** | Tasks as bars from start date to due date |
+| **Workload** | Task distribution, capacity and overdue counts per team member (Tasks page, agency staff only) |
 
-Switch between views using the view toggle at the top of the tasks page. Your selected view persists via the URL — refreshing the page keeps you on the same view.
+Switch views with the view toggle at the top of the page, or with the number keys. Your choice is remembered.
 
-### Column Settings (List View)
+### Calendar and Timeline
 
-In List view, click the **⚙ Columns** button to choose which columns are visible. Toggle columns on or off to customize your view:
+The **Calendar** and **Timeline** views show tasks by date:
 
-- Title (always visible)
-- Priority, Health, Assignee, Due Date, Created, Updated, Project
+- Move through the dates with **Previous**, **Next** and **Today**. On the Timeline, zoom between **Weeks**, **Months** and **Quarters**
+- **Drag a task** to another day or along the timeline to change its dates, or use **Move to…** and **Set dates…** from the keyboard
+- Tasks without dates wait in the **No dates** rail. Drag one onto a day to give it a due date
+- Overdue tasks are marked, and very busy days show **+N more**
 
-<Callout kind="tip">
-Your column preferences are saved per browser and shared across the global Tasks page and project task lists.
-</Callout>
+A task's **start date** can't be after its due date.
 
-### Task Analytics Strip
+### Columns (List View)
 
-Above the task list, a quick-reference analytics strip shows:
+In List view, click **Columns** to choose which columns are visible, and switch the density between **Compact** and **Comfortable**. In a project, a view saved on a list applies to everyone; your own changes are saved for you only.
 
-| Metric | What It Shows |
-|--------|--------------|
-| **Active** | Total active tasks (not Done) |
-| **Overdue** | Tasks past their due date |
-| **Due Today** | Tasks due today |
-| **Due This Week** | Tasks due within 7 days |
-| **Completed This Week** | Tasks marked Done in the last 7 days |
-| **Avg. Completion Time** | Average time from created to Done |
-| **Completion Rate** | Percentage of all-time tasks that are Done |
+### Task Overview
+
+Above the task list on the **Tasks** page, an overview shows your active work and its status mix, plus three due-date counts: **Overdue**, **Due today** and **Due this week**. Click a count to filter the list to those tasks. An AI insight footer summarizes what was completed this week and offers quick prompts to plan your day or unblock work.
 
 ---
 
@@ -54,29 +50,37 @@ Above the task list, a quick-reference analytics strip shows:
 |-------|-------------|
 | **Title** | Short, descriptive name |
 | **Description** | Rich text details and context |
-| **Status** | To Do, In Progress, In Review, Done |
+| **Status** | The task's place in its pipeline (To Do, In Progress, In Review, Done by default) |
 | **Priority** | Low, Medium, High, Urgent |
 | **Assignee** | Who is responsible for this task |
-| **Project** | Which project this task belongs to |
+| **Project** | Which project the task belongs to |
+| **List** | Which list in the project holds it |
 | **Milestone** | Optional milestone within the project |
-| **Due Date** | When the task is due |
+| **Start Date / Due Date** | When work starts and when it is due |
 | **Estimated Hours** | Planned effort |
 | **Labels** | Color-coded tags for categorization |
-| **Tags** | Free-form text tags for flexible categorization beyond labels |
-| **Complexity** | Optional complexity score for estimation and prioritization |
+| **Tags** | Free-form text tags |
+| **Complexity** | Optional score from 1 to 5 |
 | **Billable** | Whether time logged on this task counts as billable (default: yes) |
+| **Visibility** | **Shared** with the client or **Internal** (see [Permissions](./permissions)) |
 
-### Deferred Task Creation
+Tasks can also have **subtasks**, checklists, attachments and dependencies.
 
-When you click **"+ New Task"**, a title input appears first — the task is only created in the database after you provide a real title and press `Enter`. Press `Escape` to cancel without creating anything.
+### Quick Add
 
-### Task Drawer
+Type a title in **Add a task…** and press **Enter** to save, or **Tab** to add details. On the Tasks page, quick add asks which project the task goes in. Press **Escape** to cancel without creating anything.
 
-Click any task to open the **Task Drawer** — a slide-out panel for editing all task details, viewing comments, attachments, checklists, time entries, and the activity log.
+### Task Panel
+
+Click any task to open it in a side panel, where you can edit every detail and see comments, attachments, checklists, time entries and the activity log.
+
+### Bulk Actions
+
+Select several tasks to change their status, priority or assignee, move them, or delete them in one go. Tasks with logged time are archived instead of deleted, so their hours are kept.
 
 ### Activity Log
 
-Every task keeps a detailed **activity log** showing all changes: creation, status changes, comments, time entries, reassignments, and more. Each entry records who made the change and when. View the log in the Activity tab of the task drawer.
+Every task keeps an **activity log** of all changes: creation, status changes, comments, time entries, reassignments and more, with who made each change and when.
 
 ---
 
@@ -91,77 +95,47 @@ By default, tasks flow through four statuses:
 | **In Review** | Completed work awaiting review |
 | **Done** | Finished |
 
-Drag tasks between columns on the Kanban board, or change the status dropdown in the task drawer.
+Drag tasks between columns on the board, or change the status in the task panel.
 
 ### Custom Statuses
 
-Each project can define its own task statuses to match your workflow. Click the **gear icon** on the project's task board to open the Status Manager, where you can:
+Each project, and each list within it, can have its own statuses. Click **Edit statuses** on a project's board to:
 
-- **Create** new statuses with a custom name and color
-- **Rename** existing statuses
-- **Reorder** statuses via drag-and-drop (this changes the column order on the Kanban board)
-- **Delete** statuses — you'll be prompted to reassign any tasks using that status
-- **Mark as closed** — closed statuses (like "Done") indicate completed work
-
-New projects are automatically seeded with the four default statuses. Custom statuses are scoped per project — they don't affect other projects.
+- **Add** a status with a name and colour
+- **Rename** a status or change its colour
+- **Reorder** statuses (the order is the order of the board's columns)
+- Mark a status as **Counts as done**, so tasks in it count as completed
+- **Delete** a status and choose where its tasks move. The last status can't be deleted, and deleting needs permission to delete tasks
 
 ---
 
-## Sections & Lists
+## Lists & Sections
 
-Organize tasks within a project using a **Section → List** hierarchy. Sections act as folders, and each list contains its own group of tasks with an independent status pipeline.
+Organize tasks within a project in **lists**, and group lists into **sections**. Manage them from the **Lists** tree on the project's **Work** tab.
 
 ```
 Project
-├── Section (folder)
+├── Section
 │   ├── List
 │   │   ├── Task
 │   │   └── Task
 │   └── List
-├── List (top-level, no section)
-└── Tasks (project root — no list)
+├── List (no section)
+└── Tasks at the project root (no list)
 ```
-
-### Key Concepts
 
 | Concept | Description |
 |---------|-------------|
-| **Sections** | Folders that group related lists. Strictly flat — no nested sections. Deleting a section moves its lists to the top level. |
-| **Lists** | Each list has its own tasks and an independent status pipeline. Deleting a list moves its tasks to the project root. |
-| **Project Root** | Tasks with no list assignment appear in the "All Tasks" view. |
+| **Sections** | Group related lists. Deleting a section moves its lists to the top level with their tasks |
+| **Lists** | Hold tasks and can have their own statuses. Rename, recolour, give an icon, reorder or move a list to another section from its menu |
+| **All tasks** | Shows every task in the project, including those at the project root |
 
-### List-Specific Status Pipelines
+When you move a task to another list and its status doesn't exist there, it moves to that list's default status.
 
-Each list gets its own set of task statuses, copied from the project's statuses when the list is created. This means different lists can have completely different workflows:
-
-- **Design List** → Concept → Wireframe → Review → Approved
-- **Development List** → Backlog → In Progress → Testing → Done
-
-### Cross-List Task Moves
-
-When you move a task between lists, if its current status doesn't exist in the destination list, it's automatically **remapped to the default status** of the new list.
-
-### Sidebar Navigation
-
-The project sidebar shows a collapsible tree of Sections → Lists:
-
-- **Create** sections and lists inline from the sidebar
-- **Rename or delete** via right-click context menu
-- **Reorder** sections and lists with drag-and-drop
-- **Move lists between sections** by dragging a list onto a different section header
-- **Collapsed mode** — icon-only sidebar rail (56px) with tooltips for compact navigation
-- **Mobile** — slide-over sheet on small screens
-
-### URL Deep Linking
-
-Selecting a list sets `?list={listId}` in the URL. Links are bookmarkable and shareable — opening the link auto-switches to the Tasks tab with the correct list selected.
-
-### Grouping Options
-
-In the "All Tasks" view (no specific list selected), you can toggle **Group by: Status or List** in the filter bar. This groups your tasks by their parent list instead of status, giving you a cross-list overview.
+In **All tasks**, you can group by **Status**, **List**, **Milestone** or **Assignee**.
 
 <Callout kind="info">
-Lists are gated by your plan. Each plan defines a maximum number of lists per project (default: 3). Existing projects without lists continue to work unchanged.
+The number of lists per project depends on your plan: **Free** 3, **Pro** 10, **Enterprise** unlimited.
 </Callout>
 
 ---
@@ -172,8 +146,6 @@ Create color-coded **labels** to categorize tasks across projects:
 
 - Labels are shared across your workspace
 - Assign multiple labels to a single task
-- Filter tasks by label in both list and Kanban views
+- Filter tasks by label in every view
 
-> **See also:** [Keyboard Shortcuts](../keyboard-shortcuts#tasks-page) for task keyboard shortcuts
-
----
+> **See also:** [Projects](../projects#work-lists-tasks-and-milestones) for the Work tab · [Keyboard Shortcuts](../keyboard-shortcuts#tasks-page) for task keyboard shortcuts
