@@ -220,7 +220,7 @@ An organization's **Emails** view shows the email threads linked to that client.
 | Feature | Free | Pro | Enterprise |
 |---------|:----:|:---:|:----------:|
 | **Inbound emails** | 200 / month | 5,000 / month | Unlimited |
-| **Email AI runs** | 25 / month | 1,000 / month | 5,000 / month {/* VERIFY: was the Nov 29 plan update (Enterprise email AI runs 5,000, previously unlimited) applied to the live plans? */} |
+| **Email AI runs** | 25 / month | 1,000 / month | 5,000 / month |
 | **Support mailboxes** | — | 1 | Unlimited |
 | **Captured emails kept** | 90 days | 365 days | Unlimited |
 | **Gmail add-on, extension, capture address, .eml upload** | ✓ | ✓ | ✓ |

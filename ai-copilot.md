@@ -168,7 +168,13 @@ Clients share a part of your workspace's AI runs, so client use can't use up you
 
 **Settings › Plan & Billing** shows your plan's AI runs and AI tokens and how much of each is used this month.
 
-{/* VERIFY: publish per-plan AI numbers? Intended values in code: runs 50 / 2,000 / 5,000 and tokens 1M / 20M / 50M a month (Free / Pro / Enterprise), applied to live plans by a manual data step */}
+| Allowance | Free | Pro | Enterprise |
+|---|:---:|:---:|:---:|
+| **AI runs** | 50 a month | 2,000 a month | 5,000 a month |
+| **Email AI runs** | 25 a month | 1,000 a month | 5,000 a month |
+| **AI tokens** | 1 million a month | 20 million a month | 50 million a month |
+
+Allowances start again on the 1st of each month (UTC). A lifetime licence has its own allowances, shown in **Settings › Plan & Billing**.
 
 ### Seeing Where Your AI Use Went
 
