@@ -8,7 +8,7 @@ description: "Customize your agency branding, configure SMTP email, and set up c
 Customize how your workspace, emails, invoices and client portal look under **Settings › Agency › Branding**. The page has five tabs: **Brand Identity**, **Email**, **Invoices**, **Client Portal** and **White Label**. A live preview (light and dark) shows your changes before you save.
 
 <Callout kind="info">
-Some branding options need a plan that includes **full branding** (Enterprise, or lifetime tiers 4 and 5). Locked cards show a plan badge. If you saved values on a plan that included them and later move to one that doesn't, the saved values are kept (not deleted) and are used again if your plan includes them; a banner lets you clear them. See [Plan & Billing](./billing).
+Some branding options need a plan that includes **full branding** (Enterprise). Locked cards show a plan badge. If you saved values on a plan that included them and later move to one that doesn't, the saved values are kept (not deleted) and are used again if your plan includes them; a banner lets you clear them. See [Plan & Billing](./billing).
 </Callout>
 
 ### Brand Identity
@@ -78,7 +78,7 @@ Customize what clients see when they sign in and use the portal:
 ### White Label
 
 <Callout kind="info" collapsed="true" title="White Label Settings">
-White label is included on Enterprise and lifetime tiers 4 and 5. It removes platform branding from client-facing pages.
+White label is included on Enterprise. It removes platform branding from client-facing pages.
 
 | Setting | What It Does |
 |---------|-------------|
@@ -105,7 +105,7 @@ Your team and clients can install the workspace as an app on their phone or comp
 
 ## Email (SMTP) Setup
 
-Send email from your own mail server under **Settings › Agency › Email (SMTP)**. A custom sending server is included on Enterprise and lifetime tiers 4 and 5. Without one, email goes out through the platform's default sending service.
+Send email from your own mail server under **Settings › Agency › Email (SMTP)**. A custom sending server is included on Enterprise. Without one, email goes out through the platform's default sending service.
 
 Choose a provider and the connection details are filled in for you:
 
@@ -138,9 +138,8 @@ Serve your client portal, store, sign-in page and links from your own domain und
 
 | Plan | Custom Domains |
 |------|----------------|
-| Free / Pro / Lifetime tiers 1 and 2 | — |
+| Free / Pro | — |
 | Enterprise | 3 |
-| Lifetime tiers 3, 4 and 5 | 1 |
 
 ### Setup Steps
 

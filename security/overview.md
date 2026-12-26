@@ -84,7 +84,7 @@ Disable 2FA in **Settings › Account › Security**. You'll need to enter your 
 
 ### Agency-Wide 2FA
 
-On Enterprise (and lifetime tiers 2–5), owners can **require everyone**, including client portal users, to use 2FA:
+On Enterprise, owners can **require everyone**, including client portal users, to use 2FA:
 
 1. Go to **Settings › Agency › Security**
 2. Turn on **Enforce Two-Factor Authentication**

@@ -40,7 +40,7 @@ Once connected, clients can pay invoices through Stripe, and recurring billing a
 5. Click **Test** to send a test message, then save. You can test the draft webhook before saving.
 
 <Callout kind="info">
-Posting to one Slack channel is included on every plan. Channel routing and digests need Pro or higher (including every lifetime tier).
+Posting to one Slack channel is included on every plan. Channel routing and digests need Pro or higher.
 </Callout>
 
 > **See also:** [Notifications](../notifications/integrations#slack-integration) for more on Slack notifications
@@ -73,8 +73,8 @@ Built-in agency roles: **Agency Owner**, **Admin**, **Accountant**, **Project Ma
 | Plan | Custom Roles |
 |------|--------------|
 | Free | — |
-| Pro / Lifetime tier 1 | 5 |
-| Enterprise / Lifetime tiers 2–5 | Unlimited |
+| Pro | 5 |
+| Enterprise | Unlimited |
 
 ### Organization (Client Portal) Roles
 
@@ -92,7 +92,7 @@ Custom client roles hold client portal permissions only, so only those are liste
 
 ### View As
 
-On Enterprise (and lifetime tiers 2–5), the workspace owner can **view as** a team member or a client to see the workspace exactly as they see it. It is read-only: every change is refused while you view as someone, and opening their conversations doesn't mark anything as read for them.
+On Enterprise, the workspace owner can **view as** a team member or a client to see the workspace exactly as they see it. It is read-only: every change is refused while you view as someone, and opening their conversations doesn't mark anything as read for them.
 
 To start, open a team member's profile, go to the **Access** tab and click **View as member**. For a client contact, open their organization's **People** tab, select the person and click **View as** under **Portal access**.
 
@@ -100,7 +100,7 @@ To start, open a team member's profile, go to the **Access** tab and click **Vie
 
 ## Security Policies
 
-Agency-wide security settings under **Settings › Agency › Security** (Enterprise and lifetime tiers 2–5):
+Agency-wide security settings under **Settings › Agency › Security** (Enterprise):
 
 | Policy | Description |
 |--------|-------------|

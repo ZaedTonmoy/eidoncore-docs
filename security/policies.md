@@ -5,7 +5,7 @@ description: "Configure security policies, password requirements, and review aud
 
 ## Security Policies
 
-Set workspace-wide security rules under **Settings › Agency › Security**. You need permission to manage agency settings, and security policies are included on **Enterprise** and lifetime tiers 2–5.
+Set workspace-wide security rules under **Settings › Agency › Security**. You need permission to manage agency settings, and security policies are included on **Enterprise**.
 
 | Policy | What It Does |
 |--------|-------------|

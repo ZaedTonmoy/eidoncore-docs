@@ -37,7 +37,7 @@ Today's prices: **Free** is $0. **Pro** is $79 a month, or $799 a year ($67 a mo
 | **Free** | Freelancers and small studios getting started: projects, tasks, invoices, the CRM, chat and tickets |
 | **Pro** | Growing agencies: everything in Free, plus proposals, the store, automations, Advanced CRM, advanced reports and the AI Connector |
 | **Enterprise** | Agencies that sell under their own brand: everything in Pro, plus white label, custom domains, your own mail server, security policies and "View as" |
-| **Lifetime Tiers 1–5** | Lifetime licences redeemed with a code: Tier 1 has every Pro feature, Tiers 2 and 3 most Enterprise features, Tiers 4 and 5 every Enterprise feature, each with its own limits (see [Lifetime Plans](#lifetime-plans)) |
+| **Lifetime** | A lifetime licence redeemed with a code, with its own features and limits (see [Lifetime Plans](#lifetime-plans)) |
 
 ### Features by Plan
 
@@ -154,12 +154,7 @@ Clients who use AI in your client portal have their own share: at most **20% of 
 
 ## Lifetime Plans
 
-A lifetime licence (for example from AppSumo) moves your workspace to a **lifetime tier**: no renewals and nothing to pay. What each tier includes:
-
-- **Tier 1**: every Pro feature. Features added to Pro later reach it too
-- **Tier 2**: every Enterprise feature except custom domains, full branding, white label and your own mail server (SMTP)
-- **Tier 3**: every Enterprise feature except full branding, white label and your own mail server (SMTP)
-- **Tiers 4 and 5**: every Enterprise feature. Features added to Enterprise later reach them too
+A lifetime licence has no renewals and nothing more to pay. What it includes depends on the licence you bought: see your own features, limits and usage under **Settings › Plan & Billing**.
 
 ### Redeeming a Licence Code
 
@@ -168,40 +163,16 @@ A lifetime licence (for example from AppSumo) moves your workspace to a **lifeti
 Go to the **Redeem your lifetime licence** page at `register.eidoncore.com/redeem` and enter your licence code (capitals, spaces and dashes don't matter).
 </Step>
 <Step title="Check what it includes" icon="list">
-The page shows your tier and what it includes.
+The page shows what your licence includes.
 </Step>
 <Step title="Choose where it goes" icon="git-branch">
 **Create a new workspace** on the licence, or **Add it to a workspace I have** — you sign in as that workspace's owner, see what changes, and confirm.
 </Step>
 </Steps>
 
-AppSumo buyers press **Activate** on AppSumo and land on the same choice. When you add a licence to a workspace that pays a subscription, you're shown first what happens: the subscription is cancelled that day and its unused part is refunded. A workspace holds one licence, and only the owner can add it.
+If the place you bought from has its own **Activate** button, it brings you to the same choice. When you add a licence to a workspace that pays a subscription, you're shown first what happens: the subscription is cancelled that day and its unused part is refunded. A workspace holds one licence, and only the owner can add it.
 
-Your licence then appears under **Your plan** (for example *AppSumo licence, tier 2*, with the date it became active). Your data, people and settings stay as they are; anything above the tier's limits is paused, never deleted.
-
-### Lifetime Tier Limits
-
-| Limit | Tier 1 | Tier 2 | Tier 3 | Tier 4 | Tier 5 |
-|-------|:------:|:------:|:------:|:------:|:------:|
-| Team members | 5 | 15 | 50 | 150 | Unlimited |
-| Client portal users | 100 | 500 | 2,000 | 5,000 | Unlimited |
-| Storage | 10 GB | 20 GB | 40 GB | 70 GB | 100 GB |
-| Largest file | 10 MB | 25 MB | 25 MB | 50 MB | 50 MB |
-| Automations | 20 | 50 | 100 | 250 | 500 |
-| Recurring invoices | 50 | 100 | 250 | 500 | Unlimited |
-| Support mailboxes | 1 | 1 | 3 | 5 | 10 |
-| Custom domains | — | — | 1 | 1 | 1 |
-| AI tokens / month | 2 million | 5 million | 10 million | 20 million | 40 million |
-| AI runs / month | 100 | 250 | 500 | 1,000 | 2,000 |
-| Email AI runs / month | 100 | 250 | 500 | 1,000 | 2,000 |
-| Emails sent / month | 1,000 | 2,000 | 5,000 | 10,000 | 20,000 |
-| Emails received / month | 1,000 | 2,000 | 5,000 | 10,000 | 20,000 |
-| Automation runs / month | 2,000 | 5,000 | 15,000 | 30,000 | 60,000 |
-| AI Connector calls / month | 3,000 | 10,000 | 25,000 | 50,000 | 100,000 |
-| PDF renders / month | 500 | 1,250 | 2,500 | 5,000 | 10,000 |
-| Captured email kept | 365 days | 730 days | 730 days | 1,095 days | 1,095 days |
-
-Every tier has unlimited client organizations, active projects, open tickets and chat history, and 50,000 virus scans and 900,000 chat messages a month. Tier 1 allows 30 services, 100 digital products, 5 custom roles, 10 intake forms, 10 project templates and 10 task lists per project; Tiers 2–5 have no limit on these.
+Your licence then appears under **Your plan** with the date it became active. Your data, people and settings stay as they are; anything above the licence's limits is paused, never deleted.
 
 ---
 

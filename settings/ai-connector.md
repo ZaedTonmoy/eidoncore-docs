@@ -140,8 +140,8 @@ The AI Connector provides **20 modules** with 276 tools. In the settings page, c
 
 | Plan | Read | Write |
 |------|------|-------|
-| Pro / Lifetime tier 1 | Every module | Tasks only |
-| Enterprise / Lifetime tiers 2–5 | Every module | Every module |
+| Pro | Every module | Tasks only |
+| Enterprise | Every module | Every module |
 
 AI tools always act with the connected person's own permissions. What an AI tool writes (messages, ticket replies, proposal sections, task text, automation emails) is kept to the formatting your own editor supports, and the AI is told when something was simplified.
 
@@ -153,7 +153,6 @@ AI Connector calls count toward a monthly allowance, shown in **Settings › Pla
 |------|-----------------|
 | Pro | 5,000 |
 | Enterprise | 100,000 |
-| Lifetime tier 1 / 2 / 3 / 4 / 5 | 3,000 / 10,000 / 25,000 / 50,000 / 100,000 |
 
 ---
 
