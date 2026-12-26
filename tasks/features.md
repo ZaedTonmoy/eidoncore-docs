@@ -108,7 +108,7 @@ Images appear inline; other files appear as downloadable links
 
 | Limit | Value |
 |-------|-------|
-| **Maximum file size** | 10 MB per file |
+| **Maximum file size** | Set by your plan: 5 MB per file on Free, 25 MB on Pro and 50 MB on Enterprise |
 | **Allowed types** | Images (JPG, PNG, GIF, SVG, WebP), Documents (PDF, DOC, DOCX, TXT), Spreadsheets (XLS, XLSX, CSV), Media (MP4, MP3, WAV, WebM) |
 
 ### Progressive Upload Feedback

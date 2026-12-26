@@ -49,8 +49,8 @@ graph LR
 | Plan | Largest file |
 |------|:------------:|
 | **Free** | 5 MB |
-| **Pro** | 10 MB |
-| **Enterprise** | 10 MB |
+| **Pro** | 25 MB |
+| **Enterprise** | 50 MB |
 
 - **Branding and offering gallery images**: up to **5 MB**
 - **Message attachments**: see [Messaging](/messaging#file-attachments)

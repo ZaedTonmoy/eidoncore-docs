@@ -244,7 +244,7 @@ When building or editing a template you set:
 Each task can have a priority, estimated hours and a checklist. Use **Move up** and **Move down** to reorder.
 
 <Callout kind="info">
-Project templates are available on **Pro** (up to 3 templates) and **Enterprise** (unlimited).
+Project templates are available on **Pro** (up to 10 templates) and **Enterprise** (unlimited).
 </Callout>
 
 > **See also:** [Services](./services/overview#project-templates-and-default-team) for service-level project scaffolding

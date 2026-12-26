@@ -87,7 +87,7 @@ Refresh tokens are single-use and rotate automatically. You can revoke access at
 
 ## Available Modules
 
-The AI Connector provides **20 modules** with over 120 tools. In the settings page, click any module under **Module Reference** to see its tools and example prompts.
+The AI Connector provides **20 modules** with 276 tools. In the settings page, click any module under **Module Reference** to see its tools and example prompts.
 
 <ExpandableGroup>
 <Expandable title="Work Management" default-open="true">
@@ -153,7 +153,7 @@ AI Connector calls count toward a monthly allowance, shown in **Settings › Pla
 |------|-----------------|
 | Pro | 5,000 |
 | Enterprise | 100,000 |
-| Lifetime tier 1 / 2 / 3 / 4 / 5 | 1,000 / 5,000 / 15,000 / 30,000 / 60,000 |
+| Lifetime tier 1 / 2 / 3 / 4 / 5 | 3,000 / 10,000 / 25,000 / 50,000 / 100,000 |
 
 ---
 

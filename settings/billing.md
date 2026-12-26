@@ -25,7 +25,7 @@ The page has these parts:
 | **Danger Zone** | Cancel your subscription |
 
 <Callout kind="info">
-Today's prices: **Free** is $0. **Pro** is $29 a month, or $276 a year ($23 a month) billed annually. **Enterprise** is $79 a month, or $756 a year ($63 a month) billed annually. Prices are set by EidonCore and can change; the [pricing page](https://eidoncore.com/pricing/) and **Settings › Plan & Billing** always show today's prices.
+Today's prices: **Free** is $0. **Pro** is $79 a month, or $799 a year ($67 a month) billed annually. **Enterprise** is $199 a month, or $1,799 a year ($150 a month) billed annually. Prices are set by EidonCore and can change; the [pricing page](https://eidoncore.com/pricing/) and **Settings › Plan & Billing** always show today's prices.
 </Callout>
 
 ---
@@ -37,7 +37,7 @@ Today's prices: **Free** is $0. **Pro** is $29 a month, or $276 a year ($23 a mo
 | **Free** | Freelancers and small studios getting started: projects, tasks, invoices, the CRM, chat and tickets |
 | **Pro** | Growing agencies: everything in Free, plus proposals, the store, automations, Advanced CRM, advanced reports and the AI Connector |
 | **Enterprise** | Agencies that sell under their own brand: everything in Pro, plus white label, custom domains, your own mail server, security policies and "View as" |
-| **Lifetime Tiers 1–5** | Lifetime licences redeemed with a code: Tier 1 has every Pro feature, Tiers 2–5 every Enterprise feature, each with its own limits (see [Lifetime Plans](#lifetime-plans)) |
+| **Lifetime Tiers 1–5** | Lifetime licences redeemed with a code: Tier 1 has every Pro feature, Tiers 2 and 3 most Enterprise features, Tiers 4 and 5 every Enterprise feature, each with its own limits (see [Lifetime Plans](#lifetime-plans)) |
 
 ### Features by Plan
 
@@ -88,7 +88,7 @@ When your plan doesn't include a feature, the button or tab says so where you'd 
 | Limit | Free | Pro | Enterprise |
 |-------|:----:|:---:|:----------:|
 | Team members | 2 | 15 | Unlimited |
-| Client portal users | 10 | 50 | Unlimited |
+| Client portal users | 10 | Unlimited | Unlimited |
 | Client organizations | 3 | 50 | Unlimited |
 | Active projects | 5 | 100 | Unlimited |
 | Task lists per project | 3 | 10 | Unlimited |
@@ -98,12 +98,12 @@ When your plan doesn't include a feature, the button or tab says so where you'd 
 | Recurring invoices | — | 20 | Unlimited |
 | Custom roles | — | 5 | Unlimited |
 | Intake forms | — | 10 | Unlimited |
-| Project templates | — | 3 | Unlimited |
+| Project templates | — | 10 | Unlimited |
 | Open tickets | 100 | 500 | Unlimited |
 | Support mailboxes | — | 1 | Unlimited |
 | Custom domains | — | — | 3 |
 | Storage | 500 MB | 10 GB | 100 GB |
-| Largest file | 5 MB | 10 MB | 10 MB |
+| Largest file | 5 MB | 25 MB | 50 MB |
 | Chat history kept | 30 days | 90 days | Unlimited |
 | Captured email kept | 90 days | 365 days | Unlimited |
 
@@ -154,7 +154,12 @@ Clients who use AI in your client portal have their own share: at most **20% of 
 
 ## Lifetime Plans
 
-A lifetime licence (for example from AppSumo) moves your workspace to a **lifetime tier**: no renewals and nothing to pay. Tier 1 includes every Pro feature and Tiers 2–5 every Enterprise feature; features added to those plans later reach the tiers too.
+A lifetime licence (for example from AppSumo) moves your workspace to a **lifetime tier**: no renewals and nothing to pay. What each tier includes:
+
+- **Tier 1**: every Pro feature. Features added to Pro later reach it too
+- **Tier 2**: every Enterprise feature except custom domains, full branding, white label and your own mail server (SMTP)
+- **Tier 3**: every Enterprise feature except full branding, white label and your own mail server (SMTP)
+- **Tiers 4 and 5**: every Enterprise feature. Features added to Enterprise later reach them too
 
 ### Redeeming a Licence Code
 
@@ -178,23 +183,25 @@ Your licence then appears under **Your plan** (for example *AppSumo licence, tie
 
 | Limit | Tier 1 | Tier 2 | Tier 3 | Tier 4 | Tier 5 |
 |-------|:------:|:------:|:------:|:------:|:------:|
-| Team members | 2 | 5 | 12 | 30 | 60 |
-| Client portal users | 100 | 500 | 2,000 | 5,000 | 10,000 |
-| Storage | 10 GB | 25 GB | 50 GB | 100 GB | 200 GB |
+| Team members | 5 | 15 | 50 | 150 | Unlimited |
+| Client portal users | 100 | 500 | 2,000 | 5,000 | Unlimited |
+| Storage | 10 GB | 20 GB | 40 GB | 70 GB | 100 GB |
+| Largest file | 10 MB | 25 MB | 25 MB | 50 MB | 50 MB |
 | Automations | 20 | 50 | 100 | 250 | 500 |
-| Recurring invoices | 20 | 100 | 250 | 500 | 1,000 |
+| Recurring invoices | 50 | 100 | 250 | 500 | Unlimited |
 | Support mailboxes | 1 | 1 | 3 | 5 | 10 |
-| Custom domains | — | 1 | 2 | 3 | 5 |
+| Custom domains | — | — | 1 | 1 | 1 |
 | AI tokens / month | 2 million | 5 million | 10 million | 20 million | 40 million |
 | AI runs / month | 100 | 250 | 500 | 1,000 | 2,000 |
-| Email AI runs / month | 50 | 200 | 500 | 1,000 | 2,000 |
-| Emails sent / month | 500 | 2,000 | 5,000 | 10,000 | 20,000 |
-| Emails received / month | 500 | 2,000 | 5,000 | 10,000 | 20,000 |
-| Automation runs / month | 500 | 2,500 | 10,000 | 25,000 | 50,000 |
-| AI Connector calls / month | 1,000 | 5,000 | 15,000 | 30,000 | 60,000 |
+| Email AI runs / month | 100 | 250 | 500 | 1,000 | 2,000 |
+| Emails sent / month | 1,000 | 2,000 | 5,000 | 10,000 | 20,000 |
+| Emails received / month | 1,000 | 2,000 | 5,000 | 10,000 | 20,000 |
+| Automation runs / month | 2,000 | 5,000 | 15,000 | 30,000 | 60,000 |
+| AI Connector calls / month | 3,000 | 10,000 | 25,000 | 50,000 | 100,000 |
+| PDF renders / month | 500 | 1,250 | 2,500 | 5,000 | 10,000 |
 | Captured email kept | 365 days | 730 days | 730 days | 1,095 days | 1,095 days |
 
-Every tier has unlimited client organizations, active projects, open tickets and chat history, a 10 MB largest file, and 50,000 PDF renders, 50,000 virus scans and 900,000 chat messages a month. Tier 1 allows 30 services, 100 digital products, 5 custom roles, 10 intake forms, 10 project templates and 10 task lists per project; Tiers 2–5 have no limit on these.
+Every tier has unlimited client organizations, active projects, open tickets and chat history, and 50,000 virus scans and 900,000 chat messages a month. Tier 1 allows 30 services, 100 digital products, 5 custom roles, 10 intake forms, 10 project templates and 10 task lists per project; Tiers 2–5 have no limit on these.
 
 ---
 

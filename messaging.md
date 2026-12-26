@@ -306,7 +306,7 @@ A chat bubble in the bottom-right corner of every page (except Messages) gives q
 | Resource | Free | Pro | Enterprise |
 |----------|------|-----|------------|
 | Chat messages per month | 900,000 | Unlimited | Unlimited |
-| Largest file | 5 MB | 10 MB | 10 MB |
+| Largest file | 5 MB | 25 MB | 50 MB |
 | Deleted messages kept for | 30 days | 90 days | Unlimited |
 | Response target | — | ✓ | ✓ |
 | Chat by email | — | ✓ | ✓ |

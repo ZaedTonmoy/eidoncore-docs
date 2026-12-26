@@ -40,7 +40,7 @@ The Team page shows **[used] of [limit] seats**, with pending invitations includ
 | Plan | Team seats | Client portal users |
 |------|:----------:|:-------------------:|
 | Free | 2 | 10 |
-| Pro | 15 | 50 |
+| Pro | 15 | Unlimited |
 | Enterprise | Unlimited | Unlimited |
 
 Seats count by role: agency roles take team seats, and client portal roles take portal seats, never team seats. If someone's role changes, their seat moves with it.
