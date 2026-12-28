@@ -195,6 +195,8 @@ Automations can also create tickets (see [Automations](../automations)).
 
 **Tickets › Triage** collects new asks from clients in one inbox: tickets, work requests, support emails, task requests from the portal and quote requests. It's available to people who can manage tickets.
 
+<Image src="https://eidoncore.com/images/docs/tickets-triage.webp" alt="The Triage tab with four requests on the left and one open on the right, with a suggested priority, a question for the client and the button to accept the checked suggestion." width="1600" height="1258" />
+
 Filter the inbox by where requests came from, and sort it by newest, oldest or **Reply due first**. For each request, Triage suggests the **organization**, **project**, **list**, **assignee** and **priority**, flags possible **duplicates** and missing information, and shows the evidence for each suggestion. Suggestions come from your own rules first; click **Suggest for new requests** to have AI read requests too. Support emails always stay rule-based.
 
 From Triage you can:

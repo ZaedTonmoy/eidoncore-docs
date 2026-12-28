@@ -123,6 +123,8 @@ Click a file to open its details:
 - **Activity** — uploader, download count, last accessed and size
 - **Actions** — Download, Pin or Unpin, Delete
 
+<Image src="https://eidoncore.com/images/docs/files-details.webp" alt="The Files page in Detail view with the details panel open for a menu page design, showing its preview, type, size, project and uploader." width="1600" height="900" />
+
 ### Filters & Search
 
 | Filter | Options |

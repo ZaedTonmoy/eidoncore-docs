@@ -100,6 +100,8 @@ The builder has **27 field types** in five groups.
 
 ## Field Settings
 
+<Image src="https://eidoncore.com/images/docs/intake-form-conditional.webp" alt="The form builder on page two of a form, with the settings of a short text field that only shows when the answer to another question is Yes." width="1600" height="1000" />
+
 | Setting | Description |
 |---------|-------------|
 | **Label** | The question shown to the client |

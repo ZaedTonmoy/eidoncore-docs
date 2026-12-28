@@ -17,6 +17,8 @@ Go to **Projects** in the sidebar and click **Project** (or press **N**; **Ctrl/
 | **Blank** | Just a name and a client |
 | **Plan with AI** | AI drafts milestones and tasks from **a brief** (at least 40 characters), **an accepted proposal** or **the contract's onboarding answers**. You tick what to keep on the **Review plan** step before anything is created |
 
+<Image src="https://eidoncore.com/images/docs/project-new-from-template.webp" alt="The first step of the New project dialog with From a template chosen, the Small website template marked Default, and a preview of its four milestones." width="1600" height="900" caption="The preview shows what the template adds" />
+
 ### Project Details
 
 Step 2 asks for:
@@ -51,6 +53,8 @@ The **New project** dialog has no field for the scope. Once the project is open,
 
 The **Projects** page shows every project with its health and what is waiting on the client.
 
+<Image src="https://eidoncore.com/images/docs/projects-list.webp" alt="The Projects page with the active delivery overview, the Delivery brief, and a table of projects with status, health, progress and next milestone." width="1600" height="1233" />
+
 - **Delivery overview**: active projects by status, how many need attention or wait on a client, how many were delivered in the last 30 days, and the allocated budget (only for people who can see money)
 - **Delivery brief**: the few things to look at first. Click **Show** on a line to list those projects, or ask AI a quick question such as **What's blocked this week?**
 - **Presets**: **All**, **Active**, **Needs attention**, **Waiting on client**, **Delivered** and **Archived**
@@ -65,6 +69,8 @@ The **Projects** page shows every project with its health and what is waiting on
 
 The **Timeline** view puts every active project on one calendar. Bars run from start to due date, show the share of work done, and mark milestones as done, planned or late.
 
+<Image src="https://eidoncore.com/images/docs/projects-timeline.webp" alt="The projects timeline grouped by health and zoomed to months, with done, planned and late milestones and a line for today." width="1600" height="900" caption="A red diamond is a late milestone" />
+
 - Group by **Health**, **Organization** or **Lead**
 - Zoom between **Weeks**, **Months** and **Quarters**, and jump back with **Today**
 - Drag a bar's end to change a project's due date, or use **Set due dates…** to date the projects that have none
@@ -75,6 +81,8 @@ The **Timeline** view puts every active project on one calendar. Bars run from s
 ## The Project Workspace
 
 Opening a project shows its header and tabs.
+
+<Image src="https://eidoncore.com/images/docs/project-overview.webp" alt="The Overview tab of a website project with the brief, the latest update, a roadmap whose current milestone waits for approval, and the project facts on the right." width="1600" height="1144" />
 
 **The header** shows the status, health, priority, lead, dates and where the project came from (a contract, proposal or offering). It also holds:
 
@@ -114,6 +122,8 @@ Opening a project shows its header and tabs.
 
 The **Work** tab holds every task in the project.
 
+<Image src="https://eidoncore.com/images/docs/project-work-list.webp" alt="The Work tab in List view with the list tree open on the left and the tasks grouped by milestone." width="1600" height="640" />
+
 - **Lists and sections**: organize tasks into lists, and group lists into sections. Click **Lists** to open the list tree, then use a list's menu to rename it, give it a colour or icon, reorder it or move it to a section. The number of lists per project depends on your plan (Free 3, Pro 10, Enterprise unlimited)
 - **Views**: **List**, **Board**, **Calendar** and **Timeline**. See [Tasks](./tasks/overview) for how each view works
 - **Filters and grouping**: filter by assignee, status, priority, milestone, due date, label and visibility, or click **My tasks**. Group by status, list, milestone or assignee. The **Status** filter starts on **Open**, so finished tasks stay hidden until you click **Show done**
@@ -141,6 +151,8 @@ Milestones appear on the **Roadmap** on the Overview tab and the client's projec
 ## Status Updates and Health
 
 A project's health is **declared by people in status updates**. Click **Post update**, choose **On track**, **At risk** or **Off track**, and say what happened, what's next and what's blocked.
+
+<Image src="https://eidoncore.com/images/docs/project-update-composer.webp" alt="The update composer with On track chosen, a team version, a client version, and Share with client ticked." width="1600" height="900" caption="The team version stays internal, the client reads the other one" />
 
 - **Who can post**: people who can edit projects (by default the Agency Owner, Admins and Project Managers). Everyone else on the project can read the updates and comment
 - **Snapshot**: each update includes an automatic snapshot (tasks done, overdue, milestone progress, approvals waiting, and hours logged for the team only)
@@ -183,6 +195,8 @@ The **Files** tab holds the project's files, docs and requests. Filter by **All*
 ### Writing Docs
 
 Write briefs, meeting notes, plans and specifications inside the project.
+
+<Image src="https://eidoncore.com/images/docs/project-doc-writer.webp" alt="A project brief open in the doc writer with headings and a list, the Shared chip, and the Download menu with PDF and Word." width="1600" height="900" />
 
 <Steps>
 <Step title="Start a doc" icon="file-plus">

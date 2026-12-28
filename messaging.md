@@ -71,6 +71,8 @@ The header of each conversation has:
 - **Search in this conversation**
 - **Conversation details** — the details panel (see [Conversation details](#conversation-details))
 
+<Image src="https://eidoncore.com/images/docs/messages-conversation.webp" alt="A client conversation with a Waiting 2 hr chip in the header, the filter All, Client-visible and Internal, and an internal note from a colleague." width="1600" height="900" caption="Internal notes are orange, and the client never sees them" />
+
 In client conversations, your team also sees the segments **All · Client-visible · Internal** to filter what's shown, and a **Waiting [duration]** chip when a client is waiting for a reply. Client contacts never see these segments.
 
 While someone is writing, a typing indicator appears under the messages.
@@ -173,6 +175,8 @@ Use **Ask to acknowledge** on an important message, such as a change of plan or 
 
 **Turn into work…** opens a dialog where you choose what to create: a **Task**, a **Ticket** or a **Next step** for the organization. It reads the message with AI, so it's shown when your plan and your workspace's AI settings include it.
 
+<Image src="https://eidoncore.com/images/docs/messages-turn-into-work.webp" alt="The Turn into work dialog with two requests from one client message, one set to become a task and one a ticket." width="1600" height="1141" caption="Nothing is created until you click Save selected" />
+
 <Steps>
 <Step title="Review the suggestions" icon="list-checks">
 What the message asks for appears under **Requests in the message**. More ideas appear under **Also suggested**.
@@ -216,6 +220,8 @@ Click **Conversation details** in the header to open the details panel. Dependin
 | **Chat members** | Everyone in the conversation |
 | **Notifications** | How much of this conversation notifies you |
 | **Personal notes** | Private notes only you can see |
+
+<Image src="https://eidoncore.com/images/docs/messages-details.webp" alt="The details panel of a client conversation with the client's health, the owner, the buttons Mark handled and Waiting on client, and an open question." width="1600" height="900" />
 
 In project conversations, an **Approvals** bar above the composer shows items waiting for approval. Client approvers get a **Review** button.
 

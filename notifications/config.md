@@ -189,7 +189,11 @@ The **Sent** tab lists every email the workspace sent in the last 90 days: who i
 | **Marked as spam** | The person reported it as spam |
 | **Turned off** | It wasn't sent, because someone turned off this kind of email |
 
+<Image src="https://eidoncore.com/images/docs/email-log.webp" alt="The Sent tab of the Email log with eight emails, their recipients and clients, and the statuses Delivered, Turned off and Bounced." width="1600" height="1114" />
+
 ### Turn Off Emails You Don't Need
+
+<Image src="https://eidoncore.com/images/docs/email-log-turn-off.webp" alt="The Turn off emails dialog with the client Bluewater Dental, ticket emails and the client's people chosen." width="1600" height="900" />
 
 <Steps>
 <Step title="Click Turn off emails" icon="mail-x">

@@ -37,6 +37,8 @@ You can name one contact as the approver or primary contact. That person can ans
 
 **Home** opens with your announcements, if you have any. Below them it greets the client and shows how many things need them, projects in progress and the next delivery, with the buttons **Message your team** and **Request support**. If you wrote a welcome message, it shows here as a note from the account manager until the client dismisses it.
 
+<Image src="https://eidoncore.com/images/docs/portal-home.webp" alt="The Home page of the client portal with an announcement, a greeting, three items under Needs you, two projects, and the team, services and billing in the side column." width="1600" height="1311" caption="What a client sees first after signing in" />
+
 | Section | What It Shows |
 |---------|--------------|
 | **Needs you** | Approvals, file requests, onboarding forms, overdue tasks, invoices, top-up requests, failed renewals, agreements ending, proposals, tickets and quotes waiting on them, new reports, and conversations waiting on the client |

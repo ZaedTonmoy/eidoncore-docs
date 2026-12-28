@@ -122,6 +122,8 @@ Without a command, the email goes to your [Capture inbox](#the-capture-inbox). E
 
 Open **Capture inbox** under **Tools** in the sidebar to sort captured emails. Only you can see emails in your Capture inbox. Search it from the box at the top.
 
+<Image src="https://eidoncore.com/images/docs/email-capture-inbox.webp" alt="The Capture inbox with two emails, one of them open, and the buttons Create Task, Create Ticket, More and Dismiss." width="1600" height="900" />
+
 <Steps>
   <Step title="Pick an email" icon="inbox" titleType="p">
     The **To do** tab lists new emails. **Added** and **Dismissed** keep the ones you've handled.
@@ -135,6 +137,8 @@ Open **Capture inbox** under **Tools** in the sidebar to sort captured emails. O
     Choose what to create — such as a task, ticket or CRM note — or add the email to a record you already have. Check **What gets saved**, then click **Create [item]**. Or click **Dismiss** for emails you don't need.
   </Step>
 </Steps>
+
+<Image src="https://eidoncore.com/images/docs/email-capture-review.webp" alt="The form that turns an email into a task, with the project chosen, the privacy options and the What gets saved preview open." width="1600" height="1067" />
 
 On a computer, use the up and down arrows to move, **Enter** to create and **E** to dismiss.
 

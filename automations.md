@@ -72,6 +72,8 @@ Open **Templates** and click **Use template**. It opens as a paused draft: choos
 
 Click **Create workflow** to open the **Workflow studio**, or **Build with AI** to describe what should happen and get an editable draft.
 
+<Image src="https://eidoncore.com/images/docs/automation-builder.webp" alt="The Workflow studio with a workflow for new bug reports: a trigger, a condition, an if/else step that is selected, and three actions." width="1600" height="1147" caption="Select a step to change it on the right" />
+
 <Steps>
 <Step title="Name it" icon="tag">
 Give the workflow a name and, optionally, a description

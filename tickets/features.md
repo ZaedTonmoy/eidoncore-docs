@@ -11,6 +11,8 @@ Beyond core ticket handling, the ticketing system offers powerful features for a
 
 Service Level Agreements define your first-response and resolution commitments per priority level. Set targets and business hours with **SLA** on the **Tickets** page (see [Ticket Basics](./overview#priority-levels)). It needs the **Manage SLA** permission, which Owners, Admins and Project Managers have by default.
 
+<Image src="https://eidoncore.com/images/docs/tickets-sla-targets.webp" alt="The SLA Targets panel with first response, resolution and escalation times for low, medium, high and urgent tickets." width="1600" height="1018" />
+
 ### How SLA time is counted
 
 <Callout kind="alert">

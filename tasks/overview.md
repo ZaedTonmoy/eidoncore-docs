@@ -93,6 +93,8 @@ You can also add a task from a status column on the board, or let AI plan severa
 
 Click any task to open it in a side panel, where you can edit its details and see its checklist, subtasks, attachments, dependencies, linked emails and comments. The **Activity** tab holds the time entries and the activity log.
 
+<Image src="https://eidoncore.com/images/docs/task-panel.webp" alt="A task open in its side panel with details, a description, a half finished checklist, two subtasks, and two comments, one of them marked Internal." width="1600" height="1256" caption="Clients never see a comment marked Internal" />
+
 - Click the title or description to edit it. The description saves when you click away
 - **Mark complete** finishes the task; click it again to reopen it
 - The top of the panel has **Share**, **Ask AI**, **Copy link** and **Full screen**

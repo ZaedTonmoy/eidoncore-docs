@@ -42,6 +42,8 @@ Buttons at the top let the client **Report an issue** or **Message the team** ab
 
 When you ask for approval of a file, a document or a milestone, it appears under **Needs you** on Home and on the project page.
 
+<Image src="https://eidoncore.com/images/docs/portal-approval-review.webp" alt="A client reviews a menu page design in the portal and can choose Approve or Request changes." width="1600" height="900" />
+
 <Steps>
 <Step title="Open the review" icon="eye">
 The client clicks **Review**. They see the item, your note, and any earlier rounds. Files can be downloaded or opened full size
@@ -112,6 +114,8 @@ Organization Owners and Admins have a **Billing** page. Members don't see it.
 - Onboarding questions still to answer, with **Answer now**
 - **Write a review** of a service while it's active. You approve it before it's published
 - **Change plan**: upgrade, downgrade, switch billing period, pause, or cancel at the end of the period. Changes take effect at the next renewal, and you may need to approve them
+
+<Image src="https://eidoncore.com/images/docs/portal-offering.webp" alt="A service page in the client portal with 23.5 of 40 hours left, a waiting queue of two requests, and the plan with its price and renewal date." width="1600" height="1156" caption="Clients can move a waiting request up or down" />
 
 Prices show only to people with billing access.
 
