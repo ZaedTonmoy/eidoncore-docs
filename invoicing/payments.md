@@ -57,6 +57,8 @@ Every sent invoice has a secure pay link that clients open without logging in. T
 - **Request a payment plan**, when you allow it
 - See their payments and receipts once paid
 
+<Image src="https://eidoncore.com/images/docs/invoice-pay-page.webp" alt="The pay page a client sees without signing in, with the invoice on the left, and the amount due, bank transfer details and the I've already paid button on the right." width="1600" height="900" />
+
 Anyone with the link can pay. Clients' Organization Owners and Admins can also pay from **Billing** in their portal. There they can use **Ask about this invoice**, where AI answers questions about that invoice from the invoice itself. You can turn it off under **Settings › Invoices › Delivery & email**, in **AI voice for client emails**.
 
 | Link State | When |
@@ -105,6 +107,8 @@ When a client taps **I've already paid**, they add the method, date, transaction
 ### Turn On Automatic Reminders
 
 Automatic reminders are **off until someone turns them on**.
+
+<Image src="https://eidoncore.com/images/docs/invoice-reminders-preview.webp" alt="The preview of reminders for the next 7 days with the email for an overdue invoice open, and the Turn on reminders button below it." width="1600" height="900" caption="Nothing is sent until you turn reminders on" />
 
 <Steps>
 <Step title="Preview" icon="eye">

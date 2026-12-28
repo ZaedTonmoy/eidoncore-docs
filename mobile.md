@@ -57,6 +57,8 @@ graph TD
     - The main pages are in a bar at the bottom of the screen, and the **AI Copilot** opens as a sheet from the bottom
     - Clients can also choose **Install this app** and **Turn on notifications** in their account menu
 
+    <Image src="https://eidoncore.com/images/docs/mobile-web-app.webp" alt="The Projects page on a phone, with the bar for Dashboard, Projects, Messages, Tickets and Reports at the bottom." width="360" height="738" />
+
     See [Integrations & Extras](./notifications/integrations#installable-app).
   </Tab>
 </Tabs>

@@ -7,6 +7,8 @@ description: "Choose invoice designs and design rules, follow each invoice's act
 
 Invoices, credit notes, receipts and statements are designed under **Settings › Invoices › Designs**. Every design combines a **layout** (what the document is) with a **style** (your look).
 
+<Image src="https://eidoncore.com/images/docs/invoice-design-gallery.webp" alt="The Designs tab in invoice settings with six layouts, Signal selected, and a live preview of an invoice on the right." width="1600" height="900" />
+
 | Layout | Used For |
 |--------|---------|
 | **Signal** | Most project invoices |
@@ -91,6 +93,8 @@ On the classic invoice screens, the Invoices page also has an **Analytics** tab 
 
 **Billing** in the sidebar is your agency's financial command center: what was paid, what is owed, what renews next and who cancelled what. Invoices are where you create and send documents; the Billing Hub brings them together with subscriptions, retainers and purchases.
 
+<Image src="https://eidoncore.com/images/docs/billing-hub-overview.webp" alt="The Billing overview with money collected in the last 30 days, outstanding and overdue amounts, monthly recurring revenue and expected income." width="1600" height="900" />
+
 ### Agency Views
 
 Available to the Owner, Admins and Accountants. Project Managers and Agency Members don't see **Billing** in the sidebar. The views are grouped as Overview, **Collect**, **Recurring** and **Ledger**:
@@ -105,6 +109,8 @@ Available to the Owner, Admins and Accountants. Project Managers and Agency Memb
 | **Cancellations** | What ended, for which client, when, why and who started it, with the recurring revenue it cost |
 | **Activity** | One timeline of payments, renewals, purchases, refunds, credits and subscription changes. Narrow it to Money in, Refunds & credits, Failures, Subscriptions or Invoices, and export up to 2,000 rows as CSV |
 | **Refunds & credits** | Refunds recorded, credit notes issued, unapplied client credit and write-offs |
+
+<Image src="https://eidoncore.com/images/docs/billing-hub-cash-flow.webp" alt="The lower part of the Billing overview with a cash flow chart by month and the receivables aging list." width="1600" height="900" caption="Select an age to see its invoices" />
 
 Choose a period (this month, last 30 or 90 days, last 12 months, year to date and more) and filter by client. A client's **statement** opens from the hub, where you can download it or send it with a Pay all link. Very long lists say when they show only part of your data.
 

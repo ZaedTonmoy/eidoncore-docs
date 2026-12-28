@@ -15,6 +15,8 @@ This page describes the current invoice screens, which every workspace starts on
 
 **Invoices** in the sidebar opens a work list built around what needs doing next.
 
+<Image src="https://eidoncore.com/images/docs/invoices-work-list.webp" alt="The Invoices page with the outstanding total split by age, and the Outstanding tab listing invoices that are overdue, partially paid, viewed or sent." width="1600" height="900" caption="The colored bar shows how late the money is" />
+
 The overview strip at the top shows what is **Outstanding** (split by due date: not yet due, due within 7 days, and 1–30 / 31–60 / 61–90 / 90+ days overdue), **Drafts to send**, **Due this week**, **Paid last 30 days** and the estimated value of **unbilled** work. Amounts are never added across currencies — switch the currency shown instead. Team members without financial access see counts of their own invoices instead of amounts: **My drafts**, **Sent by me** and **Awaiting payment**.
 
 | Tab | What It Shows |
@@ -85,6 +87,8 @@ Click **New invoice** for a blank one, or open its menu:
 - **From accepted proposal** — pick an accepted proposal to open it, then create the invoice from there
 - **Duplicate last for client…** — copy a client's most recent invoice into a new draft
 - **Import from another tool** — see [Import from Another Tool](#import-from-another-tool)
+
+<Image src="https://eidoncore.com/images/docs/invoice-new-editor.webp" alt="The invoice editor with a client chosen, a section heading with three lines below it, the client and design panel on the right, and a green Ready to send label at the top." width="1600" height="900" />
 
 The editor shows the invoice as the client will see it, with an inspector beside it (Client, Design, Payment, Repeat, Attachments, Internal, Activity).
 
@@ -164,6 +168,8 @@ The bar at the top of the editor shows whether the draft is saved, the amount du
 ## Review & Send
 
 **Review & send** opens a drawer that checks the invoice before it goes out — a recipient, a due date after the issue date, a price on every line, a way to pay, the client's usual currency and tax, a PO where the client needs one, no internal words in the message, possible duplicates and more. You can send anyway when a check doesn't apply.
+
+<Image src="https://eidoncore.com/images/docs/invoice-review-send.webp" alt="The Review and send drawer with 11 checks passed, the recipient, design and subject on the right, and the desktop email preview on the left." width="1600" height="900" caption="You see the exact email before you send it" />
 
 | Section | What You Set |
 |---------|-------------|

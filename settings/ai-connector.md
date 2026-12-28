@@ -30,6 +30,8 @@ The AI Connector works with MCP clients that support remote servers and OAuth si
 
 Go to **Settings › Integrations › AI Connector**.
 
+<Image src="https://eidoncore.com/images/docs/ai-connector-connection-details.webp" alt="The Connection Details card with the MCP Server URL and a Copy button, above the list of compatible AI tools." width="1600" height="900" />
+
 <Steps>
 <Step title="Enable the connector" icon="toggle-right">
 Next to **Enable AI Connector**, click **Enable**. It is off until an owner or admin turns it on.
@@ -100,6 +102,8 @@ The AI Connector uses **OAuth 2.1 with PKCE**. When connecting:
 3. You click **Authorize**, or **Cancel** to stop.
 4. The AI tool receives secure, time-limited tokens.
 
+<Image src="https://eidoncore.com/images/docs/ai-connector-consent.webp" alt="The permission page for a project manager, where Tasks, Projects and Proposals can be read and changed, and Invoices and Clients are marked Restricted." width="1440" height="1620" />
+
 Refresh tokens are single-use and rotate automatically. You can end access at any time (see [Disconnecting](#disconnecting)).
 
 If the page says the request has expired, start again from your AI tool. If your AI tool can no longer sign in, remove the connector there and add it again.
@@ -126,6 +130,8 @@ You'll find more examples for each module under **Module Reference** on the AI C
 ## Available Modules
 
 The AI Connector has **21 modules**, with 278 tools on Enterprise. On the settings page, click any module under **Module Reference** to see its tools and example prompts, and which tools your plan includes.
+
+<Image src="https://eidoncore.com/images/docs/ai-connector-modules.webp" alt="The Module Reference with the Clients module open in a drawer that lists its read and write tools." width="1600" height="900" />
 
 <ExpandableGroup>
 <Expandable title="Work Management" default-open="true">
@@ -209,6 +215,8 @@ Calls made by your clients' own AI assistants count toward the same allowance.
 ## AI Approvals
 
 Before the AI Connector deletes something or sends anything to a client, **you** approve it in EidonCore. The AI tool can't approve on your behalf.
+
+<Image src="https://eidoncore.com/images/docs/ai-connector-approval.webp" alt="A request from Claude to send invoice LL-1044 for $890.00 waits for approval, with its line items and the buttons Deny and Approve." width="1600" height="900" />
 
 <Steps>
 <Step title="The AI asks" icon="bot">
@@ -294,6 +302,8 @@ Use AI instructions to set naming conventions, tone and preferred workflows. For
 ## Clients and the AI Connector
 
 Your clients can connect their own AI assistant to the portal too. They can when your plan includes the AI Connector, the connector is enabled, and **Client portal AI** is on in **Settings › Agency › Security**.
+
+<Image src="https://eidoncore.com/images/docs/ai-connector-client.webp" alt="The AI Connector page in the client portal with the MCP Server URL and, under Your connections, Claude with a Disconnect button." width="1600" height="900" />
 
 A client finds the MCP Server URL in the portal under **Settings › Integrations › AI Connector** and connects the same way. Their assistant sees only what they see in the portal. It can help them with their projects, tasks, requests, messages, files, proposals, services and, depending on their role, invoices.
 

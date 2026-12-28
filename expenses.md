@@ -60,6 +60,8 @@ There are four ways to bill expenses:
 - **From the invoice editor**: open **Add from…** and choose **Expenses** (see [Invoice Basics](./invoicing/overview#add-from-your-work))
 - **With time**: **Bill time** on a project can include billable expenses alongside the time (see [Projects](./projects#bill-time))
 
+<Image src="https://eidoncore.com/images/docs/expenses-select-to-invoice.webp" alt="The Expenses page as an accountant, with three unbilled expenses of one client ticked and the Create Invoice from Selected button above the list." width="1600" height="900" />
+
 Each creates a **draft invoice** for you to review before sending. Billing expenses onto an invoice needs permission to both view and create invoices.
 
 <Callout kind="info">

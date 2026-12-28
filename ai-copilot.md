@@ -23,6 +23,8 @@ The **AI Copilot** knows your workspace: your clients, projects, tasks, invoices
 
 ## Opening the Copilot
 
+<Image src="https://eidoncore.com/images/docs/copilot-answer-sources.webp" alt="The AI Copilot open next to a project, with a question about the next milestone, a short answer, and the list Sources checked." width="1600" height="900" caption="Open Sources checked to see where the Copilot looked." />
+
 - Press **`⌘J`** (`Ctrl+J` on Windows and Linux), or click **AI Copilot** in the header.
 - Click **Ask AI** on a task, invoice, proposal, organization, project list or offering. A short menu of ready-made questions opens; pick one to send it straight away, or choose **Ask anything…**.
 - In the command palette (`⌘K`), choose **Ask AI Copilot**, or type a question and pick **Ask AI: "…"**.
@@ -40,6 +42,8 @@ When you open the Copilot, you'll see:
 - **Draft with AI** tools (see below).
 - **Recent** conversations. Click **View all** to open **History**.
 - **AI use this month** (your team only): how many AI runs you've used, how much of the monthly token allowance is used, and when it starts again.
+
+<Image src="https://eidoncore.com/images/docs/copilot-home.webp" alt="The expanded Copilot with three suggested questions, five Draft with AI tools, and the number of AI runs this month." width="1600" height="900" />
 
 <Callout kind="info">
 Answers use only records your role can access, and cite their sources. Clients only get answers about their own organization.
@@ -97,6 +101,8 @@ AI never sets your prices. A line named like one of your offerings gets its pric
 ## Confirmed Actions
 
 The Copilot can do real work for you. Every change is shown on an action card first. Click **Review** to check the details, then **Confirm**. Your permissions are checked again before anything is saved, and the card then shows **Done** with a link to the record.
+
+<Image src="https://eidoncore.com/images/docs/copilot-task-card.webp" alt="A Create Task card in the Copilot with the title, priority and due date, and the buttons Cancel and Confirm." width="1600" height="900" caption="Nothing is saved until you click Confirm." />
 
 | Area | What the Copilot can do |
 |------|-------------------------|
@@ -208,6 +214,8 @@ Owners and Admins control AI in **Settings › Agency › Security**, on the **A
 | **Client portal AI** | Lets client users use AI in the portal. When it's off, clients see no AI and your team keeps it |
 | **Invoice questions** | Lets Organization Owners and Admins ask AI about an invoice. Works only while Client portal AI is on |
 | **Help improve EidonCore AI** | Lets EidonCore use this workspace's recorded AI conversations to improve its AI. **Off** unless you turn it on, and conversations that used email or Google data are never included |
+
+<Image src="https://eidoncore.com/images/docs/settings-ai-features.webp" alt="The AI features card with Allow AI features, Client portal AI and Invoice questions switched on, and Help improve EidonCore AI switched off." width="1600" height="756" />
 
 <Callout kind="info">
 AI features send only the workspace content a request needs to Google Gemini, OpenAI or Anthropic, under terms that do not let them train on it.

@@ -126,6 +126,8 @@ The view opens with your win rate, proposals awaiting a decision, the value of t
 | **By reason** | The reasons your team chose, and the reason a client gave when declining |
 | **New and returning clients** | Whether you win more from new clients or existing ones |
 
+<Image src="https://eidoncore.com/images/docs/reports-proposals.webp" alt="The Proposals report for 12 months with a win rate of 60 percent based on five closed proposals, the pipeline value and proposals by status." width="1600" height="900" />
+
 **Win rate** is won ÷ (won + declined + expired). Withdrawn proposals are left out, and a rate shows only once at least 5 proposals were answered. Amounts show only to people with financial access.
 
 #### Client Reports
