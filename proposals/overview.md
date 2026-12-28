@@ -88,7 +88,7 @@ Click **Chase today** to see up to 25 proposals that need a push, in order. Fixe
 
 <Image src="https://eidoncore.com/images/docs/proposals-chase-today.webp" alt="The Chase today panel under the proposals table with three proposals, each with the rule that put it there and one button: Extend, Remind, or approve more time." width="1600" height="900" caption="Each row says why it's on the list" />
 
-Each row has one action, such as **Remind**, **Extend…**, **Give more time…**, **Reply** or **Send payment reminder**. **Draft a follow-up** writes a message with AI. You edit it, and nothing goes out until you send it.
+Each row has one action, such as **Remind**, **Extend…**, **Give more time…** (or **Approve** with the date the client asked for), **Reply** or **Send payment reminder**. **Draft a follow-up** writes a message with AI. You edit it, and nothing goes out until you send it.
 
 ---
 
