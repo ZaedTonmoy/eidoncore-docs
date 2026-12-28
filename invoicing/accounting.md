@@ -1,11 +1,15 @@
 ---
 title: "Accounting Sync"
-description: "Send invoices, credit notes, payments, refunds and Stripe fees to QuickBooks Online or Xero automatically."
+description: "Send invoices, credit notes, payments, refunds and Stripe fees to your accounting app automatically."
 ---
 
 Connect **QuickBooks Online** or **Xero** to send your invoicing to your books automatically. The sync is one-way: EidonCore sends invoices, credit notes, payments, refunds and Stripe fees, nothing is pulled back, and nothing in your accounting app is overwritten unless you ask.
 
-Open **Settings › Integrations › Accounting**. One accounting app can be connected at a time — disconnect one before connecting the other. Accounting sync is available on every plan.
+Open **Settings › Integrations › QuickBooks**. One accounting app can be connected at a time — disconnect one before connecting the other. Accounting sync is available on every plan.
+
+<Callout kind="alert">
+**Xero isn't available yet.** Its card says so until the connection is ready. If the **QuickBooks** card says **Not available yet**, that connection is still being set up too. The steps below apply once the **Connect** button appears.
+</Callout>
 
 ---
 
@@ -26,10 +30,10 @@ Open **Settings › Integrations › Accounting**. One accounting app can be con
 Click **Connect QuickBooks** or **Connect Xero** and approve access. If Xero gives access to several organisations, choose the one this workspace sends to. A company or organisation can be connected to one workspace only
 </Step>
 <Step title="Map your accounts" icon="git-branch">
-Choose where each document lands (see below) and click **Save mapping**
+Choose where each document lands (see below) and click **Save mapping**. You need at least a default income account and one deposit account before the sync can start
 </Step>
 <Step title="Start syncing" icon="play">
-Choose a **Start date** and click **Start syncing**. Documents dated on or after it are sent, the first within 15 minutes
+Choose a **Start date** and click **Start syncing**. Documents dated on or after it are sent, the first within 15 minutes. **Stop syncing** pauses it without disconnecting
 </Step>
 </Steps>
 
@@ -75,10 +79,11 @@ The connection card shows how many documents are synced, waiting, mismatched or 
 |--------|---------|
 | **Pending** | Waiting to be sent, or to be tried again |
 | **Synced** | In your accounting app |
+| **Failed** | It couldn't be sent. The details say why |
 | **Mismatch** | The totals differ between EidonCore and your accounting app |
 | **Skipped** | Not sent, with the reason |
 
-The **Sync log** lists every document (invoice, credit note, payment, Stripe fee, refund, customer, item) with its tries and details — click **Retry** to queue it again. The **Mismatches** tab compares the two totals side by side: check your accounting app, then **Send ours again** if EidonCore is right. An invoice's **Related** tab also shows its sync status, with **Retry**.
+The **Sync log** lists every document (invoice, credit note, payment, Stripe fee, refund, customer, item) with its tries and details. Click **Retry** on a failed, skipped or mismatched document to queue it again. The **Mismatches** tab compares the two totals side by side: check your accounting app, then **Send ours again** if EidonCore is right. An invoice's **Related** tab also shows its sync status, with **Retry**.
 
 <Callout kind="info">
 If your accounting app stops accepting the connection, the card shows **Reconnect needed** and documents wait until an owner or Admin reconnects. **Disconnect** stops sending new documents; what is already in your accounting app stays there, and the sync log is kept.

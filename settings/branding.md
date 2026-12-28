@@ -1,11 +1,13 @@
 ---
 title: "Branding & Email"
-description: "Customize your agency branding, configure SMTP email, and set up custom domains."
+description: "Customize your agency branding, design your emails, send from your own mail server, and set up custom domains."
 ---
 
 ## Agency Branding
 
-Customize how your workspace, emails, invoices and client portal look under **Settings › Agency › Branding**. The page has five tabs: **Brand Identity**, **Email**, **Invoices**, **Client Portal** and **White Label**. A live preview (light and dark) shows your changes before you save.
+Customize how your workspace, invoices and client portal look under **Settings › Branding**. The page has four tabs: **Brand Identity**, **Invoices**, **Client Portal** and **White Label**. On **Brand Identity**, a **Preview** card (**Light mode** and **Dark mode**) shows your changes before you save. Click **Save Changes** when you're done.
+
+How your emails look has its own page: see [Email Design](#email-design).
 
 <Callout kind="info">
 Some branding options need a plan that includes **full branding** (Enterprise). Locked cards show a plan badge. If you saved values on a plan that included them and later move to one that doesn't, the saved values are kept (not deleted) and are used again if your plan includes them; a banner lets you clear them. See [Plan & Billing](./billing).
@@ -17,26 +19,16 @@ Some branding options need a plan that includes **full branding** (Enterprise). 
 |---------|----------------|------|
 | **Brand Name** | Shown in emails and on invoices | All plans |
 | **Logo (Light)** / **Logo (Dark)** | Your logo; the dark version is optional and used in dark mode | All plans |
-| **Favicon** | Browser tab icon (32×32 `.ico` or `.png`) | All plans |
+| **Favicon** | Browser tab icon (32×32 `.ico`, `.png` or `.svg`) | All plans |
 | **Primary Color** | Buttons, active elements and accents | All plans |
 | **Secondary Color**, **Success / Warning / Danger Colors** | Supporting elements and status colors | Full branding |
+| **Advanced colors** | Your own colors for text, headings, links, buttons, borders and icons, each with **Reset to default** | Full branding |
 | **Font Family** | System Default, Inter, Poppins, Roboto or Outfit | Full branding |
 | **Border Radius** | Sharp, Medium or Rounded corners on buttons, cards and inputs | Full branding |
-| **Default Language** | Language for new members; each person can change their own in their profile | All plans |
 
-### Email Branding
+If a color you pick would make text hard to read, the page warns you next to it. A color that's too hard to read in light or dark mode isn't used in that mode.
 
-| Setting | What It Affects | Plan |
-|---------|----------------|------|
-| **From Name** | The display name recipients see | All plans |
-| **Header Logo** / **Footer Logo** | Logos in branded emails. Must be PNG or JPG, because most email clients don't show SVG | Full branding |
-| **Email Signature (HTML)** | Signature added to emails | All plans |
-| **Footer Text** | Legal or compliance text in the email footer | All plans |
-| **Social Links** | Social icons in the email footer | All plans |
-
-You can also choose an email design for your branded notifications on this tab. The **From Email** and **Reply-To** address are set on the [Email (SMTP)](#email-smtp-setup) page.
-
-Branded email notifications (your logo, colors and signature) are included from Pro upwards. Emails to clients name your brand when your plan includes branding, and your workspace name otherwise.
+The workspace's **Default Language** is in **Settings › Agency profile**.
 
 ### Invoice Branding
 
@@ -45,16 +37,16 @@ Branded email notifications (your logo, colors and signature) are included from 
 | **Invoice Logo** | Logo on invoices (PNG, JPG or SVG) | Full branding |
 | **Accent Color** | Heading and total color on invoices | Full branding |
 | **Signature Image** | Authorized signature on invoices | Full branding |
-| **Print & Display Options** | Show logo, payment history, bank details and notes; paper size (including US Letter) | All plans |
-| **Bank Details** / **Payment Instructions** | How clients pay you by bank transfer | All plans |
+| **Print & Display Options** | Show logo, payment history, bank details and notes; paper size (A4 or US Letter) | All plans |
+| **Bank Details** / **Payment Instructions** | How clients pay you by bank transfer. Click **Change bank details** to unlock them | All plans |
 | **Invoice Footer Note**, **Registration Number**, **Display Tax ID on Invoices** | Footer and legal details | All plans |
-| **Show "Powered by EidonCore"** | Can be turned off only on plans with white label | White label |
+| **Show the “Powered by” credit** | Can be turned off only on plans with white label | White label |
 
 <Callout kind="alert">
 **Bank Details** and **Payment Instructions** change how clients pay you, so they stay locked until the workspace owner (or a member who manages billing) confirms their password.
 </Callout>
 
-Invoice defaults such as numbering are no longer on this page; they live under **Settings › Invoices**.
+Invoice defaults such as numbering are under **Settings › Invoices**.
 
 > **See also:** [Invoicing](../invoicing/analytics#invoice-branding) for invoice branding details
 
@@ -103,9 +95,45 @@ Your team and clients can install the workspace as an app on their phone or comp
 
 ---
 
+## Email Design
+
+Choose how the emails your workspace sends look under **Settings › Email › Design**:
+
+| Setting | What It Affects | Plan |
+|---------|----------------|------|
+| **From Name** | The name people see in their inbox | All plans |
+| **Header Logo** / **Footer Logo** | Logos in branded emails. Must be PNG or JPG, because most email clients don't show SVG | Full branding |
+| **Email Signature (HTML)** | Signature added to emails | All plans |
+| **Footer Text (Legal / Compliance)** | Legal or compliance text in the email footer | All plans |
+| **Social Links** | Links in the email footer: Twitter, LinkedIn, GitHub, website and Instagram | All plans |
+
+Click **Save Changes**. The **From Email** and **Reply-to Email** addresses are on the **Sending** tab, see [Email (SMTP) Setup](#email-smtp-setup).
+
+Branded email notifications (your logo, colors and signature) are included from Pro upwards. Emails to clients name your brand when your plan includes branding, and your workspace name otherwise.
+
+### See Your Emails Before They Go Out
+
+**Email designs**, further down the same page, shows every kind of email with your saved branding: conversations, hand-offs, decisions, money in, deadlines, daily summaries and more, plus your invoice, receipt, reminder, overdue and credit note emails.
+
+1. Pick an email type.
+2. Switch between **Light** and **Dark**, and between **Desktop** and **Phone**.
+3. Click **Send me a test** to get that email in your own inbox.
+
+The previews use what you last saved, so save your changes first.
+
+---
+
+## Email Log
+
+**Settings › Email › Email log** lists every email your workspace sent in the last 90 days: who it went to, what it was about, and whether it was delivered. You can also turn off the emails you don't need: for one client, one service or one kind of email. Turned-off emails are listed on the **Turned off** tab, where you can turn them back on.
+
+> **See also:** [Emails your workspace sends](../notifications/config#emails-your-workspace-sends) for the steps, and the emails that always go out
+
+---
+
 ## Email (SMTP) Setup
 
-Send email from your own mail server under **Settings › Agency › Email (SMTP)**. A custom sending server is included on Enterprise. Without one, email goes out through the platform's default sending service.
+Send email from your own mail server under **Settings › Email › Sending**. A custom sending server is included on Enterprise. Without one, email goes out through the platform's default sending service.
 
 Choose a provider and the connection details are filled in for you:
 
@@ -120,7 +148,9 @@ Choose a provider and the connection details are filled in for you:
 
 With a named provider, the host, port and encryption are set for you and can't be changed.
 
-Then set the **From Email** and **Reply-to Email**, turn on **Enable**, and save. Use **Test Email › Test saved configuration** to send yourself a test message; it tests what is saved, so save your changes first.
+Then set the **From Email** and **Reply-to Email**, turn on **Enable**, and click **Save Settings**. Use **Test Email › Test saved configuration** to send yourself a test message; it tests what is saved, so save your changes first. The steps **Draft**, **Saved** and **Tested** at the top show how far you are.
+
+If you later change the server, port, username or encryption, enter the password again.
 
 ### Inbound Email Replies
 
@@ -134,7 +164,7 @@ If your plan no longer includes a custom server, the server you saved is kept an
 
 ## Custom Domains
 
-Serve your client portal, store, sign-in page and links from your own domain under **Settings › Agency › Domains**.
+Serve your client portal, store, sign-in page and links from your own domain under **Settings › Domains**.
 
 | Plan | Custom Domains |
 |------|----------------|
@@ -157,6 +187,8 @@ Click **Verify**. The platform checks your DNS records.
 The security certificate is set up automatically. If it is still pending, click **Check again** after a few minutes.
 </Step>
 </Steps>
+
+The page shows how many of your plan's domains are in use. If you've used them all, you can still add a replacement domain and set it up before you remove the old one.
 
 Once verified, your custom domain and your workspace address both keep working. Each address has its own sign-in session (see [Advanced Security](../security/advanced#custom-domain-security)).
 

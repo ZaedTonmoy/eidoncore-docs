@@ -38,21 +38,25 @@ Due dates are judged on your own calendar day, so a task is never shown as overd
 
 ## AI Help on a Task
 
-In the task panel, AI can suggest a breakdown of the work:
+In the task panel's **Subtasks** section, click **AI** to get a suggested breakdown of the work:
 
-- **Break down** proposes subtasks, with optional hour estimates
-- **Acceptance criteria** proposes checklist items that describe when the task is done
+- **Break down** proposes subtasks, with optional hour estimates, and acceptance criteria
+- **Acceptance criteria** proposes only checklist items that describe when the task is done. They start with "Accept:"
 
-Nothing is added until you pick the items you want and click **Add selected**. Estimates are saved only if you accept them.
+Nothing is added until you pick the items you want and click **Add selected**. Estimates are saved only if you tick them.
+
+Client users see an **AI breakdown** button instead, which proposes subtasks. To ask questions about a task, click **Ask AI** at the top of the panel.
 
 ---
 
 ## Subtasks
 
-Break large tasks into smaller **subtasks**. Subtasks are full tasks linked to a parent task:
+Break large tasks into smaller **subtasks**. Type a title in **Add a subtask…** and press **Enter**:
 
-- Each subtask has its own status, assignee, and due date
-- The parent task shows subtask completion progress
+- Click the circle to mark a subtask complete, and again to reopen it
+- Click a subtask's title to read or write its description
+- The parent task shows subtask completion progress, in the panel and on its card
+- Subtasks live inside their parent. They aren't listed on their own on the Tasks page or in a project's **Work** tab
 - When a subtask is marked Done, the parent task's assignee and creator are notified
 
 ---
@@ -61,8 +65,8 @@ Break large tasks into smaller **subtasks**. Subtasks are full tasks linked to a
 
 Add a checklist to any task for a quick to-do list:
 
+- Type an item and press **Enter** to add it. Click an item's text to change it
 - Check off items as they're completed
-- Checklist items support **nesting** — add sub-items under any checklist item for multi-level checklists
 - A **checklist progress bar** shows the completion percentage on every task card
 - When **all items** are checked, the task assignee and creator are notified
 - Great for multi-step processes that don't need full subtasks
@@ -78,7 +82,9 @@ Link related tasks with dependencies to define the order of work:
 | **Blocking** | This task must be completed before the linked task can start |
 | **Blocked By** | This task is waiting on another task |
 
-Dependencies help visualize the flow of work and identify bottlenecks.
+To add one, open the task that has to wait, click **Add dependency** in the panel and search for the task it depends on. It can be in another project. The other task then shows this one under **Blocking**.
+
+A waiting task shows **Blocked by** on its row and card, and its assignee is notified when all its blockers are done. You can't remove a dependency while the waiting task is **In Progress** or **In Review**.
 
 <Callout kind="alert">
 A task cannot be marked as Done if it has unfinished dependencies. Complete the blocking tasks first.
@@ -94,7 +100,7 @@ Attach files to tasks via the **paperclip button** in the rich text editor toolb
 
 <Steps>
 <Step title="Select files" icon="paperclip">
-Click the paperclip button or drag and drop files into the editor
+Click the paperclip button, drag files into the editor, or paste an image
 </Step>
 <Step title="Upload & scan" icon="upload">
 Files are uploaded and automatically scanned for security threats
@@ -109,7 +115,7 @@ Images appear inline; other files appear as downloadable links
 | Limit | Value |
 |-------|-------|
 | **Maximum file size** | Set by your plan: 5 MB per file on Free, 25 MB on Pro and 50 MB on Enterprise |
-| **Allowed types** | Images (JPG, PNG, GIF, SVG, WebP), Documents (PDF, DOC, DOCX, TXT), Spreadsheets (XLS, XLSX, CSV), Media (MP4, MP3, WAV, WebM) |
+| **Allowed types** | Images, documents, spreadsheets, presentations, archives, video and audio. See the [full list](../files#supported-files) |
 
 ### Progressive Upload Feedback
 
@@ -121,6 +127,6 @@ While uploading, a placeholder in the editor shows real-time progress:
 | **Scanning** | "Scanning [filename] for security..." |
 | **Long scan** | "Still scanning [filename]... almost done" |
 
-All uploaded files are accessible in the **Attachments** section of the task panel. Project members can view and download all task attachments.
+The **Attachments** section of the task panel lists every file added to the task's description or comments. It appears once the task has a file. Click an image or file to preview it, or download it. Files in a project's tasks are also listed in the project's **Files** tab.
 
 ---

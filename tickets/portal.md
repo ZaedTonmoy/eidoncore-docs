@@ -23,7 +23,7 @@ They can open the sheet from several places:
 
 <Columns cols="3">
   <Card title="New request" icon="plus" horizontal={false}>
-    In the portal navigation, and as a floating button on portal pages.
+    At the top of the portal navigation, and as a small tab on the right edge of portal pages.
   </Card>
 
   <Card title="Report an issue" icon="alert-circle" horizontal={false}>
@@ -35,17 +35,18 @@ They can open the sheet from several places:
   </Card>
 </Columns>
 
-Clients who prefer email can get their request address from the sheet and send requests from their inbox.
+Clients who prefer email can click **Get your request address** in the sheet and send requests from their inbox (when your plan includes client requests by email).
 
 ### Support request form
 
 | Field | Required | Notes |
 |-------|----------|-------|
 | Subject | ✅ | Short summary of the issue |
-| Description | ✅ | Rich text with file upload support |
+| Description | ❌ | Rich text with file upload support |
 | Type | ✅ | Support, Bug, Feature Request, Question, Change Request, Work Request, Incident, Other |
 | Priority | ✅ | Default: Medium |
-| Project | ❌ | Optional project context |
+
+When the request starts from **Report an issue** on a project page, the ticket is linked to that project.
 
 <Callout kind="tip">
   On Pro plans, ticket types can be linked to [ticket forms](./features#ticket-forms), so clients see type-specific questions like "Steps to reproduce" for bug reports.
@@ -70,7 +71,7 @@ When the workspace has reached its plan's open-ticket limit, a new request can't
 | **Org Member** | All of the organization's tickets | Only tickets they created, reported or watch |
 
 <Callout kind="info">
-  Add an Org Member as a **watcher** on a ticket to let them reply to it and receive its notifications.
+  An Org Member who opens a ticket they aren't part of sees **Watch ticket to participate**. Clicking it lets them reply and sends them the ticket's notifications. You can also add them as a **watcher** yourself.
 </Callout>
 
 ## Replying to tickets
@@ -90,38 +91,42 @@ Clients can reply to tickets from the ticket detail view:
 
 On plans with CSAT ratings (Pro and Enterprise), clients are asked to rate a resolved ticket:
 
-1. Open the resolved ticket in the portal
-2. Click the **star rating** (1–5)
+1. Open the resolved ticket in the portal and go to **Details**
+2. Under **Rate your experience**, click the **star rating** (1–5)
 3. Optionally add a **text comment** with feedback
-4. Submit — the rating is recorded with the rater's identity and timestamp
+4. Click **Submit Rating** — the rating is recorded with the rater's name and the time
 
-CSAT ratings can also be submitted from the resolution notification email link. A ticket can be rated once.
+The email about the resolved ticket links straight to it, and a reminder follows after 48 hours if nobody has rated. A ticket can be rated once.
 
 ## Reopening tickets
 
-If a resolved issue resurfaces, clients can **reopen** the ticket. It moves back to the status new tickets start in and the assigned agent is notified. SLA time used before it was resolved carries forward.
+If a resolved issue resurfaces, clients can click **Reopen** on the ticket, or reply to one of its emails. It moves back to the status new tickets start in and the assigned agent is notified. SLA time used before it was resolved carries forward.
 
 <Callout kind="info">
   If the workspace is at its plan's open-ticket limit, the reopen is kept as a request and the agency is told, instead of reopening the ticket right away.
 </Callout>
 
-## Managing watchers
+## Watchers
 
-Org Owners and Org Admins can add or remove **watchers** (CC) on their organization's tickets. Watchers must be agency staff or contacts of the organization. This is useful for:
+Anyone on your team who can manage tickets can add or remove **watchers** in the ticket's **Details** tab. Watchers must be agency staff or contacts of the ticket's organization. This is useful for:
 
 - Keeping project managers informed on support issues
 - Letting an Org Member follow and reply to a specific ticket
 
+Client contacts can't add other people, but they can watch a ticket themselves.
+
 ## Portal navigation
 
-**Requests** and **New request** appear for all organization roles when the agency has ticketing enabled. The agency can hide portal sections in its portal branding settings.
+**Requests** and **New request** appear for all organization roles when the agency has ticketing enabled. The agency can hide portal sections in **Settings › Branding**, on the client portal tab.
 
 ## Notifications for clients
 
 | Event | Recipients |
 |-------|-----------|
+| Your team opens a ticket for them | Reporter |
 | Agency replies | Reporter + watchers |
-| Ticket resolved | Reporter (with a CSAT prompt on plans with CSAT) |
+| Status or priority changes | Reporter + watchers |
+| Ticket resolved | Reporter + watchers (with a CSAT prompt on plans with CSAT) |
 | Ticket merged | The merged ticket's reporter |
 
 All ticket notification emails use the agency's branded email template, respecting custom colors, logo, and white-label settings.

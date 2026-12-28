@@ -106,7 +106,7 @@ Branding, email, domains, integrations, plan and billing
 Connect external AI tools, with approvals for actions
 </Card>
 <Card title="Security" icon="lock" href="/security/overview">
-Passkeys, two-step verification, session policies, audit logs
+Two-factor authentication, session policies, audit log
 </Card>
 <Card title="Keyboard Shortcuts" icon="command" href="/keyboard-shortcuts">
 Shortcuts and the command palette
@@ -123,9 +123,11 @@ Some modules depend on your plan. In the sidebar, a module your plan doesn't inc
 
 | I want to… | Go to |
 |-------------|-------|
+| Look around a sample workspace before signing up | [Public demo](./getting-started#try-the-demo-first) |
 | Set up my workspace for the first time | [Getting Started](./getting-started) |
 | Work through my setup guide | [Onboarding](./onboarding) |
 | Customize my branding & colors | [Branding](./settings/branding) |
+| See every email my workspace sent, or turn some off | [Emails your workspace sends](./notifications/config#emails-your-workspace-sends) |
 | Create my first project | [Projects](./projects) |
 | Invite my team | [Team](./team) |
 | Add a client and give them portal access | [Organizations](./clients/overview) |

@@ -23,7 +23,7 @@ Your recent security events are listed under **Settings › Account › Security
 | **Workspace security policy changed** | Workspace-wide security settings were updated |
 | **Payment details changed** | Where your clients' payments go was changed |
 
-Your security events are private to you: they aren't shown to someone "viewing as" you. Your full security log is included when you use **Export Data**. Security events are kept for one year.
+Your security events are private to you: they aren't shown to someone "viewing as" you. Your full security log is included when you use **Export Account Data**. Security events are kept for one year.
 
 ---
 

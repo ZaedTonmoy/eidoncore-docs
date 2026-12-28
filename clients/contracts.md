@@ -1,11 +1,11 @@
 ---
 title: "Contracts & Services"
-description: "Track agreement dates and renewals, manage a client's contracts and purchases, bill tracked time, and post client announcements."
+description: "Track agreement dates and renewals, manage a client's contracts and purchases, send client reports, bill tracked time, and post client announcements."
 ---
 
 ## Agreement Dates and Renewals
 
-Each organization's facts panel has an **Agreement** group:
+Each organization's facts panel has an **Agreement dates** group:
 
 | Field | Description |
 |-------|-------------|
@@ -20,7 +20,7 @@ When the end date falls within the notice period, the organization shows it unde
 
 ## Contracts
 
-Open **Delivery › Contracts** on an organization to see the services it has with you. Switch between **Current**, **Ended** and **All**, and use **Assign offering** to give the client a service.
+Open **Delivery › Contracts** on an organization to see the services it has with you. Switch between **Current**, **Ended** and **All**. Use **Assign offering** to give the client a service: choose the offering, decide whether to create a project for it, and add internal notes if you like.
 
 Click a contract to open its panel:
 
@@ -39,13 +39,45 @@ From **Manage** you can:
 
 Agency owners and people who can edit offerings manage contracts.
 
+### Moving a client to another plan
+
+To change a client's plan, billing period or renewal, open the offering and go to its **Customers** tab. There you approve changes the client asked for, or schedule one yourself. Changes start at the next renewal. See [Plan Changes](../services/families#plan-changes).
+
 > **See also:** [Services](../services/overview) for your service catalog · [Invoicing](../invoicing/overview) for billing clients
 
 ---
 
 ## Products & Services
 
-**Commercial › Products & services** lists what the client has bought, with each purchase's status and the files and licence keys handed over. You need permission to view services; changing a purchase needs permission to edit offerings.
+**Commercial › Products & services** lists what the client has bought or been given, with its status, renewal date and price. Click a purchase to hand things over:
+
+- **Files for this client**: click **Upload file** to add a file only this client can download
+- **Licence keys**: paste one key per line and click **Add keys**. Keys are stored encrypted, and the client sees them on their service page. **Revoke** hides a key again
+
+The client can open the files and keys while the purchase gives them access. You need permission to view offerings, and permission to edit them to add files or keys.
+
+---
+
+## Client Reports
+
+**Delivery › Reports** makes a progress report for one client.
+
+<Steps>
+<Step title="Choose the period" icon="calendar">
+Pick **Monthly**, **Quarterly** or **Yearly**, then the month, quarter or year.
+</Step>
+<Step title="Generate" icon="file-plus">
+Click **Generate Report**. It's saved as a draft only your team can see.
+</Step>
+<Step title="Check it" icon="eye">
+Turn on **Client preview** to read it as your client will. Not right? Delete the draft and make a new one.
+</Step>
+<Step title="Send" icon="send">
+Click **Send to Client**. They get an email and find the report in their portal, and you see when they've viewed it.
+</Step>
+</Steps>
+
+Client reports are part of the **Pro** and **Enterprise** plans. Every report also appears in [Reports](../reports).
 
 ---
 
@@ -100,13 +132,13 @@ Check the live estimate and click **Generate Draft Invoice**.
 
 ### Client Billing Settings
 
-The same tab holds the client's billing settings: reminders, autopay, credit, tax ID and tax defaults, late fees, document defaults and billing address.
+The same tab holds the client's billing settings: reminders, credit, tax ID and tax defaults, billing address, and document defaults such as language, paper size and the design of this client's invoices and proposals.
 
 <Callout kind="info">
 Each project's **Budget** tab also tracks time and creates invoices for that project. Use the organization view for billing across projects.
 </Callout>
 
-> **See also:** [Tasks](../tasks/collaboration#time-tracking) · [Tickets](../tickets/features#time-tracking--billing) · [Projects](../projects#time-tracking) · [Reports](../reports)
+> **See also:** [Tasks](../tasks/collaboration#time-tracking) · [Tickets](../tickets/features#time-tracking-billing) · [Projects](../projects#time-budget) · [Reports](../reports)
 
 ---
 
@@ -117,8 +149,8 @@ The organization's **Settings** tab controls what this client sees in the portal
 | Setting | What It Does |
 |---------|-------------|
 | **Welcome message** | A note from you on the client's portal Home |
-| **Announcements** | Title, message, an optional **Show until** date, and **Pin to top**. You can see how many people dismissed each one |
-| **Portal seats** | How many portal seats the organization uses |
+| **Announcements** | Title, message with formatting and links, an optional **Show until** date, and **Pin to the top**. You can see how many people dismissed each one |
+| **Portal seats** | How many portal seats the organization uses. The number itself can't be changed here |
 | **Client requests by email** | Lets the client open requests by email |
 | **Email domains** | Emails from these domains are linked to this organization |
 | **Organization URL** | The address of the record |

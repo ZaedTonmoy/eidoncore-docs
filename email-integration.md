@@ -45,7 +45,7 @@ graph TD
 
 <Tabs>
   <Tab title="Gmail Add-on" icon="mail">
-    Install **EidonCore for Gmail** from the Google Workspace Marketplace. It works in Gmail on the web and in the Gmail app on iPhone and Android. To link it, sign in with the same email address as your EidonCore account.
+    In **Settings › Integrations › Gmail & email**, under **Gmail add-on and browser extension**, click **Install from Google Workspace Marketplace**. The button appears when the add-on is available for your workspace. The add-on works in Gmail on the web and in the Gmail app on iPhone and Android. To link it, sign in with the same email address as your EidonCore account.
 
     **For your team**, the add-on offers: **Create task**, **Create ticket**, **Add comment**, **Reply on ticket**, **CRM note**, **New organization**, **Log time**, **Link to record** and **Summarize**. Logging an email and creating a follow-up from a CRM note need Advanced CRM.
 
@@ -55,7 +55,7 @@ graph TD
   </Tab>
 
   <Tab title="Browser Extension" icon="chrome">
-    Install the EidonCore extension from **Microsoft Edge Add-ons** or **Firefox Add-ons**. For Chrome, use the bookmarklet offered in **Settings › Integrations › Gmail & email**.
+    Install the EidonCore extension with the **Edge** or **Firefox** button in **Settings › Integrations › Gmail & email**. The buttons appear when the extension is available for your browser. For Chrome, use the **Bookmarklet (Chrome)** offered in the same place.
 
     - **Button in Gmail** — a **→ [workspace]** button on the email you have open. It reads only that email, and only when you click it
     - **Right-click menu** — capture the page, a link or selected text from any website
@@ -71,7 +71,7 @@ graph TD
   </Tab>
 
   <Tab title="Upload" icon="upload">
-    In the Capture inbox, use **Upload .eml** to add a saved email (up to 15 MB).
+    In the Capture inbox, use **Upload .eml** or drop the file on the page to add a saved email (up to 15 MB).
   </Tab>
 </Tabs>
 
@@ -96,7 +96,7 @@ Your account email can always send to your addresses. Under **Addresses allowed 
 
 ### Forwarding from Gmail
 
-If you set up Gmail to forward to your capture address, EidonCore shows Gmail's confirmation for you. On Pro+, a wizard creates a Gmail filter that forwards your clients' emails automatically.
+If you set up Gmail to forward to your capture address, EidonCore shows Gmail's confirmation for you. On Pro+, **Automatic logging** walks you through a Gmail filter that forwards your clients' emails to your log address. Under **Never log** you can leave out a domain, an address or a subject word, or log known contacts only.
 
 ### Commands
 
@@ -120,7 +120,7 @@ Without a command, the email goes to your [Capture inbox](#the-capture-inbox). E
 
 ## The Capture Inbox
 
-Open **Capture inbox** in the sidebar to sort captured emails. Only you can see emails in your Capture inbox.
+Open **Capture inbox** under **Tools** in the sidebar to sort captured emails. Only you can see emails in your Capture inbox. Search it from the box at the top.
 
 <Steps>
   <Step title="Pick an email" icon="inbox" titleType="p">
@@ -132,9 +132,11 @@ Open **Capture inbox** in the sidebar to sort captured emails. Only you can see 
   </Step>
 
   <Step title="Create something or dismiss it" icon="check-circle" titleType="p">
-    Choose what to create — such as a task, ticket or CRM note — and click **Create [item]**. Or click **Dismiss** for emails you don't need.
+    Choose what to create — such as a task, ticket or CRM note — or add the email to a record you already have. Check **What gets saved**, then click **Create [item]**. Or click **Dismiss** for emails you don't need.
   </Step>
 </Steps>
+
+On a computer, use the up and down arrows to move, **Enter** to create and **E** to dismiss.
 
 ---
 
@@ -154,8 +156,9 @@ Either way, a small window shows what was shared. Choose **Create a task or tick
 Forward your support inbox (for example `support@yourdomain.com`) to your support mailbox address, and emails become tickets.
 
 - Emails from known contacts become tickets
-- For unknown senders, choose what happens: **Triage** (the default — they wait for review), **Create** a ticket anyway, or **Reject**
-- Review waiting emails with the **Email triage** button on the Tickets page
+- Under **Emails from unknown senders**, choose what happens: **Hold for review** (the default), **Create a ticket anyway** or **Ignore**
+- Review waiting emails on the **Tickets** page: click **N emails to route**, choose the organization and click **Create ticket**. They also appear in [Triage](./tickets/overview#triage)
+- Set a default ticket type, and choose whether senders get an acknowledgement with their ticket number
 - Routing rules that assign tickets automatically are available on Enterprise
 - Answer from EidonCore, or send replies through a shared Gmail connection so they come from your own address
 
@@ -188,7 +191,7 @@ Choose **What to include** when an email is saved:
 
 Choose **Who can see the original email**: **Everyone who can see the record**, **Owners and admins only**, or **Only me**.
 
-Card numbers, bank account numbers (IBANs) and codes are always masked. On Enterprise, owners can enforce a minimum privacy level and set how long emails are kept.
+Card numbers, bank account numbers (IBANs) and codes are always masked. Whoever manages integrations sets the starting choices under **Privacy defaults**. On Enterprise, **Privacy rules everyone must follow** sets a minimum privacy level and how long originals are kept.
 
 Clients using the Gmail add-on choose between full and redacted.
 
@@ -196,7 +199,11 @@ Clients using the Gmail add-on choose between full and redacted.
 
 ## Organization Emails
 
-An organization's **Emails** view shows the email threads linked to that client. On Pro+, you can import an **.mbox** file of past emails.
+An organization's **Emails** view shows the email threads linked to that client. Turn on **Waiting for our reply** to see only threads you still need to answer. On Pro+, you can import an **.mbox** file of past emails (up to 50 MB).
+
+To help EidonCore recognize a client's emails, add their **Email domains** in the organization's settings. The same place has a switch for whether their people can send requests by email.
+
+Looking for the emails your workspace has **sent**? See [Emails your workspace sends](./notifications/config#emails-your-workspace-sends).
 
 ---
 
@@ -234,7 +241,7 @@ An organization's **Emails** view shows the email threads linked to that client.
 
 **Email AI runs** also use your plan's monthly AI allowance. When either runs out, triage and reply drafts fall back to rules and templates.
 
-Lifetime plans have their own limits. See [Settings](./settings/billing#plans--billing).
+See [Settings](./settings/billing#plans-billing) for your plan and usage.
 
 ---
 
@@ -249,4 +256,6 @@ Lifetime plans have their own limits. See [Settings](./settings/billing#plans--b
 | **View Organization Emails** | See automatically logged client email on an organization's timeline |
 | **Manage Integrations** | Set up support mailboxes and workspace email settings |
 
-In **Settings › Agency › Roles & Permissions** the first five sit in the **Email & Integrations** group and **Manage Integrations** in **Agency & Account**.
+Email capture is on for every workspace at the start. Someone with **Manage Integrations** can switch it off for everyone with **Email integration is on for this workspace**, in **Settings › Integrations › Gmail & email**; the Capture inbox then leaves the sidebar.
+
+In **Settings › Team & roles › Roles & Permissions** the first five sit in the **Email & Integrations** group and **Manage Integrations** in **Agency & Account**.

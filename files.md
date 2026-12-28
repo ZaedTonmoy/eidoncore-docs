@@ -13,9 +13,9 @@ Upload, organize, and manage files across your agency workspace. Files can be at
 
 | Location | How |
 |----------|-----|
-| **Projects → Files tab** | Drag and drop or click to browse (up to 20 files at once) |
-| **Task Drawer → Attachments** | Drag and drop or click to browse |
-| **Agency Files page** | Drag and drop onto the page |
+| **Projects → Files tab** | Click **New › Upload file** and choose up to 20 files at once |
+| **Tasks** | Use the paperclip in the description or a comment, or drag files into the text |
+| **Agency Files page** | Click **Upload**, or drag and drop onto the page |
 | **Branding settings** | Logos, favicons, and signatures |
 | **Offerings** | Gallery images and product files |
 
@@ -66,7 +66,7 @@ New uploads are checked for viruses.
 - **Infected files are removed**, and the uploader and the workspace owners are notified.
 - Public images, product files and chat attachments are scanned before they're stored.
 
-Your plan includes a monthly allowance of file scans, shown in **Settings › Plan**.
+Your plan includes a monthly allowance of file scans, shown as **Virus scans** in **Settings › Plan & Billing**. When it is used up, new files wait, and clients see them once they are scanned.
 
 ---
 
@@ -110,18 +110,18 @@ Clicking an image thumbnail opens a **full-size lightbox**. Press `Escape` or cl
 ### Virtual Folders
 
 - **Create Folders** to organize files across projects or clients
-- **Move Files**: select files and use **Move to Folder** in the bulk action bar
-- **Rename & Delete** folders without deleting the files in them
-- **Bulk delete** selected files
+- **Move Files**: select files and click **Move** in the bulk action bar, then pick a folder or type a new folder name. An empty folder isn't kept, so move files into it straight away
+- **Remove a folder** without deleting the files in it; they move back to **Root**. To rename a folder, move its files to a new one
+- **Bulk download or delete** selected files
 
 ### File Details Panel
 
 Click a file to open its details:
 
-- **Rename** the file inline
+- **Rename** the file by clicking its name
 - **Context** — where the file lives, such as `Client › Project › Task` or `Direct upload`
 - **Activity** — uploader, download count, last accessed and size
-- **Actions** — Download, Pin, Delete
+- **Actions** — Download, Pin or Unpin, Delete
 
 ### Filters & Search
 
@@ -141,17 +141,22 @@ The Files page is open to members with the **Manage Files** permission — the O
 
 Files uploaded within a project are in the project's **Files** tab:
 
-- All project members can view and download them
+- Everyone on the project team can view and download them. Clients see only the ones marked **Shared**
+- Each file keeps its **versions**: upload a new one, download an earlier one or restore it
+- Send a shared file for the client's **approval**, or **request files** from the client
 - **Pinned files** appear on the project overview
+- **Docs** you write in a project are kept there too, and download as PDF or Word
 - When a file is uploaded, the project's team members are notified. Clients are notified too when your team uploads a file shared with them.
 
-> **See also:** [Projects](/projects) for project file management
+> **See also:** [Projects](/projects#files-and-docs) for project files, docs, versions and approvals
 
 ---
 
 ## Task Attachments
 
-Attach files to tasks from the task drawer. They're stored on the task and linked to its project.
+Files you add to a task's description or comments show in the **Attachments** section of the task drawer. They're stored on the task and linked to its project, where the **Files** tab lists them too.
+
+> **See also:** [Task Features](/tasks/features#file-attachments) for attaching files to a task
 
 ---
 
@@ -169,4 +174,4 @@ An upload that would go over your limit is refused, and the workspace owners are
 
 **Settings › Plan & Billing** shows your plan's exact storage and how much is used.
 
-> **See also:** [Settings](/settings/billing#plans--billing) for plan details and upgrading
+> **See also:** [Settings](/settings/billing#plans-billing) for plan details and upgrading

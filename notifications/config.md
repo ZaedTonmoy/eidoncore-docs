@@ -1,9 +1,11 @@
 ---
 title: "Configuration"
-description: "Configure delivery methods, digests, quiet hours, notification categories, scope, smart grouping, and personality settings."
+description: "Configure delivery methods, digests, quiet hours, notification categories, scope, smart grouping, personality settings, and the emails your workspace sends."
 ---
 
 Set your preferences in **Settings › Notifications**. Your choices are personal — they don't change anyone else's notifications.
+
+Click **Save Preferences** when you're done. The switches under **Personality** save on their own.
 
 ---
 
@@ -11,22 +13,22 @@ Set your preferences in **Settings › Notifications**. Your choices are persona
 
 | Method | What it does |
 |--------|-------------|
-| **Email** | Send notifications to your email address |
+| **Email Notifications** | Send notifications to your email address |
 | **Emails from [workspace]** | Shown if you belong to more than one workspace — turn off email from one workspace without affecting the others |
-| **In-App** | Show notifications in your inbox (the bell) |
+| **In-App Notifications** | Show notifications in your inbox (the bell) |
 | **Push Notifications** | Get notified even when the app isn't open. If your browser blocks them, enable them in your browser settings first |
 
 ---
 
 ## Digest Frequency
 
-Choose **Instant**, **Daily** or **Weekly** email. Daily emails arrive at 08:00 and weekly emails on Mondays at 08:00, in the time zone you set under Quiet Hours. See [Delivery Modes](./overview#delivery-modes) for the defaults per role.
+Choose **Instant**, **Daily** or **Weekly** email. Daily emails arrive at 08:00 and weekly emails on Mondays at 08:00, in the time zone you set under **Quiet Hours**. See [Delivery Modes](./overview#delivery-modes) for the defaults per role.
 
 ---
 
 ## Quiet Hours
 
-Set a **start time**, **end time** and **time zone** for a quiet period:
+Under **Quiet Hours**, set a **Start Time**, an **End Time** and a **Timezone** (**Auto-detect** picks the one your device uses). To stop using quiet hours, clear the two times.
 
 - Non-critical emails are held and sent afterwards as one **While you were away** summary
 - Non-critical push notifications aren't sent during quiet hours
@@ -111,6 +113,8 @@ Under **Notification Categories**, each category has an **In-App** switch, an **
 </Expandable>
 </ExpandableGroup>
 
+To keep your mailbox calm, email starts off for these: **Task status changed**, **Time logged**, **Invoice created**, **Invoice viewed**, **Recurring invoice generated**, **Organization message received**, **Project lifecycle**, **Milestone completed**, **Project membership**, **Project documents** and **Team updates**. You still see them in your inbox. Turn on their **Email** switch if you want them by email too.
+
 Chat notifications (mentions, replies, reactions, direct messages) follow each conversation's own notification level — see [Messaging](../messaging#notification-level-per-conversation).
 
 **Account security** notifications are always on. A few other important notifications, such as role and plan alerts, also arrive even if you turned their category off.
@@ -129,7 +133,9 @@ For categories that support it, choose how broadly you're notified:
 | **Only mine** | Only notifications where you're directly involved |
 | **My projects** | Notifications for projects you're a member of |
 
-PMs start with **My projects** and Team Members with **Only mine**. Client contacts always see notifications scoped to their organization.
+The scope applies to **Task assigned to me**, **Task status changed**, **Time logged**, **Project delayed**, **Deadline approaching**, **Project lifecycle**, **Milestone completed**, **Budget alert**, **Project documents**, **Ticket activity** and **Approvals**.
+
+PMs start with **My projects** and Agency Members with **Only mine**. Client contacts always see notifications scoped to their organization.
 
 ---
 
@@ -155,11 +161,58 @@ Click **View History** to see the notifications you've received.
 
 ## Personality
 
+These switches save as soon as you change them.
+
 | Setting | What it does | Default |
 |---------|-------------|---------|
-| **Workspace voice** | **Professional**, **Friendly** or **Playful** wording for the whole workspace. Only owners and people who manage settings can change it | Professional |
+| **Workspace voice** | **Professional**, **Friendly** or **Playful** wording for good news and routine work, for your whole team. Alerts, money, security and everything clients read stay professional. Only owners and people who manage settings can change it | Professional |
 | **Celebrations** | Small celebrations when you finish things | On |
 | **Sounds** | A chime for items meant for you and critical alerts, never during quiet hours | Off |
-| **Morning brief** | At 08:00 your time: what's due today, what's waiting on you, and follow-ups | Off |
-| **Friday wins** | A look back at the week's wins, Fridays at 16:00 your time | Off |
+| **Morning email** (**Morning brief** in the client portal) | One email at about 08:00 your time: what's due today, what's waiting on you, and what's new on your clients and projects. Days with nothing new are skipped | Off |
+| **Friday wins** | One email on Friday at about 16:00 your time with the week's wins: work finished, hours logged, ratings and more | Off |
+
+---
+
+## Emails Your Workspace Sends
+
+The settings above are personal. Owners and people who manage settings can also see and control the emails the **whole workspace** sends, to clients and to the team. Go to **Settings › Email › Email log** (see [Email Log](../settings/branding#email-log)).
+
+### See What Was Sent
+
+The **Sent** tab lists every email the workspace sent in the last 90 days: who it went to, the client and service it was about, what kind of email it was, and whether it arrived. The text of the email isn't kept there. Search by address or subject, or filter by client, kind and status:
+
+| Status | Meaning |
+|--------|---------|
+| **Sent** | It left EidonCore |
+| **Delivered** | It reached the other person's mail server |
+| **Failed** or **Bounced** | It didn't arrive. Check the address |
+| **Marked as spam** | The person reported it as spam |
+| **Turned off** | It wasn't sent, because someone turned off this kind of email |
+
+### Turn Off Emails You Don't Need
+
+<Steps>
+<Step title="Click Turn off emails" icon="mail-x">
+Or click **Turn off emails like this** next to an email in the list, which fills in the form for you
+</Step>
+<Step title="Choose what to stop" icon="filter">
+Pick a **Client**, a **Service**, a **Kind of email**, or a mix. Only emails that match everything you choose are turned off
+</Step>
+<Step title="Choose whose emails" icon="users">
+**The client's people**, **Our team** or **Everyone**. Tick **Also stop the notification inside the app** if you don't want it in the inbox either
+</Step>
+<Step title="Check and confirm" icon="check">
+You see how many emails from the last 30 days match. Click **Turn off**
+</Step>
+</Steps>
+
+Everything you turned off is listed under the **Turned off** tab, with who did it and when. Click **Turn back on** to undo it.
+
+You can stop notification emails by category, and also: automatic invoices, payment reminders and statements, receipts and refunds, unread chat messages, daily and weekly summaries, emails from automations, and automatic replies to incoming email.
+
+<Callout kind="info">
+**These always go out:** emails someone sends by hand, sign-in and security emails, signed copies, and notices before a card is charged. Slack messages aren't affected.
+</Callout>
+
+Each person's own notification settings still apply on top. Turning a kind of email back on here doesn't turn it on for someone who switched it off for themselves.
 

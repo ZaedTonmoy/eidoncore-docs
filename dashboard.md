@@ -68,16 +68,16 @@ Choose a reporting period (**This Month** by default, **Last Month**, **Last 30 
 Shown to people with financial access.
 
 <Columns cols="2">
-<Card title="PFD 1 · Total Revenue" icon="dollar-sign">
+<Card title="PFD 1 · Total revenue" icon="dollar-sign">
 Revenue for the period compared with the previous one. For a bounded period, a **Projection** estimates where you'll land at the current pace once a few days have passed.
 </Card>
-<Card title="PFD 2 · Monthly Recurring Revenue" icon="refresh-cw">
+<Card title="PFD 2 · Monthly recurring revenue" icon="refresh-cw">
 MRR from your subscriptions, ARR (MRR × 12) and **Renewal watch** for the next three renewals.
 </Card>
 <Card title="FIN 3 · Receivables" icon="clock">
-Outstanding and overdue balances, with aging from due soon to well overdue.
+Outstanding and overdue balances, with aging from due soon to well overdue, and what's **Incoming** in the next 14 days.
 </Card>
-<Card title="FIN 4 · Cash Flow" icon="trending-up">
+<Card title="FIN 4 · Cash flow" icon="trending-up">
 Six months of invoiced against collected.
 </Card>
 </Columns>
@@ -93,7 +93,7 @@ Click a reading to open its breakdown:
 ### SYS · Cautions & Instruments
 
 - **Master caution**: everything that needs attention, from all subsystems. Open an item to deal with it, or hide it for 24 hours. **View all** and **Show hidden** bring back the full list.
-- **Gauges** from 0 to 100: balance not past due, projects on track and proposal acceptance.
+- **Business instruments**, gauges from 0 to 100: **Balance not past due**, **Projects on track** and **Win rate**. Win rate appears once at least 5 proposals have been answered.
 
 ### DLV · Delivery
 

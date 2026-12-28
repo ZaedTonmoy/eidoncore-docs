@@ -9,7 +9,7 @@ Beyond core ticket handling, the ticketing system offers powerful features for a
 
 ## SLA tracking
 
-Service Level Agreements define your first-response and resolution commitments per priority level. Set targets with **SLA** on the **Tickets** page (see [Ticket Basics](./overview#priority-levels)).
+Service Level Agreements define your first-response and resolution commitments per priority level. Set targets and business hours with **SLA** on the **Tickets** page (see [Ticket Basics](./overview#priority-levels)). It needs the **Manage SLA** permission, which Owners, Admins and Project Managers have by default.
 
 ### How SLA time is counted
 
@@ -20,7 +20,7 @@ Service Level Agreements define your first-response and resolution commitments p
 The system accumulates **active time** only:
 
 1. Every status change logs the time spent in the previous status
-2. Time in a status with **SLA active** (e.g., Open, In Progress) counts toward the target
+2. Time in an active status (e.g., Open, In Progress) counts toward the target
 3. Time in a status that **pauses SLA** (e.g., Waiting on Client), or while the ticket is resolved or closed, does not count
 4. With saved **business hours**, only time inside your working hours counts
 
@@ -29,7 +29,7 @@ The system accumulates **active time** only:
 - **Warning at 80%** of the target — the assignee is notified (or the default responders, usually owners and admins, when the ticket is unassigned)
 - **Breach at 100%** — the same people are notified and the ticket is flagged as breached
 - **First response** — tickets nobody on your side has answered yet get their own warning and breach alerts
-- **Optional escalation** — use the **SLA breached** automation trigger to reassign or escalate breached tickets
+- **Optional escalation** — fill in **Escalate after** for a priority to alert your owners and admins when a breached ticket stays open that long. You can also use the **SLA breached** automation trigger to reassign breached tickets
 
 Only **public replies** by your team count as a first response (not internal notes).
 
@@ -42,7 +42,7 @@ Only **public replies** by your team count as a first response (not internal not
 When a ticket is resolved, the client can rate their experience:
 
 - **1–5 star rating** with optional text comment
-- Prompted via the resolution notification email and in the portal
+- Prompted via the resolution notification email and in the portal, with one reminder 48 hours later if they haven't rated
 - Org Owners and Org Admins can rate any of their organization's tickets; Org Members can rate tickets they reported or watch
 - Feeds into the **Support** report, client health scoring and the client's activity timeline
 
@@ -54,9 +54,9 @@ When a ticket is resolved, the client can rate their experience:
 
 Save frequently used responses as reusable templates:
 
-- **Title and content** — rich text body with categories and optional shortcut keys
-- **Template management** — under **Settings › Ticket Settings › Templates**, for people who can manage tickets
-- **Quick insert** — agents insert templates from the reply editor
+- **Title and content** — a title, a rich text body and an optional category
+- **Template management** — under **Settings › Tickets › Templates**, for people who can manage tickets
+- **Quick insert** — click **Templates** above the reply box and pick one
 
 <Callout kind="info">
   Canned templates require the **Pro plan** or higher.
@@ -66,8 +66,9 @@ Save frequently used responses as reusable templates:
 
 In a ticket, AI can draft your next message so you start from more than a blank box:
 
+- Tick **Internal note** first if you want a note for your team
 - **Draft reply** writes a reply to the client's latest message, grounded in the ticket's conversation and the client's record
-- **Draft internal note** writes a note for your team instead
+- **Draft internal note** (shown while **Internal note** is ticked) writes a note for your team instead
 - The draft is added to your editor. Review and edit it, then send it yourself. AI never sends anything on its own
 - If AI is unavailable, an offline draft (written without AI) is added and labelled as such
 
@@ -77,8 +78,8 @@ AI drafting uses your workspace's monthly AI allowance and follows your agency's
 
 When duplicate tickets arrive, merge them:
 
-1. Open the duplicate ticket → **Merge into...**
-2. Search for the target ticket
+1. Open the duplicate ticket, go to **Details** and click **Merge into…**
+2. Search for the target ticket. It must belong to the same organization
 3. Replies and time entries move to the target, watchers are combined, an internal note is added, the duplicate is marked as merged, and the reporter is notified
 
 Triage also flags likely duplicates and offers **Merge into** for them.
@@ -89,19 +90,19 @@ Triage also flags likely duplicates and offers **Merge into** for them.
 
 ## Auto-assignment rules
 
-Route tickets automatically (Enterprise plan) under **Settings › Ticket Settings › Assignment Rules**:
+Route tickets automatically (Enterprise plan) under **Settings › Tickets › Assignment Rules**:
 
 | Method | Description |
 |--------|-------------|
-| **Specific** | Assign to a named team member |
-| **Round-Robin** | Rotate across a pool of team members |
-| **Least-Busy** | Assign to the member with fewest open tickets |
+| **Specific User** | Assign to a named team member |
+| **Round Robin** | Rotate across a pool of team members |
+| **Least Busy** | Assign to the member with fewest open tickets |
 
-**Conditions** (optional, AND logic): ticket type, priority, client organization. First matching rule wins.
+**Conditions** (optional): ticket type and priority. When you set both, a ticket must match both. Rules with a higher priority number are checked first, and the first match wins.
 
 ## Custom statuses
 
-Create statuses beyond the 6 defaults with custom names, colors, sort order, SLA pause behavior, and resolution flags under **Settings › Ticket Settings › Statuses**.
+Create statuses beyond the 6 defaults under **Settings › Tickets › Statuses**. Give each one a name and a color, tick **Resolved**, **Closed** or **Pauses SLA** where it applies, and drag to reorder.
 
 <Callout kind="info">
   Custom statuses require the **Pro plan** or higher.
@@ -111,8 +112,8 @@ Create statuses beyond the 6 defaults with custom names, colors, sort order, SLA
 
 When internal work is needed:
 
-1. Click **Convert to Task** on the ticket (or **Convert** in Triage)
-2. Select a project of the ticket's organization, and optionally a list
+1. Click **Convert to Task** in the ticket's **Details** tab (or **Convert** in Triage, where you can also pick a list)
+2. Select a project of the ticket's organization
 3. A linked task is created with the ticket subject and description
 4. The ticket tracks the client conversation; the task tracks the work
 
@@ -120,7 +121,7 @@ When internal work is needed:
 
 Turn **Feature Request** and **Change Request** tickets into proposals (**Pro plan** or higher):
 
-1. Click **Convert to Proposal** (or **Convert › Proposal** in Triage)
+1. Click **Convert to Proposal** in the ticket's **Details** tab (or **Convert › Proposal** in Triage)
 2. A new proposal is created with pre-filled subject and description
 3. Creates a natural pipeline: **support request → proposal → billable project**
 
@@ -128,7 +129,7 @@ Turn **Feature Request** and **Change Request** tickets into proposals (**Pro pl
 
 ### Manual time entry and live timer
 
-Agents can **Log time** or start a **live timer** from the ticket.
+Open the ticket's **Time** tab. Click **Start Timer** to run a live timer, or **Log time manually** to enter hours, minutes, a date and a description. Tick **Billable** for time you'll charge for. Logging time on a ticket needs permission to manage tickets.
 
 ### Billing pathways
 
@@ -141,13 +142,13 @@ Agents can **Log time** or start a **live timer** from the ticket.
   Ticket time entries do **not** count toward project budgets. Support and project billing stay separate.
 </Callout>
 
-> **See also:** [Tasks](../tasks/collaboration#time-tracking) for task-level time tracking · [Projects](../projects#time--budget) for project-level time tracking · [Clients](../clients/contracts#time--billing) for organization-level time billing · [Services](../services/pricing#hours--credits-tracking) for service hour deductions · [Reports](../reports#time-export) for time export
+> **See also:** [Tasks](../tasks/collaboration#time-tracking) for task-level time tracking · [Projects](../projects#time-budget) for project-level time tracking · [Clients](../clients/contracts#time-billing) for organization-level time billing · [Services](../services/pricing#hours-credits-tracking) for service hour deductions · [Reports](../reports#time-export) for time export
 
 ## Inbound Email Replies
 
 Clients and stakeholders can collaborate on tickets directly from their email inboxes:
 
-- Notification emails carry a reply address unique to the ticket
+- On plans with email-to-ticket (Pro and Enterprise), notification emails carry a reply address unique to the ticket
 - Clients simply hit **Reply** in Outlook, Gmail, Apple Mail, or any standard mail app
 - The reply is checked for spoofing and added to the ticket as a public reply
 - Email signatures and quoted reply chains are stripped automatically to keep threads clean
@@ -156,7 +157,7 @@ Clients and stakeholders can collaborate on tickets directly from their email in
 
 Ask clients the right questions for each kind of request (**Pro plan** or higher):
 
-- Build forms under **Settings › Ticket Settings › Forms** and link them to a ticket **Type**
+- Build and publish the form under **Intake Forms** in the sidebar, then link it to a ticket **Type** under **Settings › Tickets › Forms**
 - When a client picks that type in the **New request** sheet, the form's extra questions appear
 - Answers are saved on the ticket, so your team has what it needs without a back-and-forth
 

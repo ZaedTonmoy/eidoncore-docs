@@ -20,11 +20,13 @@ Collect requirements, preferences and onboarding details from clients after they
 
 ## Creating a Form
 
-Open **Intake Forms** in the sidebar (under Tools) and click **New Intake Form**. Give the form a name and an optional description shown to the client.
+Open **Intake Forms** in the sidebar (under Tools) and click **New Form**. Give the form a name and an optional description shown to the client. Then click a field type on the left, or drag it into the form.
+
+When the form is ready, click **Save as Draft** to keep working on it later, or **Review & publish** and then **Confirm & publish** to make it live.
 
 ### Generate With AI
 
-Click **Generate with AI** and describe what the form should ask, or start from a quick template: brand identity and logo discovery, SEO and organic growth audit, web development project scope, or monthly content retainer brief. The draft picks question types and help text; review it before you publish.
+Click **Generate with AI** and describe what the form should ask, or start from a quick template: brand identity and logo discovery, SEO and organic growth audit, web development project scope, or monthly content retainer brief. The draft picks question types and help text; review it before you publish. If the form already has questions, you're asked before the draft replaces them.
 
 ### Form Statuses
 
@@ -34,7 +36,7 @@ Click **Generate with AI** and describe what the form should ask, or start from 
 | **Published** | Live on its assigned offerings |
 | **Archived** | Retired; no new answers. Archived forms don't count toward your plan's limit |
 
-A published form needs at least one question, and every question needs a label.
+A published form needs at least one question, and every question needs its own label: two questions can't share the same one.
 
 ---
 
@@ -80,7 +82,7 @@ The builder has **27 field types** in five groups.
 | **File upload** | A document or file |
 | **Image upload** | An image |
 | **Star rating** | A rating out of 3, 5, 7 or 10 stars |
-| **Signature** | A drawn signature |
+| **Signature** | The client's full name, typed as a signature |
 | **Colour picker** | A colour |
 | **Slider / range** | A number between a minimum and maximum you set |
 
@@ -106,7 +108,9 @@ The builder has **27 field types** in five groups.
 | **Help text** | Guidance below the field |
 | **Width** | Full or half width, for side-by-side fields |
 
-Choice fields have their own options. Star ratings set the number of stars, and sliders set a minimum and maximum.
+Choice fields have their own options. Star ratings set the number of stars, sliders set a minimum and maximum, and hidden fields have a default value.
+
+Use a field's buttons to move it up or down, move it to another page, duplicate it or delete it.
 
 ### Conditions
 
@@ -120,7 +124,7 @@ Example: show a "Custom budget" field only when "Budget range" equals "Custom".
 
 Split longer forms into pages:
 
-- Add a page with **+ Page** in the builder, and move fields between pages
+- Add a page with **+ Page** in the builder, and move fields between pages. An empty page can be removed
 - Clients see numbered steps and must answer required fields before moving on
 - **Submit** appears on the last page
 
@@ -130,15 +134,17 @@ Click **Preview** to try the form as a client sees it, including pages and condi
 
 ## Assigning Forms to Offerings
 
-In the builder, choose which offerings use the form:
+In the builder, click **Settings** to open **Offering Assignment** and choose which offerings use the form:
 
 - **By type**: all services or all digital products
 - **By category**: every offering in a category
 - **Individual**: pick offerings one by one
 
-One form can serve many offerings, but each offering has one form. If an offering already uses another form, you're asked before it's moved. Intake forms can also be used for ticket types.
+One form can serve many offerings, but each offering has one form. If an offering already uses another form, you're asked before it's moved.
 
-> **See also:** [Services](./services/overview#intake-forms) for how forms fit into delivery
+Intake forms can also be used for ticket types, so clients answer the right questions when they open a ticket. Link them under **Settings › Tickets › Forms** (Pro and Enterprise).
+
+> **See also:** [Services](./services/builder#intake-forms) for how forms fit into delivery
 
 ---
 
@@ -153,6 +159,10 @@ Clients can answer the form:
 
 Anything the client already told you, in a quote request or at checkout, is filled in for them so they're never asked twice. Each purchase takes one submission.
 
+<Callout kind="info">
+In the mobile app, clients can't answer file and image questions or repeater groups. A form that requires them has to be answered in the web portal.
+</Callout>
+
 ### Reminders
 
 If the form isn't answered, the client's Owners and Admins get reminder emails after 24 and 72 hours. Three days after the contract starts, an unanswered form also shows under **Needs attention** on the organization.
@@ -161,12 +171,12 @@ If the form isn't answered, the client's Owners and Admins get reminder emails a
 
 ## What Happens After Submission
 
-1. **The answers become a pinned project document**
+1. **The answers become a pinned project document** (when the purchase has a project)
 2. **The delivery clock starts**
 3. **Digital products are delivered**, unless the offering is set to manual fulfillment
 4. **Agency owners and the project lead are notified**
 
-The notification opens **Draft brief with AI**. It drafts a **Project brief** from the answers: summary, goals, scope, constraints and open questions. It flags answers that are missing or vague and proposes kickoff tasks from the offering's task template. Edit what you need and click **Apply** to add the brief to the project's docs and the tasks you ticked to the project. Amounts and anything that looks like a login are never sent to AI.
+The notification opens **Draft brief with AI**. It drafts a **Project brief** from the answers: summary, goals, scope, constraints and open questions. It flags answers that are missing or vague and proposes kickoff tasks from the offering's task template. Edit what you need and click **Apply** to add the brief to the project's docs and the tasks you ticked to the project. Adding the brief needs the **Manage Docs** permission, and the client can read project docs that are shared. Amounts and anything that looks like a login are never sent to AI.
 
 ---
 
@@ -186,12 +196,12 @@ The Intake Forms page lists each form with its status, number of fields and subm
 |------|:------:|
 | Owner | ✓ |
 | Admin | ✓ |
-| Project Manager | ✓ |
+| Project Manager | View only |
 | Accountant | ✗ |
 | Agency Member | ✗ |
 | Client portal users | ✗ |
 
-Creating forms needs permission to edit services.
+Creating and changing forms needs permission to edit services, and deleting them needs permission to delete services. To let a Project Manager build forms, add those permissions under **Settings › Team & roles › Roles & Permissions**.
 
 ### Plans
 
@@ -206,4 +216,4 @@ Intake forms are included on **Pro** (up to 10 forms) and **Enterprise** (unlimi
 | Intake form submitted | Agency owners and the project lead |
 | Form not yet answered | The client's Owners and Admins (after 24 and 72 hours) |
 
-> **See also:** [Services](./services/overview#intake-forms) · [Projects](./projects#project-documents) for where answers are saved · [Settings](./settings/billing#plans--billing) for plan features
+> **See also:** [Services](./services/builder#intake-forms) · [Projects](./projects#files-and-docs) for where answers are saved · [Settings](./settings/billing#plans-billing) for plan features

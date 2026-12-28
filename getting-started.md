@@ -7,18 +7,31 @@ Get your agency workspace up and running in minutes. This guide walks you throug
 
 ---
 
+## Try the Demo First
+
+Want to look around before you sign up? Open the public demo at [lumenlane.sandbox.eidoncore.com](https://lumenlane.sandbox.eidoncore.com) and click **Enter demo**. There's no sign-up and no card.
+
+- You get your **own private copy** of a sample agency, **Lumen Lane Studio**, filled with made-up clients, projects, tasks, invoices, proposals and tickets. Nobody else can see your copy.
+- You explore it as a **Project Manager**. Try anything that role can do.
+- Your copy is deleted when you log out, close the tab or stop using it for 30 minutes, so don't enter real client data.
+- Passwords, invitations, domains, email setup and billing are turned off in the demo.
+
+When you're ready, click **Start your own workspace** in the bar at the top.
+
+---
+
 ## Creating Your Agency Workspace
 
 ### Registration
 <Steps>
 <Step title="Visit the registration page" icon="globe">
-Go to `register.eidoncore.com` and choose **Create Your Agency**.
+Go to `register.eidoncore.com`. The page is called **Create Your Agency**.
 </Step>
-<Step title="Set up your workspace" icon="building">
-Enter your **Agency Name** and choose a **Workspace URL** (e.g., `myagency.eidoncore.com`). URLs must be 3–63 characters: lowercase letters, numbers and hyphens. Availability is checked as you type.
+<Step title="Name your workspace" icon="building">
+Enter your **First Name**, **Last Name** and **Agency Name**. The **Workspace URL** is filled in from your agency name (e.g., `myagency.eidoncore.com`), and you can change it. URLs must be 3–63 characters: lowercase letters, numbers and hyphens. Availability is checked as you type.
 </Step>
 <Step title="Create your account" icon="user-plus">
-Enter your **First name**, **Last name**, **Email** and **Password** (at least 8 characters, with an uppercase letter, a lowercase letter and a number). Accept the Terms of Service and Privacy Policy, then click **Create Workspace**.
+Enter your **Email** and a **Password** (at least 8 characters, with an uppercase letter, a lowercase letter and a number). Accept the Terms of Service and Privacy Policy, then click **Create Workspace**.
 </Step>
 </Steps>
 
@@ -30,7 +43,7 @@ Already have an EidonCore account with that email in another workspace? Registra
 
 ### Onboarding Questionnaire
 
-Next, you'll answer a quick 5-step questionnaire:
+Next, you'll answer four or five quick questions:
 
 | Step | Question |
 |------|----------|
@@ -40,12 +53,12 @@ Next, you'll answer a quick 5-step questionnaire:
 | 4 | Which tools have you used? *(only if you answered yes)* |
 | 5 | How did you hear about us? |
 
-Every step has a **Prefer not to say** option.
+Click an answer to go to the next question, or **← Back** to change the last one. Every question except the third has a **Prefer not to say** option.
 
 ### Email Verification
 <Steps>
 <Step title="Check your inbox" icon="mail">
-The **Check your email** screen confirms where the verification email went. You can resend it or correct the address from there.
+The **Check your email** screen confirms where the verification email went. Click **Resend verification email** if it hasn't arrived, or **Wrong email? Change it** to correct the address.
 </Step>
 <Step title="Click the verification link" icon="check-circle">
 The link is valid for 24 hours and takes you to your workspace's sign-in page.
@@ -102,7 +115,7 @@ Short walkthroughs the first time you open each area, which you can replay at an
 
 ### Signing In
 
-Go to your workspace URL (`yourslug.eidoncore.com`) and sign in with your email and password. If your workspace requires two-step verification, you'll be asked to set it up when you sign in.
+Go to your workspace URL (`yourslug.eidoncore.com`) and sign in with your email and password. If you use two-factor authentication, you're then asked for a 6-digit code from your authenticator app (or a recovery code). If your workspace requires it and you haven't set it up, you'll be asked to do so when you sign in.
 
 <Callout kind="tip">
 If your agency uses a **custom domain** for its client portal (e.g., `portal.myagency.com`), clients sign in there instead.
@@ -122,8 +135,35 @@ Click **Forgot Password?** on the sign-in page. You'll receive an email with a r
 
 EidonCore is available in **English**, **Español**, **Français**, **Deutsch**, **日本語** and **বাংলা**.
 
-- **Your language:** open the account menu and choose **Language**, or go to **Settings › Profile**. Choose **Use agency default** to follow your workspace.
-- **Workspace default:** set **Default Language** in **Settings › Branding**. It applies to everyone who hasn't chosen their own, including your clients.
+- **Your language:** open the account menu (your name, top right) and choose **Language**, or go to **Settings › Profile**. In your profile, choose **Use agency default** to follow your workspace.
+- **Workspace default:** set **Default Language** in **Settings › Agency profile**. It applies to everyone who hasn't chosen their own, including your clients.
+
+---
+
+## Light, Dark and Display Settings
+
+- **Light or dark:** open the account menu, choose **Appearance**, then **Light mode**, **Dark mode** or **System Default**.
+- **Text size and spacing:** go to **Settings › Profile › Display Preferences**, choose a **Font Size** and **UI Density**, and click **Save Changes**.
+
+These are your own choices. They don't change what anyone else sees.
+
+---
+
+## Finding Your Way Around
+
+| Where | What it's for |
+|-------|---------------|
+| **Sidebar** | Every area your role can open, under **Navigation**, **Finance** and **Tools**. An area your plan doesn't include shows a lock |
+| **Search box** in the header (`⌘K` or `Ctrl+K`) | Search tasks, projects, organizations, invoices and more, create something new, or jump to a page |
+| **AI Copilot** (`⌘J` or `Ctrl+J`) | Ask a question or have something done for you |
+| **Get started** | Your setup guide |
+| **Settings** (the gear) | Your own settings, and the workspace's if your role can change them |
+| **Bell** | Your notifications |
+| **Account menu** (your name) | Profile, appearance, language, setup guide, keyboard shortcuts, help and sign out |
+
+On a phone, open the sidebar with the menu button or by swiping from the left edge. The most used areas are also in the bar at the bottom.
+
+> **See also:** [Keyboard Shortcuts](./keyboard-shortcuts) for the command palette and every shortcut
 
 ---
 
@@ -213,7 +253,7 @@ Start managing work
 <Card title="Add a client" icon="users" href="/clients/overview">
 Set up your first client organization
 </Card>
-<Card title="Set up email" icon="mail" href="/settings/overview">
+<Card title="Set up email" icon="mail" href="/settings/branding#email-design">
 Configure email for notifications and invoices
 </Card>
 <Card title="Start a conversation" icon="message-circle" href="/messaging">

@@ -1,11 +1,11 @@
 ---
 title: "Mobile App"
-description: "Run your agency on the go with the EidonCore phone app for iPhone and Android — every module, a Home that shows what needs you, conversations, time tracking, and push notifications."
+description: "Run your agency from your phone: install the EidonCore web app today, and see what the iPhone and Android app does, from Home and conversations to time tracking and push notifications."
 ---
 
 ## Overview
 
-The EidonCore phone app brings your whole workspace to your phone. Since version 8.10.0 every module is in the app, and later releases refreshed the design (9.0) and added new screens for organizations, projects, clients and conversations (9.6 and 9.7). It's built for agency owners, project managers, team members and clients alike.
+You can work from your phone in two ways: install EidonCore from your phone's browser, which works today, or use the EidonCore phone app for iPhone and Android once it's in the app stores. Both show the same workspace, for agency owners, project managers, team members and clients alike.
 
 ```mermaid
 graph TD
@@ -26,7 +26,7 @@ graph TD
   <Card title="Time Tracking" icon="clock" href="#time-tracking-on-mobile">
     Timers keep counting even when the app is closed.
   </Card>
-  <Card title="Push Notifications" icon="bell" href="#push-notifications--deep-linking">
+  <Card title="Push Notifications" icon="bell" href="#push-notifications-deep-linking">
     Act on notifications and jump straight to the right screen.
   </Card>
 </Columns>
@@ -43,17 +43,19 @@ graph TD
 
     - Lock the app with **Face ID** or **fingerprint**
     - Switch between your workspaces
-    - Light and dark themes
+    - Choose a light or dark theme, or follow your phone
+    - Pick your language under **Language**; it's also used in the web app and in the emails you get
     - The app updates itself in the background; updates apply the next time you open it
-    - The app's language follows your account's language
   </Tab>
 
   <Tab title="Installable Web App" icon="globe">
     Install EidonCore from your phone's browser without an app store:
 
     - Open your workspace address in Safari or Chrome
-    - On iPhone, tap **Share › Add to Home Screen**. On Android, use the install banner or **Add to Home Screen**
+    - On iPhone, open it in Safari and tap **Share › Add to Home Screen**. On Android, use the install banner, or choose **Install app** in your browser's menu
     - It opens full-screen with your agency's name and icon
+    - The main pages are in a bar at the bottom of the screen, and the **AI Copilot** opens as a sheet from the bottom
+    - Clients can also choose **Install this app** and **Turn on notifications** in their account menu
 
     See [Integrations & Extras](./notifications/integrations#installable-app).
   </Tab>
@@ -65,7 +67,7 @@ graph TD
 
 <Steps>
   <Step title="Enter your workspace address" icon="building" titleType="p">
-    Under **Workspace address**, enter your workspace name, its eidoncore.com address, or your agency's own domain. Don't know it? Tap **Find your workspace**, enter your email, and confirm with the six-digit code we send you.
+    Under **Workspace address**, enter your workspace name, its eidoncore.com address, or your agency's own domain. If you don't know it, tap **Don't know your address? Find it by email**, enter your work email, type the six-digit code we send you, and choose your workspace.
   </Step>
 
   <Step title="Sign in" icon="log-in" titleType="p">
@@ -73,7 +75,7 @@ graph TD
   </Step>
 
   <Step title="Lock with biometrics" icon="shield-check" titleType="p">
-    Turn on Face ID or fingerprint in **Account Security** to protect the app.
+    Turn on the Face ID or fingerprint lock in the app's **Settings**, under **Account**. The app then asks for it each time it opens.
   </Step>
 </Steps>
 
@@ -83,7 +85,7 @@ Sign-in copes with weak connections, so a slow or patchy network doesn't break i
   If you belong to several workspaces, you can switch from the app. You'll be asked for that workspace's password (and two-factor code, if it uses one).
 </Callout>
 
-When you sign out, change your password, or are removed from a workspace, the app is signed out within seconds. **Sign out of all devices** signs the app out too.
+When you sign out, change your password, or are removed from a workspace, the app is signed out within seconds. **Log out of all devices** in the app's **Settings** signs you out everywhere.
 
 ---
 
@@ -95,10 +97,23 @@ The tab bar depends on your role. Tabs for areas you don't have permission for a
 |------|------|
 | **Owner, Admin, PM** | Home · Tasks · Projects · Organizations · Chat · More |
 | **Accountant** | Home · Invoices · Reports · Organizations · More |
-| **Team Member** | Home · Tasks · Projects · Chat · More |
+| **Agency Member** | Home · Tasks · Projects · Chat · More |
 | **Client contacts** | Home · Projects · Requests · Messages · More |
 
-On narrow screens, **Tasks** moves into **More**. Client contacts find tasks and billing in **More**. The **Capture inbox** and **Client portal** are in **More** too.
+On very narrow screens, **Tasks** moves into **More**.
+
+### What's in More
+
+**More** lists every other area your role can open, with a search field at the top:
+
+| Group | What you'll find |
+|-------|------------------|
+| **Work** | Support tickets, Time tracking, Notifications and Capture inbox, plus any of Tasks, Projects or Chat that isn't a tab |
+| **Clients and revenue** | Organizations, Proposals, Invoices, Services and Intake forms |
+| **Workspace** | Reports, Files, Team, Automations, Integrations, Plan and Client portal |
+| **Support** | Settings and Send feedback |
+
+Clients see **Your organization** instead, with Billing, Proposals, Services, My services, Cart, My account and Members.
 
 ---
 
@@ -106,11 +121,14 @@ On narrow screens, **Tasks** moves into **More**. Client contacts find tasks and
 
 Home shows what matters right now:
 
-- **A greeting** and your day at a glance
-- **Needs you** — things waiting for you
-- **Up next** — what's due soon, and anything overdue
+- **A greeting** and what to focus on
 - **Quick create** — **New task**, **New ticket** and **Track time**
+- **Up next** — what's due soon, and anything overdue
+- **Needs attention** — what's at risk or waiting on your team
+- **Overview**, your projects in motion, and **What's happening**
 - **Search** and your **notifications inbox**
+
+Clients get their own Home: **Needs you** (approvals, files and payments waiting for them), what's waiting on someone else, **My projects**, **Updates**, and shortcuts such as **Pay invoices** and **Services**. The **+** button starts a new request.
 
 ---
 
@@ -129,20 +147,42 @@ Home shows what matters right now:
 ### Organizations, Projects and Clients
 
 - **Organizations** show the client's health with the reasons behind it, next steps, activity, contracts and documents
-- **Projects** have **Updates** with project health, approvals and file requests
-- **Clients** get a Home with **Needs you**, can review approvals, upload requested files, read updates and send new requests
+- **Projects** have tabs for tasks, milestones, files, docs, updates with project health, approvals and file requests
+- **Clients** can review approvals, upload requested files, read updates and send new requests
 
 ### Conversations
 
 The app has the same conversations as the web — see [Messaging](./messaging). You can use **Needs reply**, **Unreads**, **Activity** and **Saved**, **Send later**, the waiting chip, **Turn into work**, translation, decisions and acknowledgements, threads, catching up, forwarding, and each conversation's notification level.
 
-### Documents and Invoices
+### Proposals, Invoices and Files
 
-Sign documents with the signature pad, preview documents, and share invoice PDFs from your phone.
+- **Proposals**: your team can follow the pipeline, send reminders, extend or withdraw a proposal and start a new version. To write the document or change its lines and prices, use a larger screen.
+- **Signing**: clients tap **Review and sign**. The proposal opens in the phone's browser, where they read, sign and pay as usual.
+- **Invoices**: clients can pay in the app, and you can share an invoice's PDF.
+- **Files**: preview documents without leaving the app.
+
+### AI on Your Phone
+
+The phone app has AI help in conversations (catch up, summarize a thread, draft or rewrite a reply, translate, turn messages into work) and on invoices (explain an invoice, improve a line's wording, write a reminder). The [AI Copilot](./ai-copilot) itself is in the web app, which also works in your phone's browser.
+
+If you use the [AI Connector](./settings/ai-connector), you can approve or deny what your AI assistant asks for in the app's **Notifications**.
 
 ### No Connection
 
-The app needs a connection to save changes. When you're offline, a banner tells you that changes need a connection.
+The app needs a connection to save changes. When you're offline, a banner tells you, and changes can't be saved until you reconnect.
+
+### What to Do on the Web
+
+Some things need the web app, on a computer or in your phone's browser:
+
+- The AI Copilot
+- Writing a proposal's document, lines and prices (best on a computer)
+- Building an automation (in the app you can see your automations and switch them on or off)
+- Connecting integrations and setting up the AI Connector
+- Adding a domain, setting up your own email server, and the email log
+- Security policies, including the AI switches
+- Changing your EidonCore plan
+- Quiet hours
 
 ---
 
@@ -163,16 +203,19 @@ sequenceDiagram
 
 - **Nothing lost** — even if your phone closes the app, the elapsed time stays correct
 - **Works across devices** — start a timer in your browser and stop it from your phone, or the other way round
+- **Pause and resume** — then tap **Stop and log** to save the time
 - **Log time** — add time entries and mark them billable or not
+- **See your totals** — for today, this week and this month
 
 ---
 
 ## Push Notifications & Deep Linking
 
 - **Grouped and color-coded** — notifications are grouped and marked by priority
-- **Act right away** — use **Done** or **Snooze 1 hour** on the notification
+- **Act right away** — use **Done** or **Snooze 1 hour** on the notification, or **Reply** on a chat message
+- **Notifications inbox** — sorted into **Needs you**, **Updates**, **Snoozed** and **Done**. Swipe one to mark it done or snooze it, and approve, reply or start a timer without opening the record
 - **Deep links** — tapping a notification opens the exact screen: the task, ticket, conversation or invoice
-- **Quiet hours** — non-critical push notifications respect the quiet hours in **Settings › Notifications**
+- **Quiet hours** — non-critical push notifications respect the quiet hours you set in **Settings › Notifications** in the web app
 
 ### Notifications follow the account on the phone
 
@@ -184,4 +227,6 @@ A phone's notifications belong to the account signed in on it. Only that account
 
 ## Your Account
 
-From the app you can open the Terms and Privacy pages and delete your account.
+In the app's **Settings** you can switch workspace, change your theme and language, manage your password, two-factor authentication and sessions, choose your notifications, open the Terms and Privacy pages, and log out.
+
+**Delete account** starts a 14-day grace period before your account is removed.

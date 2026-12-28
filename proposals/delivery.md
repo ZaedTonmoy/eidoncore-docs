@@ -1,33 +1,31 @@
 ---
 title: "Delivery & Tracking"
-description: "Send proposals, manage share links, track client engagement, follow the proposal lifecycle, and handle client actions."
+description: "Review and send proposals, let follow-ups go out for you, see how clients read them, and answer every client response."
 ---
 
-Once a proposal is built, deliver it to clients, track their engagement, and handle their response — all from the proposal detail page.
+Once a proposal is written, check it, send it to the right people, and follow it until your client answers. Everything happens on the proposal itself.
 
 ---
 
 ## Proposal Lifecycle
 
-Proposals follow a structured lifecycle from creation to completion:
-
 ```mermaid
 stateDiagram-v2
     [*] --> Draft
-    Draft --> Pending_Review: Submit for review
-    Pending_Review --> Draft: Rejected (with feedback)
-    Pending_Review --> Sent: Approved & sent
-    Draft --> Sent: Send directly
-    Sent --> Viewed: Client opens
-    Viewed --> Accepted: Client accepts
+    Draft --> In_review: Send for review
+    In_review --> Draft: Changes requested or recalled
+    In_review --> Sent: Approve and send
+    Draft --> Sent: Send now or scheduled
+    Sent --> Viewed: Client opens it
+    Viewed --> Accepted: Client signs
     Viewed --> Declined: Client declines
-    Viewed --> Counter: Client counters
-    Sent --> Withdrawn: Agency withdraws
-    Sent --> Expired: Auto-expire
-    Withdrawn --> Draft: Reactivate
-    Withdrawn --> Revised: Revise
-    Revised --> Sent: Re-send
-    Counter --> Draft: Address & edit
+    Viewed --> Changes_requested: Client requests changes
+    Viewed --> Expired: Validity ends
+    Sent --> Expired: Validity ends
+    Changes_requested --> Replaced: You send a new version
+    Sent --> Withdrawn: You withdraw it
+    Withdrawn --> Sent: Reactivate
+    Expired --> Sent: Extend
     Accepted --> [*]
 ```
 
@@ -35,32 +33,32 @@ stateDiagram-v2
 
 | Status | Meaning |
 |--------|---------|
-| **Draft** | Work in progress — not yet sent to the client |
-| **Pending Review** | Submitted for internal review before sending |
-| **Sent** | Delivered to the client and awaiting response |
-| **Viewed** | Client has opened and viewed the proposal |
-| **Accepted** | Client has accepted and signed |
-| **Declined** | Client has declined (with reason) |
-| **Counter** | Client submitted a counter-proposal |
-| **Expired** | Past the expiry date without a response |
-| **Withdrawn** | Agency pulled back the proposal. **Reactivate** returns it to Draft |
-| **Revised** | Updated version created (linked to previous version) |
+| **Draft** | Being written. The client can't see it |
+| **In review** | Waiting for an Owner or Admin to approve it |
+| **Sent** | With the client, not opened yet |
+| **Viewed** | The client has opened it |
+| **Changes requested** | The client asked for changes |
+| **Accepted** | The client signed |
+| **Declined** | The client said no, with a reason |
+| **Expired** | The validity ended without an answer |
+| **Withdrawn** | You pulled it back. The client's link no longer works |
+| **Replaced** | A newer version was sent |
 
 ---
 
 ## Internal Review
 
-For team oversight, proposals can be submitted for **internal review** before sending to the client:
+Anyone who can edit a proposal but not send it, such as a Project Manager, clicks **Send for review**. Owners and Admins can also require a review for every proposal in **Settings › Proposals**.
 
 <Steps>
-<Step title="Submit for review" icon="send">
-The proposal creator submits it for review. Status changes to **Pending Review**.
+<Step title="Send for review" icon="send">
+Click **Send for review** and add a note if you like. The proposal is locked while it waits, and Owners and Admins are notified. Need to change something? Click **Recall from review**.
 </Step>
-<Step title="Review & decision" icon="check-circle">
-An Owner or Admin reviews the proposal and either **approves** it (ready to send) or **rejects** it with feedback (returns to Draft).
+<Step title="The reviewer decides" icon="check-circle">
+The reviewer sees what changed since the last review, side by side, and chooses **Approve and send**, **Approve**, or **Request changes** with a note.
 </Step>
 <Step title="Send to client" icon="mail">
-Once approved, the proposal can be sent to the client.
+An approved proposal is ready to send. If somebody edits it after the approval, it needs a new one.
 </Step>
 </Steps>
 
@@ -68,84 +66,148 @@ Once approved, the proposal can be sent to the client.
 
 ## Sending a Proposal
 
-When you send a proposal, the organization's active contacts receive a notification and an email with the proposal attached as a PDF, in their language. Choose **Send now** or schedule it.
+Click **Review & send** (or press `Ctrl`/`⌘` + `Enter`).
 
-### Scheduling
+<Steps>
+<Step title="Checks" icon="list-checks">
+The proposal is checked for you. Some points only warn, and others stop the send until you fix them: a line without a price, nobody who can sign, AI text you haven't accepted, or a payment plan that doesn't cover the total. **Fix** takes you to the spot.
+</Step>
+<Step title="Recipients" icon="users">
+Choose who gets it. Everyone gets their own personal link, as a **Signer** or with a **Copy** to read.
+</Step>
+<Step title="Message" icon="pencil">
+Check the subject and message, or let AI write them. The **E-mail preview** tab shows what arrives. The PDF is always attached.
+</Step>
+<Step title="Send or schedule" icon="send">
+Click **Send now**, or **Schedule** a date and time in the client's time zone. You can cancel a schedule until it goes out.
+</Step>
+</Steps>
 
-Schedule a proposal to go out at a future date and time. It's sent automatically at that time.
+Once sent, that version is locked, so you and your client always look at the same document. To change it, [start a new version](#version-history).
 
-### Reminders
+### Proposals prepared by AI
 
-Send a reminder to clients who haven't responded yet.
+If your AI assistant prepares a proposal for sending, it waits for a person. Open it and click **Check & send**, or discard it. Prices set by an outside AI tool need your tick on **I checked these prices** first.
 
 ---
 
-## Share Links
+## Follow-ups
 
-After the first send, **Copy Share Link** gives you the client's link to the proposal. Anyone with the link can open it without signing in.
+Every proposal has a **follow-up plan** that writes to your client so you don't have to. The standard plan sends:
+
+- a **nudge** 3 days after sending, if nobody has opened it
+- a **reminder** 2 days before it expires
+- an **expiry notice** on the day it expires
+
+Follow-ups go out on weekdays between 9:00 and 17:00 in the client's time. Any answer stops the plan, and a question pauses it until you reply.
+
+Change the plan for one proposal with **Change** next to **Follow-up** when you send it, or on the proposal afterwards. You can add steps on a date or a few days after the last open, or get a notification yourself. Change the plan for every new proposal in **Settings › Proposals**.
+
+### Send a reminder yourself
+
+Click **Remind**, pick the people and edit the message. You can remind a client about the same proposal once every 24 hours.
+
+---
+
+## Your Client's Link
+
+After you send a proposal, the **Client link** card on its page shows the link with a **Copy link** button. Anyone with the link can read the proposal without signing in. To answer it, they use the personal link from their email or sign in.
 
 **How long a link works:**
 
 - While the proposal is open, until **120 days after its validity ends**
-- After the client accepts or declines, for **90 days** after that decision
+- After the client signs or declines, for **90 days** after that decision
 
 When a link has ended, the client sees **"This link has ended"**.
 
-**Managing the link:** team members who can edit the proposal find a **Share link** card in the **Settings** tab, showing when the link ends:
+### Share links
 
-- **Extend 30 days** — keeps the same link working for another 30 days
-- **Replace link** — the current link stops working at once and shows **"This link was replaced"**. The new link is copied for you to send
+Click **Manage** next to **Recipients** in the proposal's details to manage the links:
+
+- **Add people**: send it to more people, as a signer or with a copy
+- Turn off one person's link, or replace all links
+- **Extend 30 days**: keeps the same link working for another 30 days
+- **Replace link**: the current link stops working at once and shows **"This link was replaced"**. The new link is copied for you to send
+
+---
+
+## The Proposal Page
+
+A sent proposal opens with four tabs: **Document**, **Activity**, **Engagement** and **Versions**. On the right, the **Next step** card tells you in one sentence where things stand and gives you the best next action:
+
+| What happened | What you can do |
+|------|------|
+| Sent or opened, no answer | **Remind**, **Extend** or **New version** |
+| The client asked a question | **Reply** |
+| The client asked for more time | **Give more time**, or reply |
+| The client asked for changes | **Start version 2**, **Keep this version**, or reply |
+| Expired | **Extend** opens it again, or **Reopen as new version** |
+| Declined | **Reopen as new version** |
+| Accepted | **Convert to project**, **Issue invoice**, **Send payment reminder** or **Download signed PDF** |
+
+The ⋯ menu has the rest: **Duplicate**, **Save as template**, **Archive** and **Withdraw**.
+
+### Withdraw and reactivate
+
+**Withdraw** stops the client's link. Add a reason for your team, and choose whether to email the client. **Reactivate** makes the same link work again, sets the proposal back to **Sent**, and tells everyone who had it.
 
 ---
 
 ## Client Actions
 
-Org Owners, Org Admins, and contacts marked as approver or primary contact can accept, decline or counter. Org Members can view the proposal and join the discussion.
+Your client sees the same page from the link and in their portal, under **To answer**, **Answered** or **Expired**. Org Owners, Org Admins, and contacts marked as approver or primary contact can sign, decline or request changes. Org Members can read, ask questions and ask for more time.
 
 ### Accept & Sign
 
-Clients review the proposal, pick any optional items or package tier, then accept. They always **type their full name**, and can also **draw** a signature.
+Clients tick the options they want, choose a package or quantity, and see the total change. **Review and sign** takes them through three steps: check the summary, confirm who they are, and sign by typing or drawing their name. They sign in or create an account to do this. Somebody who can't sign clicks **Ask a signer** to email the link to a colleague who can.
 
-The acceptance records the name, signature, IP address, time, and a fingerprint of the accepted document for a complete audit trail.
+If something is due at signing, they can **Pay now** by card or choose a bank transfer. Afterwards they see the next steps and can download the signed copy.
+
+You see the signature with the name, date, IP address, device and a fingerprint of the signed document.
 
 ### Decline
 
-Clients can decline a proposal with a reason, which is sent back to you.
+Clients choose a reason: price, timing, scope, another agency, or something else. They can undo it within 30 minutes. You can record your own reason too: the proposal asks **What won it?** or **Why was it lost?** for 14 days after it closes, and the answers appear in your [reports](/reports).
 
-### Counter-Proposal
+### Request Changes
 
-Clients can submit a **counter-proposal** with a message explaining what they'd like changed. Address it by editing the proposal and sending it again.
+Clients choose **Request changes** and say which parts they'd like to be different. You reply, keep the version as it is, or start a new one. They can also take the request back and sign.
 
-### Request Extension
+### Ask for More Time
 
-When a proposal is close to its expiry date, the client can **Request Extension**, with an optional message. You're notified, and can approve it by adding 1 to 90 days (7 by default). A banner on the proposal shows the request.
+Clients choose **Ask for more time** and can suggest a date. You're notified and click **Give more time** to accept it or pick another date. The client gets an email with the new date. When a proposal has expired, they can ask you to reopen it; the prices are hidden until you do.
 
-### Discussion
+### Questions
 
-Clients and your team can comment on the proposal in its discussion thread.
+**Ask a question** starts a conversation on the proposal. You get a notification and answer with **Reply**.
 
 ---
 
-## Analytics
+## Engagement
 
-The **Analytics** tab on any proposal shows engagement data:
+The **Engagement** tab shows your team how the proposal is read:
 
-| Metric | Description |
+| What you see | When |
 |--------|-------------|
-| **Total Views** | How many times the proposal has been viewed |
-| **Time to First View** | How quickly the client opened the proposal after it was sent |
-| **Time to Decision** | How long between first view and acceptance or decline |
-| **Device Breakdown** | Desktop, Mobile, Tablet or Unknown |
-| **View Timeline** | Chart showing when views occurred |
+| How often it was opened, when, on which device, and through whose link | Always |
+| Time per section, options they tried, PDF downloads | Only if the reader allowed it on the page |
 
-Each view is counted once per browser tab. Views by your team and by email link scanners aren't counted.
+For clients in the European Economic Area, the UK or Switzerland, and clients without a country on their record, only opens are recorded.
+
+Visits by your team, by email scanners, and of less than 3 seconds aren't counted. Owners and Admins can switch reading detail off for the whole workspace in **Settings › Proposals**.
+
+### Signals
+
+Signals are plain facts from fixed rules: **Not opened**, **Reading, not answering**, **Pricing focus**, **Tried options**, **Going cold** and **Due at signing unpaid**. Click **Why stalled?** if you'd like AI to sum up what may be holding the client back and draft a follow-up. It only runs when you click it.
 
 ---
 
 ## Version History
 
-When you **revise** a withdrawn or counter-addressed proposal, a new version is created. The versions stay linked, so you can compare what changed between them.
+Click **New version** (or **Start version 2** after a change request) to make a draft copy of a sent proposal. Your client hears nothing while you edit, and can still sign the old version until you send the new one. Once you send it, the old one becomes **Replaced** and its page points your client to the new version.
 
-Archive proposals you no longer need to keep the list tidy; **Unarchive** brings them back.
+The **Versions** tab compares any two versions: what was added, removed or changed, and what it does to the price.
+
+Archive proposals you no longer need to keep the list tidy. Restore them any time.
 
 > **See also:** [Proposal Basics](/proposals/overview) for creating and building proposals · [Conversion & Billing](/proposals/conversion) for turning accepted proposals into projects and invoices

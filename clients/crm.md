@@ -24,7 +24,7 @@ Your plan's features are listed in **Settings › Plan & Billing**.
 
 ## Client Health
 
-Every Active or Paused organization gets a health score from 0 to 100, updated daily. Other stages show **Not scored**. Health is available on every plan.
+Every Active or Paused organization gets a health score from 0 to 100, updated daily. Other stages show **Not scored**, and a new client with no projects, invoices or contact yet shows **Not enough data yet**. Health is available on every plan.
 
 | Health | Score |
 |--------|-------|
@@ -54,7 +54,7 @@ Click the health chip on a record (or **Why** in the list's quick view) to see *
 
 When the score changes, **Why did it change?** uses AI to put the change into words. The score itself is always rule-based.
 
-<Callout kind="danger">
+<Callout kind="info">
 When an organization moves to Watch or Churn risk, agency owners and the account manager are notified. They're told again when it recovers.
 </Callout>
 
@@ -149,7 +149,7 @@ Without Advanced CRM, Extract from notes keeps a summary note and tasks only.
 
 **AI › Client summary** drafts an update for the client about the last 7 days or last month, written in the client's language. Edit the subject, opening, sections and closing, check the sources, and click **Preview as the client sees it**. Then:
 
-- **Save as [month] report**: saves a draft client report you send from **Reports**
+- **Save as [month] report**: saves a draft client report you send from **Delivery › Reports** on the organization, or from [Reports](../reports)
 - **Share as update**: posts it as a project update; you pick the project and its health
 - **Copy**: copy the text
 

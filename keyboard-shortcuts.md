@@ -53,9 +53,10 @@ Press `G`, then a second key within a moment, to jump to a page. Pages your role
 
 Press `⌘K` or click the search box in the header. The palette:
 
-- **Searches** tasks, projects, organizations, invoices, team members, proposals and task lists.
+- **Shows** your pinned and recently opened organizations and projects before you type.
+- **Searches** tasks, projects, organizations, invoices, tickets, team members, proposals and task lists.
 - **Navigates** to any page your role can open. Pages your plan doesn't include show a lock.
-- **Creates**: New Task, New Organization, New Project, New Ticket and New Invoice.
+- **Creates**: New Task, New Organization, New Project, New Proposal, New Invoice and New Ticket.
 - **Asks AI**: choose **Ask AI Copilot**, or type three or more characters and pick **Ask AI: "…"** to send your text straight to the Copilot (when AI is available in your workspace).
 - **Quick actions** (agency team): add a next step for a client, log a call, post an update, draft a project update, catch up on a client or project, preview the portal as a client, open triage, re-engagement drafts and the portfolio timeline.
 
@@ -129,6 +130,25 @@ Press `Tab`, then a second key straight away. These don't fire while you are typ
 | `X` | Select |
 | `Enter` | Open |
 
+### Calendar, Timeline and Portfolio Dates
+
+Move dates without the mouse. `Tab` to a task in the task **Calendar** or **Timeline**, or to a project's due date handle in the **Portfolio timeline**, then:
+
+| Shortcut | Action |
+|----------|--------|
+| `←` / `→` | Move by a day |
+| `↑` / `↓` | Move by a week (tasks) |
+| `Shift` + arrow | Change the end date (tasks); move by a week (portfolio) |
+| `Alt` + arrow | Change the start date (tasks) |
+| `Enter` | Save (portfolio) |
+| `Esc` | Undo |
+
+### Project Docs
+
+| Shortcut | Action |
+|----------|--------|
+| `⌘S` | Save the document |
+
 </Tab>
 <Tab title="Organizations" icon="users">
 
@@ -151,6 +171,7 @@ Press `Tab`, then a second key straight away. These don't fire while you are typ
 |----------|--------|
 | `[` / `]` | Previous or next tab |
 | `←` / `→` | Move between tabs while the tab bar has focus |
+| `Home` / `End` | First or last tab while the tab bar has focus |
 
 </Tab>
 <Tab title="Invoices" icon="credit-card">
@@ -189,6 +210,35 @@ Works while the list has focus.
 
 Keys only act when that action is available for the invoice.
 
+### Invoice Editor
+
+| Shortcut | Action |
+|----------|--------|
+| `⌘S` | Save now |
+| `⌘⇧Enter` | Review & send |
+| `⌘P` | Open the exact PDF |
+| `/` | Add from your offerings and other sources |
+| `⌘Enter` | Add a line below |
+| `Enter` in **Rate** | Add a line below |
+| `⌘D` | Duplicate the line |
+| `⌘⇧↑` / `⌘⇧↓` | Move the line up or down |
+| `⌘⇧Backspace` | Delete the line |
+
+</Tab>
+<Tab title="Offerings" icon="box">
+
+| Shortcut | Action |
+|----------|--------|
+| `/` | Focus search |
+| `N` | New offering |
+| `J` / `K` | Next or previous offering |
+| `X` | Select |
+| `Shift+↑` / `Shift+↓` | Select a range |
+| `Enter` | Open |
+| `E` | Edit |
+| `V` | View in your store |
+| `Esc` | Clear selection |
+
 </Tab>
 <Tab title="Proposals & Tickets" icon="file-text">
 
@@ -198,7 +248,28 @@ Keys only act when that action is available for the invoice.
 |----------|--------|
 | `/` | Focus search |
 | `N` | New proposal |
-| `1` / `2` / `3` | Table, cards or pipeline view |
+| `1` / `2` / `3` | Table, board or cards view |
+| `J` / `K` | Next or previous proposal |
+| `Space` | Quick view |
+| `X` | Select (`Shift+X` selects a range) |
+| `Enter` | Open |
+| `Esc` | Clear the search or selection |
+
+### Proposal Editor
+
+| Shortcut | Action |
+|----------|--------|
+| `/` | Insert a block |
+| `↑` / `↓` | Select the previous or next block |
+| `Enter` | Edit the selected block |
+| `Esc` | Stop editing |
+| `Alt+↑` / `Alt+↓` | Move the block |
+| `⌘D` | Duplicate the block |
+| `⌘Backspace` | Delete the block |
+| `⌘Z` / `⌘⇧Z` | Undo or redo |
+| `⌘⇧P` | Preview as client |
+| `⌘Enter` | Review & send |
+| `⌘J` | Ask AI |
 
 ### Tickets
 
@@ -207,6 +278,7 @@ Keys only act when that action is available for the invoice.
 | `/` | Focus search |
 | `N` | New ticket (needs permission to create tickets) |
 | `Enter` / `Space` | Open the focused ticket |
+| `A` in **Triage** | Accept the checked suggestions |
 
 </Tab>
 <Tab title="Messaging" icon="message-circle">
@@ -217,6 +289,10 @@ Keys only act when that action is available for the invoice.
 |----------|--------|
 | `Enter` | Send |
 | `Shift+Enter` | New line |
+| `⌘B` / `⌘I` | Bold or italic |
+| `⌘⇧X` | Strikethrough |
+| `⌘⇧8` / `⌘⇧7` | Bulleted or numbered list |
+| `⌘⇧9` | Quote |
 
 ### Conversation
 

@@ -5,6 +5,115 @@ description: "All notable changes, new features, improvements, and bug fixes acr
 
 All notable changes to the EidonCore platform.
 
+<Update label="2026-12-28" description="A Simpler Settings Menu & a Demo You Can Try" tags={["Settings", "Email"]}>
+
+> Related settings now sit together, and anyone can try EidonCore in a private copy of a sample agency before signing up.
+
+### 🚀 New
+- Public demo: open a private copy of the sample agency Lumen Lane Studio, with no sign-up. Your copy is deleted when you leave ([how it works](./getting-started#try-the-demo-first))
+
+### ✨ Improved
+- Settings: **Email** (Sending, Design, Email log), **Team & roles** (Members, Roles & Permissions) and **Security** (Policies, Audit Log) are one menu item each, with tabs at the top
+- Settings: the email look of your brand moved from Branding to **Email › Design**, and the default language and project defaults moved to **Agency profile**
+- Settings: search opens the right tab, and the branding preview and mail server pages are translated in all six languages
+
+</Update>
+
+<Update label="2026-12-27" description="See Every Email Sent, Turn Off the Rest & Write Docs in Your Projects" tags={["Email", "Projects", "AI"]}>
+
+> Owners and Admins can see every email the workspace sent and stop the ones nobody needs, and your team and clients can write documents inside a project.
+
+### 🚀 New
+- Email log: every email your workspace sent in the last 90 days, who it went to and whether it arrived ([Emails your workspace sends](./notifications/config#emails-your-workspace-sends))
+- Turn off emails by kind, service or client, for the client's people, your team or everyone, and turn them back on at any time. Sign-in, security and plan emails, emails sent by hand and notices before a charge always go out
+- Project docs: write, share and download documents in a project, as PDF or Word. Clients can write their own ([Writing Docs](./projects#writing-docs))
+- AI Connector: your AI assistant can read the email log and, with your approval, turn emails off or on. It can also write and share project docs
+
+### 🐛 Fixed
+- A file dropped into a list or a second line of a comment no longer stays on "Uploading…"
+- Closing a menu with **Esc** no longer closes the panel behind it
+
+</Update>
+
+<Update label="2026-12-21" description="Clearer Reminders, Translations & AI Briefs" tags={["Billing", "Messaging", "Proposals"]}>
+
+> Small fixes to reminders, AI translation and proposals.
+
+### ✨ Improved
+- Proposals: the client's link has its own card with **Copy link** on the proposal's page
+- AI Connector: your AI assistant can correct a task comment it wrote
+
+### 🐛 Fixed
+- Invoices: every short code in the reminder composer shows the value the email will carry
+- Messages: AI Translate answers in the language you chose
+- Proposals: a new proposal from an **AI brief** is drafted as expected, and tells you when it couldn't be
+- Comments: **Send** waits until a pasted file has finished uploading
+
+</Update>
+
+<Update label="2026-12-17" description="Bigger Files" tags={["Files", "Plans"]}>
+
+> Files can now be as large as your plan allows, up to 50 MB.
+
+### ✨ Improved
+- Upload files of up to 5 MB on Free, 25 MB on Pro and 50 MB on Enterprise. Large files upload straight to storage, so they are quicker and more reliable
+
+### 🐛 Fixed
+- Buttons with an outline stay visible when your brand color is close to the background
+
+</Update>
+
+<Update label="2026-12-15" description="A More Reliable AI Copilot" tags={["AI", "Team"]}>
+
+> Copilot actions keep every detail you gave, and answers point at the right record.
+
+### ✨ Improved
+- Copilot: conversations in **History** can be carried on, and answers are about the record you have open
+- Team: each member shows when they were last active
+
+### 🐛 Fixed
+- Copilot: tasks, tickets, messages and invoice drafts it prepares keep their priority, dates, people, clients and rates
+
+</Update>
+
+<Update label="2026-12-11" description="v9.17.0 — Richer Portal Announcements, Bug Reports From Your AI Assistant & Phone Permissions That Match the Web" tags={["Client Portal", "AI", "Mobile", "Services"]}>
+
+> Portal announcements take formatting and links and open the client home, your AI assistant can post them and report bugs, the phone app follows the same role rules as the web, and Write with AI drafts a whole offering, cover included.
+
+### 🚀 New
+- Portal announcements use the rich text editor: bold, lists and links (which open in a new tab), up to 20,000 characters; older plain-text announcements keep their line breaks
+- AI Connector: your AI assistant can post, change or delete portal announcements (Clients module, with your approval), and report a bug or read your bug reports as the Report a bug button does
+- Offerings: Write with AI suggests a cover image in your brand colour, added only when you apply it
+
+### ✨ Improved
+- Announcements now open the client home, full width above everything else, instead of sitting at the bottom of the side column
+- Offerings: Write with AI drafts the whole offering in one go for your review: category, a full What you get, How it works, FAQ, Not included, policy, delivery instructions or an intake form, and add-on ideas (created as private drafts without a price)
+
+### 🐛 Fixed
+- Phone app: people without access to invoice amounts no longer see them in invoice lists and stats, proposals or purchases; Project Managers and Team Members see the total of the invoices they created
+- Phone app: the Revenue and Time reports, editing or deleting an organization, the timer project picker, turning a ticket into a task and the automation switch follow the same permissions as the web
+- Phone app: client contacts can no longer open team-only conversations, and a client never sees a staff member's email address on a ticket
+- Offerings: Write with AI no longer falls back to the offline draft so often, and no longer copies your notes into the Summary and Description
+- Offerings: in Quick create, typing in Describe the offering no longer moves the cursor to Name
+
+</Update>
+
+<Update label="2026-12-09" description="A New Way to Write Proposals & a Wider AI Connector" tags={["Proposals", "AI"]}>
+
+> Proposals are written on the page your client will read, follow up by themselves and show how they are read, and AI assistants can work in more of your workspace.
+
+### 🚀 New
+- Proposals: a page editor with blocks, saved sections, starters, package choices and payment plans ([Proposals](./proposals/overview))
+- Proposals: follow-ups that go out for you, reviews before sending, versions you can compare, and personal links for each signer ([Delivery](./proposals/delivery))
+- Proposals: a list with table, board and cards, a quick view, **Chase today**, engagement and signals
+- Reports: the **Proposals** view shows what you win, what you lose and why
+- AI Connector: more tools for projects, tasks, tickets, messages, offerings and proposals, with approvals you can answer together
+
+### ✨ Improved
+- Audit log: a **via AI** tag and a **Via AI only** filter show what was done through an AI assistant
+
+</Update>
+
 <Update label="2026-11-30" description="v9.16.1 — Phone Notifications Follow the Phone" tags={["Mobile", "Notifications"]}>
 
 > After an iPhone is reinstalled or a phone is handed to someone else, its notifications move to the account now signed in, once the updated app confirms the phone.

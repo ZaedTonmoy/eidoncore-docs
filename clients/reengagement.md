@@ -65,9 +65,9 @@ Each AI draft uses one run of your monthly [AI allowance](../ai-copilot#your-ai-
 
 ## The Review Queue
 
-Open the queue from the **Re-engagement drafts** button on the Organizations list (it shows how many cards are waiting), or after a run with **Review drafts**. The queue is yours: you only see the drafts you created.
+Open the queue from the **Re-engagement drafts** button on the Organizations list, or after a run with **Review drafts**. The button shows how many cards are waiting, and appears once there is at least one. The queue is yours: you only see the drafts you created.
 
-Each card shows the client, the reason (for example *No contact for 42 days* or *Agreement ends 31 Jan*), the facts used, and the draft's **To**, **Language**, **Subject** and **Message**.
+Each card shows the client, the reason (for example *No contact for 42 days* or *Agreement ends 31 Jan*), the facts used, and the draft's **To**, **Language**, **Subject** and **Message**. Click **Review** on a card to open it.
 
 ### Editing a Draft
 

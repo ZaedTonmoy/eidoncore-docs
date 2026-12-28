@@ -39,12 +39,15 @@ Many notifications let you act right where they are:
 |--------------|---------|
 | Unassigned task or ticket | **Assign to me** |
 | Task assigned to you | **Start timer** |
-| Comment, ticket reply or chat message | **Reply** (into the comment thread, the ticket or the conversation) |
+| Comment, ticket reply or chat message | **Reply** (into the comment thread, the ticket or the conversation). Press **Ctrl+Enter** (**⌘+Enter** on a Mac) to send |
 | Chat message | **React** with 👍 ✅ 🎉 ❤️ |
 | Client approval | **Approve** or **Request changes** |
 | Follow-up reminder | **Complete follow-up** |
+| Request from your AI assistant | **Approve** or **Deny**, one by one or several at once |
 
 Anything involving money always opens the item itself — there are no money actions in the inbox.
+
+When an AI assistant connected through the [AI Connector](../settings/ai-connector#ai-approvals) wants to delete, send or change something important, its request waits here for 10 minutes. Nothing runs until you approve it. If it asks for several things together, tick the ones you agree with and choose **Approve all**, **Approve some, deny the rest**, or **Deny all**.
 
 ### Notifications that resolve themselves
 
@@ -70,8 +73,8 @@ Default delivery mode depends on your role:
 
 | Role | Default mode |
 |------|-------------|
-| Owner, Admin, PM, Organization Owner | Instant |
-| Accountant, Team Member, Organization Member | Daily |
+| Owner, Admin, PM, Organization Owner, Organization Admin | Instant |
+| Accountant, Agency Member, Organization Member | Daily |
 
 You can change this in **Settings › Notifications**.
 
@@ -94,13 +97,17 @@ Important account emails, such as security alerts, still arrive.
 
 If an address bounces or is reported as spam, EidonCore stops sending notification emails to it.
 
-> To send from your own address, see [Settings](../settings/branding#email-smtp-setup).
+### See What Was Sent, or Stop It
+
+Owners and people who manage settings can see every email the workspace sent in the last 90 days, and turn off kinds of email for a client, for the team, or for everyone, in **Settings › Email › Email log**. See [Emails your workspace sends](./config#emails-your-workspace-sends).
+
+> To send from your own address, use **Settings › Email › Sending**. See [Email (SMTP) Setup](../settings/branding#email-smtp-setup).
 
 ---
 
 ## Push Notifications
 
-Get notifications on your computer or phone even when EidonCore isn't open. Push notifications include **Done** and **Snooze 1 hour** buttons. Turn them on in **Settings › Notifications**. See [Integrations & Extras](./integrations#browser-push-notifications) and [Mobile](../mobile).
+Get notifications on your computer or phone even when EidonCore isn't open. Push notifications include **Done** and **Snooze 1 hour** buttons. Turn them on in **Settings › Notifications**, or choose **Turn on notifications** in the client portal's account menu. See [Integrations & Extras](./integrations#browser-push-notifications) and [Mobile](../mobile).
 
 ---
 
@@ -117,7 +124,7 @@ Every notification has a priority:
 
 ### Critical Events (P1)
 
-- **Payment failed**, **Payment disputed** and **Autopay charge failed**
+- **Payment failed** and **Payment disputed**
 - **Ticket SLA breached** and **Ticket escalated**
 - **Automation failed**
 - **Budget alert** at 100%

@@ -3,7 +3,9 @@ title: "Settings Overview"
 description: "Navigate settings with search, manage your account profile, and configure agency-level information."
 ---
 
-Configure your account, brand your workspace, set up email delivery, connect integrations, and manage your plan. Open **Settings** from your account menu.
+Configure your account, brand your workspace, set up email delivery, connect integrations, and manage your plan. Open **Settings** with the gear in the header, or press `G` then `S`.
+
+The first page has shortcuts to your **Profile**, **Security** and **Notifications**, and to the **Changelog**. If your plan includes the audit log, agency staff also see **Recent Settings Changes**: who changed what, and when.
 
 ---
 
@@ -14,10 +16,17 @@ The settings sidebar is grouped into sections. You only see the sections and pag
 | Section | Pages | Who sees it |
 |---------|-------|-------------|
 | **Account** | Profile, Security, Notifications | Everyone |
-| **Agency** | Agency Profile, Branding, Email (SMTP), Domains, Roles & Permissions, Security, Audit Log | Owners and Admins (the Manage agency settings permission) |
-| **Workspace** | Integrations, Tickets, Templates, Custom Fields, Messaging, Invoices | Each page appears for members whose permissions cover it |
-| **Billing** | Plan & Billing | The agency owner, plus members with the Manage plan permission (read-only) |
-| **About** | Changelog | Agency staff. In a white-label workspace, only the owner |
+| **Agency** | Agency profile, Branding, Email, Domains, Team & roles, Security, Plan & Billing | Owners and Admins. Anyone else sees only the pages their role allows: an Accountant sees **Plan & Billing** (read-only) |
+| **Workspace** | Integrations, Tickets, Templates, Custom Fields, Messaging, Invoices, Proposals | Each page appears for members whose permissions cover it. Everyone sees Integrations, client users too |
+| **Changelog** | At the bottom of the list | Agency staff. In a white-label workspace, only the owner |
+
+Three items open several related pages, shown as tabs at the top:
+
+| Item | Tabs |
+|------|------|
+| **Email** | **Sending**, **Design**, **Email log** |
+| **Team & roles** | **Members**, **Roles & Permissions** |
+| **Security** (under Agency) | **Policies**, **Audit Log** |
 
 Pages your plan doesn't include (for example **Domains** or **Audit Log**) carry a lock mark in the sidebar, and the page explains what the feature is and that your plan doesn't include it.
 
@@ -30,7 +39,7 @@ The settings sidebar includes a **keyword-based search** to help you find any se
 1. Type in the search bar at the top of the settings sidebar
 2. Results match both page titles and deep content keywords (form labels, toggle names, feature names), in your language
 3. Click a result to go straight to that setting — the matching section is **highlighted with a flash animation** so you can spot it immediately
-4. For pages with tabs (e.g., Branding › Email, Invoices, Client Portal), search results open the correct tab
+4. For pages with tabs (e.g., Branding › Client Portal, or Email › Design), search results open the correct tab
 
 Search results are scoped to your role — you'll only see settings you have permission to access.
 
@@ -51,7 +60,9 @@ Accessible to all users under **Settings › Account**.
 | **Timezone** | Your local timezone for timestamps and scheduling |
 | **Language** | **English**, **Español**, **Français**, **Deutsch**, **日本語** or **বাংলা**, or the agency default. Applies to the app, notifications and emails |
 
-Profile also holds your **guided tours** (pause, resume or replay the walkthroughs) and the **Single-key shortcuts** switch for keyboard shortcuts.
+Click **Save Changes** when you're done.
+
+Under **Guided tours and onboarding** you can **Open setup guide**, **Pause all tours** (or **Turn tours back on**) and **Reset all page tours** to see them again.
 
 ### Display Preferences
 
@@ -61,16 +72,17 @@ Customize how the interface looks for you.
 |---------|---------|---------|-------------|
 | **Font Size** | Small, Medium, Large | Medium | Adjusts text size across the interface |
 | **UI Density** | Comfortable, Compact | Comfortable | Compact tightens spacing to fit more content on screen |
+| **Single-key shortcuts** | On, Off | On | Single-letter keyboard shortcuts on lists. See [Keyboard Shortcuts](../keyboard-shortcuts#single-key-shortcuts) |
 
 <Callout kind="info">
-Changes apply instantly and persist across sessions. Your display preferences do not affect what other users see.
+Click **Save Changes** under Display Preferences to apply them. They stay on until you change them, and don't affect what other users see. To switch between light and dark, use **Appearance** in the account menu.
 </Callout>
 
 ### Security
 
 Under **Settings › Account › Security** you can:
 
-- **Change your password** — Requires your current password. Passwords are per workspace, so changing it here doesn't change it in your other workspaces
+- **Change your password** — Requires your current password, and signs out your other sessions. Passwords are per workspace, so changing it here doesn't change it in your other workspaces
 - **Turn on two-factor authentication (2FA)** with an authenticator app, and regenerate your recovery codes
 - **See where you're signed in** and sign out other devices, or every device (this also signs out the phone app)
 - **Review your security activity** — sign-ins, password and 2FA changes, and sign-outs
@@ -84,19 +96,21 @@ Under **Settings › Account › Security** you can:
 |---------|---------|
 | **Email Notifications** | On / Off |
 | **In-App Notifications** | On / Off |
+| **Emails from** your workspace | On / Off. Shown if you belong to more than one workspace |
 | **Push Notifications** | Turn on for this browser or device |
 | **Digest Frequency** | Instant, Daily, or Weekly |
 | **Quiet Hours** | A start and end time when non-critical notifications are muted |
 | **Scope** | All, Only Mine, or My Projects |
 | **Per-Category Toggles** | Choose email and in-app delivery for each notification category |
+| **Personality** | Wording, celebrations, sounds, a morning email and Friday wins |
 
-**View history** opens your notification history.
+**View History** opens your notification history.
 
 > **See also:** [Notifications](../notifications/overview) for how notifications work
 
 ### Data & Privacy
 
-- **Export Data** — Download your personal data in this workspace as a JSON file: profile, preferences, security log, time entries, tasks, comments, messages, uploaded file details, notifications, activity and AI conversations.
+- **Export Account Data** — Click **Export** to download your personal data in this workspace as a JSON file: profile, preferences, security log, time entries, tasks, comments, messages, uploaded file details, notifications, activity and AI conversations.
 - **Request Account Deletion** — Removes you from this workspace after a **14-day grace period**. You're signed out on every device at once, and you can cancel until the date shown. Your personal data is erased once you no longer belong to any workspace.
 
 <Callout kind="alert">
@@ -117,24 +131,28 @@ Accessible to **Owners** and **Admins** under **Settings › Agency**.
 
 | Setting | Description |
 |---------|-------------|
-| **Agency Name & Logo** | Your agency's name and logo |
-| **Contact Info** | Address, phone, and reply-to email |
+| **Agency Name** and **Agency Logo** | Your agency's name and logo |
+| **Email (Reply-to)**, **Phone**, **Address** | Your contact details. The email is the address people's replies go to |
 | **Business Information** | Legal business name, tax / VAT ID, and the tagline shown on printed invoices |
-| **Defaults** | Default currency and default timezone for new records |
+| **Defaults** | **Default Currency** and **Default Timezone** for new records, and **Default Language** for everyone who hasn't chosen their own, clients included |
 | **Legal** | Links to **your own** Terms of Service and Privacy Policy. Your storefront, quote form, checkout and proposals link to them. Add both — a document left empty is named without a link |
 
-The workspace's **default language** for new members is set under **Settings › Agency › Branding** (Brand Identity tab).
+The **Project defaults** card on the same page sets how often **Status updates** are due and whether **New docs and files start shared with the client**. These save at once, and you can change either for a single project on its **Settings** tab. See [Projects](../projects).
 
 ### Other Agency Pages
 
 | Page | What it covers | Learn more |
 |------|---------------|------------|
-| **Branding** | Logos, colors, fonts, email, invoice and portal branding, white label | [Branding & Email](./branding) |
-| **Email (SMTP)** | Your own sending server | [Branding & Email](./branding#email-smtp-setup) |
+| **Branding** | Logos, colors, fonts, invoice and portal branding, white label | [Branding & Email](./branding) |
+| **Email › Sending** | Your own sending server, and replies by email | [Branding & Email](./branding#email-smtp-setup) |
+| **Email › Design** | Sender name, logos, signature and footer of your emails, with previews | [Branding & Email](./branding#email-design) |
+| **Email › Email log** | Every email your workspace sent, and which ones are turned off | [Emails your workspace sends](../notifications/config#emails-your-workspace-sends) |
 | **Domains** | Custom domains for your client portal and store | [Branding & Email](./branding#custom-domains) |
-| **Roles & Permissions** | Built-in and custom roles | [Roles & Security](./roles) |
-| **Security** | Workspace security policies, AI features, closing the workspace | [Policies & Auditing](../security/policies) |
-| **Audit Log** | Who changed what, and when | [Policies & Auditing](../security/policies#audit-logging) |
+| **Team & roles › Members** | Change what each team member can do, and invite people | [Team](../team#managing-a-member) |
+| **Team & roles › Roles & Permissions** | Built-in and custom roles | [Roles & Security](./roles#roles-permissions) |
+| **Security › Policies** | Workspace security policies, AI features, closing the workspace | [Policies & Auditing](../security/policies) |
+| **Security › Audit Log** | Who changed what, and when | [Policies & Auditing](../security/policies#audit-logging) |
+| **Plan & Billing** | Your plan, usage, monthly allowances, billing history and data export | [Plans & Billing](./billing) |
 
 ---
 
@@ -144,16 +162,16 @@ These pages appear for members whose permissions cover them:
 
 | Page | What it covers |
 |------|---------------|
-| **Integrations** | Stripe, Slack, Gmail & email, accounting (QuickBooks / Xero) and the [AI Connector](./ai-connector). See [Integrations](./integrations) for everything EidonCore connects to |
-| **Tickets** | Ticket statuses, response templates, assignment rules, default responders and forms |
-| **Templates** | Project templates and proposal templates |
-| **Custom Fields** | Extra fields for organizations |
-| **Messaging** | Chat settings, including whether clients can read and answer conversations by email |
-| **Invoices** | Numbering, ways to get paid, reminders, late fees and other invoice defaults |
+| **Integrations** | Stripe, Slack, Gmail & email, accounting (QuickBooks) and the [AI Connector](./ai-connector). See [Integrations](./integrations) for everything EidonCore connects to |
+| **Tickets** | Default responders, ticket statuses, response templates, assignment rules and forms. See [Tickets](../tickets/features) |
+| **Templates** | Project templates. Proposal templates are in **Proposals › Templates** |
+| **Custom Fields** | The extra fields every organization shows in its details. See [Organizations](../clients/overview#custom-fields) |
+| **Messaging** | What clients see in chat, your reply-time target, how long messages can be edited, and chat by email. See [Messaging](../messaging) |
+| **Invoices** | Numbering, ways to get paid, reminders and other invoice defaults. See [Invoicing](../invoicing/overview) |
+| **Proposals** | Design, language, validity, signing, follow-ups and review for new proposals. See [Proposals](../proposals/overview) |
 
 ---
 
-## Billing & Changelog
+## Changelog
 
-- **Settings › Plan & Billing** — Your plan, usage, monthly allowances, billing history and data export. See [Plans & Billing](./billing).
-- **Settings › Changelog** — What's new, improved and fixed in each release.
+**Settings › Changelog** shows what's new, improved and fixed in each release.

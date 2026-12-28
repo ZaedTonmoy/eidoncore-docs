@@ -89,20 +89,21 @@ Select organizations with the checkboxes (or `X`) to open the bulk bar:
 | **Change status** | Move all selected organizations to a stage, with an optional reason |
 | **Change manager** | Assign an account manager |
 | **Add tag** / **Remove tag** | Tag or untag the selection |
+| **Draft re-engagement…** | AI drafts a check-in for each selected client that has gone quiet. See [Re-engagement Drafts](./reengagement) |
 | **Export selected** | Download the selection as CSV |
 | **Delete** | Delete the selection after you type the count to confirm |
 
 Organizations that have projects, invoices, contracts, proposals or tickets are never deleted in bulk. Archive them instead.
 
 <Callout kind="info">
-Changing many organizations at once is part of Advanced CRM. Export stays available on every plan.
+Changing many organizations at once is part of Advanced CRM. Export stays available on every plan, and re-engagement drafts need AI to be on for your workspace.
 </Callout>
 
 ### Import, Export, Merge and Tags
 
 - **Export**: download the current page or all matching organizations as CSV
-- **Import**: upload a CSV. Company Name is required; website, industry, status, country, lead source, tags and a contact are optional. Map the columns, preview the first rows, and import. If an organization already exists, its row is skipped but its contacts are still added
-- **Merge**: combine two duplicate organizations into one
+- **Import**: upload a CSV. Company Name is required. Website, industry, status, country, lead source, tags, notes, company size, currency, billing email, expected budget and a contact are optional. Map the columns, preview the first rows, and import. If an organization already exists, its row is skipped but its contacts are still added
+- **Merge**: combine two duplicate organizations. Pick the one to keep and the one to remove, check the list of what moves, then confirm. Everything moves to the one you keep, and the other is deleted for good
 - **Tags**: create, rename, recolor or delete tags. Deleting a tag removes it from every organization
 
 ### Keyboard Shortcuts
@@ -174,7 +175,7 @@ Header buttons: **Message**, **Ask about this client** (AI), and **New** for a n
 | **Commercial** | Proposals, Invoices, Time & billing, Products & services |
 | **Files** | All files, Documents, and Brand kit & vault |
 | **People** | Contacts, portal access and seats |
-| **Settings** | Portal settings, announcements, email domains, the organization's URL, and the danger zone |
+| **Settings** | Welcome message, announcements, portal seats, requests by email, email domains, the organization's URL, and the danger zone |
 
 You only see the tabs and sections your role can read.
 
@@ -186,7 +187,7 @@ The panel beside the tabs (the **Details** sheet on small screens) holds the org
 |-------|--------|
 | **Key people** | Primary, billing and approver contacts, and portal users |
 | **Relationship** | Status, Manager, Customer since, Last contact, Lead source |
-| **Agreement** | Start and end dates, renewal (Automatic or Manual), notice period, SLA tier |
+| **Agreement dates** | Start and end dates, renewal (Automatic or Manual), notice period, SLA tier |
 | **Pipeline** | Deal value, probability, weighted value, close date, deal source, expected budget |
 | **Expansion** | Upsell probability, expansion value, notes |
 | **Money** | Currency, payment terms, billing email, tax ID, outstanding, MRR |
@@ -198,7 +199,7 @@ Pipeline, Expansion and Money are shown only to people with financial access. Th
 
 ### Custom Fields
 
-Define your own fields in **Settings › Workspace › Custom fields**. Types: **Text**, **Number**, **Date**, **One choice**, **Several choices** and **Link**. They appear on every organization's facts panel.
+Define your own fields in **Settings › Custom Fields**. Types: **Text**, **Number**, **Date**, **One choice**, **Several choices** and **Link**. They appear on every organization's facts panel.
 
 ### Pin
 
@@ -249,7 +250,7 @@ The **People** tab lists everyone you work with at the company. Filter by **Prim
 
 ### Portal Access
 
-From a person's panel you can **Send invite** (or **Resend invite**), send a password reset link, deactivate or reactivate their login, delete them, or **View as** them. A person who works with several of your client companies has one login and switches between companies in the portal. Their portal role applies to every company.
+From a person's panel you can **Send invite** (or **Resend invite**), send a password reset link, deactivate or reactivate their login, or delete them. The workspace Owner can also **View as** them, to see the portal the way they do. A person who works with several of your client companies has one login and switches between companies in the portal. Their portal role applies to every company.
 
 **Share portal** gives you the portal address (your custom domain once it's verified), ready-made invitation text and a QR code to download.
 
@@ -285,12 +286,15 @@ The People tab shows how many of the organization's portal seats are used. Your 
 
 ## Related
 
-<Columns cols="3">
+<Columns cols="2">
 <Card title="CRM & Intelligence" icon="kanban" href="./crm">
 Health, needs attention, activity, next steps and AI briefs.
 </Card>
+<Card title="Re-engagement Drafts" icon="sparkles" href="./reengagement">
+AI drafts a check-in for each client that has gone quiet. You send each one.
+</Card>
 <Card title="Contracts & Services" icon="file-text" href="./contracts">
-Agreements, contracts, purchases and time billing.
+Agreements, contracts, purchases, client reports and time billing.
 </Card>
 <Card title="Client Portal" icon="globe" href="../client-portal/overview">
 What your clients see when they sign in.

@@ -3,7 +3,7 @@ title: "Sales & Quote Requests"
 description: "Track orders from every source, deliver digital products, follow up on quote requests, and see abandoned checkouts."
 ---
 
-Go to **Offerings › Sales** to see everything you've sold. The page has three tabs: **Orders**, **Quote requests** and **Abandoned checkouts**.
+Go to **Offerings › Sales** to see everything you've sold. The page has three tabs: **Orders**, **Quote requests** and **Abandoned checkouts**. Everyone who can view offerings can open Sales; the Quote requests tab needs **Edit services**, and amounts show only to people with financial access.
 
 <Callout kind="info">
 Sales is available on the plans that include the store (**Pro** and **Enterprise**).
@@ -13,7 +13,7 @@ Sales is available on the plans that include the store (**Pro** and **Enterprise
 
 ## Orders
 
-A sale is an agreement created in the period you're looking at, at the price the client agreed to.
+A sale is an agreement created in the period you're looking at, at the price the client agreed to. Search by buyer or offering, or narrow the list with the filters.
 
 ### Filters
 
@@ -32,14 +32,14 @@ The table shows **Date**, **Buyer**, **Offerings**, **Source**, **Amount** and *
 
 ### The Order Drawer
 
-Click an order to see the buyer, where the sale came from (with a link to the cart link, proposal or quote request), the total, and each line with links to its project and invoice, or **Open in Billing**. It also shows who sent the onboarding form and when.
+Click an order to see the buyer (with **Open client**), where the sale came from (with a link to the cart link, proposal or quote request), the total, and each line with links to its project and invoice, or **Open in Billing**. It also shows who sent the onboarding form and when.
 
 Team members with **Edit services** can:
 
 - **Mark delivered** — the client is told their download is ready
 - **Mark not delivered**
 - **Resend the download email**
-- Add internal notes
+- Add internal notes and **Save notes**
 
 To change an agreement's status, dates or renewal, use **Billing › Subscriptions**.
 
@@ -65,11 +65,14 @@ Owners and team members with **Edit services** are notified, and the visitor get
 | **Won** | The client went ahead |
 | **Lost** | It didn't go ahead |
 
-The list shows **Name**, **Company**, **Offering**, **Budget**, **Received** and **Status**. Open a request to see every detail and:
+The list shows **Name**, **Company**, **Offering**, **Budget**, **Received** and **Status**. A question that isn't about one offering shows as **General enquiry**. Use the status tabs or the search to find a request, then open it to see every detail and:
 
 - **Create organization** (as a lead) or **Link to an existing organization**. Requests aren't matched to clients automatically.
-- **Draft proposal with AI** — builds a proposal with lines from your catalog at catalog prices. Lines it can't price are marked "Needs a price". If AI isn't available, you get a template to fill in.
-- **Reply by email**
+- **Draft proposal with AI** — available once the request is linked to an organization. It builds a proposal with lines from your catalog at catalog prices. Lines it can't price are marked "Needs a price". If AI isn't available, you get a template to fill in.
+- **Reply by email** — opens your email app with the subject filled in
+- Change the **Status**
+
+Once a request has a proposal, it shows how that's going (**Proposal: Draft**, **Sent**, **Won** or **Lost**), with a link to open it. **Out of date** means a catalog price on the proposal has changed since. You can also start from the other side: in **Proposals**, click **New** and choose **Quote request**. See [Proposals](/proposals/overview).
 
 ---
 

@@ -32,6 +32,7 @@ The store lives at `/catalog/offerings`. Two shortcut views list only one kind o
 - **Featured** — up to 6 offerings you pick
 - **Sections** — your categories, or sections you arrange yourself
 - **All offerings** with search and filters for **Type**, **Billing**, **Price** and **Sort**
+- **Your services** — signed-in clients also see what they already have, with hours or credits left
 - **How it works** — three steps
 - **Help me choose** (optional) — up to 3 questions; the answers recommend offerings or families. It uses no AI and stores nothing.
 
@@ -52,22 +53,22 @@ A sticky buy box shows the price and period, the allowance, the deliverables, **
 
 ## Storefront Settings
 
-Go to **Offerings › Storefront** to set up the store. You need to be the owner or have the **Edit services** permission. A live preview updates as you work.
+Go to **Offerings › Storefront** to set up the store. You need to be the owner or have the **Edit services** permission. A **Preview** beside the settings shows the top of your store with your unsaved changes. Click **Save changes** to put them live, or **View store** to open the store.
 
 | Section | What you set |
 | --- | --- |
-| **Identity** | Store title (up to 40 characters), website, theme (system, light or dark) |
+| **Identity** | Store title (up to 40 characters), your website (your logo links there), and light or dark |
 | **Hero** | Headline, subtext, image, primary and secondary button (browse, request a quote, book a call, or none) |
 | **Trust lines** | Up to 4 short lines |
 | **Sections** | Which sections appear and in what order |
 | **Featured** | Up to 6 offerings |
 | **How it works** | Three steps |
-| **Policy** | Cancellation and refund policy, shown on offering pages |
+| **Default policy** | Cancellation and refund policy, shown on every offering page that has no policy of its own |
 | **Contact** | Email, phone, booking link and reply promise |
-| **Quotes** | Turn quote requests on or off, and up to 6 budget ranges |
-| **Voice** | Tone and writing samples the AI uses when it drafts copy. Never shown to visitors |
-| **Embeds** | Up to 10 domains allowed to show your [embeds](#embeds) |
-| **Help me choose** | The questions and the offerings each answer points to |
+| **Quote requests** | Turn quote requests and questions on or off, and set up to 6 budget choices |
+| **AI voice** | A tone (plain, friendly, premium or technical) and up to 3 sample paragraphs the AI writer follows. Never shown to visitors |
+| **Help me choose** | Up to 3 questions, and the offerings or families each answer points to |
+| **Embeds** | Up to 10 domains allowed to show your pricing table, and the [embed codes](#embeds) |
 
 ---
 
@@ -90,7 +91,7 @@ A "What happens next" page shows the new project and onboarding form, or the dow
 
 ### Guest Checkout
 
-Visitors without an account can buy too. Checkout starts with their email, then first and last name, an optional company, and an optional **Create a password now**. If they skip the password, they get an emailed link to set one. Their account and organization are created for them, and they accept your terms before paying.
+Visitors without an account can buy too. Someone who already has an account is asked for their password and carries on with the same purchase. Checkout starts with their email, then first and last name, an optional company, and an optional **Create a password now**. If they skip the password, they get an emailed link to set one. Their account and organization are created for them, and they accept your terms before paying.
 
 - **One currency per cart.** Offerings in a different currency can't share a cart.
 - **Price lock.** A guest checkout charges and records the price shown at checkout.
@@ -148,7 +149,12 @@ Cart links sell at your catalog prices. For custom prices or a signature, send a
 
 ## Embeds
 
-Put a buy button or a family's pricing table on your own website. Copy the code from **Share › Embed** on an offering, or from **Storefront › Embeds**. Embeds work only on the domains you allow in Storefront settings.
+Put your store on your own website. Copy the code from **Share › Embed** on an offering, or from **Storefront › Embeds**, and paste it where it should appear.
+
+- **Buy button** — opens the offering in a new tab. Add `data-action="checkout"` to the code to go straight to checkout.
+- **Pricing table** — shows a published family: the tier cards, the period switch and the comparison. It appears only on websites you allow, so add your domain under **Allowed domains** first (for example `agency.com`, or `*.agency.com` for every subdomain).
+
+The offering has to be published and public. Embeds set no cookies.
 
 Embeds are part of **Pro** and **Enterprise**.
 
@@ -156,7 +162,7 @@ Embeds are part of **Pro** and **Enterprise**.
 
 ## The Client's Offerings Page
 
-Clients find everything they bought under **Offerings** in the portal. Products and services are grouped, and past purchases are collapsed.
+Clients find everything they bought under **Offerings** in the portal. Products and services are grouped, and past purchases stay folded until they click **Show past services**.
 
 Each service has its own page with:
 

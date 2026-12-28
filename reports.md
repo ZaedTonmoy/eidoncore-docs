@@ -13,11 +13,11 @@ Navigation adapts to who is viewing and what they may see:
 
 | Audience | Group | Views |
 |----------|-------|-------|
-| **Agency** | — | **Overview** |
+| **Agency** | — | **The overview** |
 | **Agency (financial access)** | **Financial performance** | **Revenue & payments**, **Profitability**, **Expenses**, **Time & utilization** |
 | **Agency** | **Delivery & support** | **Projects & tasks**, **Support** |
 | **Agency** | **Clients & growth** | **Organizations**, **Proposals**, **Client reports** |
-| **Client users** | — | **Overview** |
+| **Client users** | — | **The overview** |
 | **Client users** | **Delivery & support** | **Projects & tasks**, **Team contribution**, **Support** |
 | **Client users** | **Shared with you** | **Your reports** |
 
@@ -41,7 +41,7 @@ Client users' own report views are available on every plan; **Your reports** sho
 
 ### 1. Overview
 
-A starting point for the business, delivery and the details behind them: payments recorded, amount invoiced, current projects, task progress, time entries and the billable share of hours, with a delivery pulse, invoice collection and links into each deeper report.
+A starting point for the business, delivery and the details behind them: payments recorded, amount invoiced, current projects, task progress, time entries and the billable share of hours, with a delivery pulse, invoice collection and **Go deeper** links into each report. Staff without financial access see tasks and hours instead of money.
 
 The overview uses record creation dates for payments, invoices, tasks and time in the period; project counts are a current snapshot.
 
@@ -68,6 +68,8 @@ How recorded time is spread across people, projects and organizations, the billa
 
 The **Revenue & payments** view also includes collection metrics, each with its definition: **Collected**, **Collection rate**, **Outstanding**, **Collection effectiveness (CEI)**, **DSO**, **Best possible DSO**, **Average days delinquent**, **Paid on time**, **Days to pay**, **Billing lag**, **Unbilled work** and **Written off**, plus the sent → viewed → paid funnel, promises kept, the aging trend and which payment reminders worked.
 
+**How clients pay** adds the Stripe fees you paid, an estimate of the card fees you avoided through bank payments, instalments paid on time, late-fee income, early-payment discounts and how quickly each payment method pays you.
+
 #### Profitability Basis
 
 Choose the **Revenue basis**:
@@ -75,7 +77,7 @@ Choose the **Revenue basis**:
 - **Invoiced (Billed)**: total billed amounts
 - **Collected (Cash)**: cash actually received
 
-**Direct cost coverage** shows revenue divided by direct costs on the chosen basis. Organizations are ranked by gross profit, and values below zero indicate a loss.
+**Direct cost coverage** shows revenue divided by direct costs on the chosen basis. Organizations are ranked by gross profit, and values below zero indicate a loss. Switch between organizations and projects, and use the **Profitability detail** table to sort, expand and export every row.
 
 #### Currencies
 
@@ -108,8 +110,44 @@ Money is shown in one currency at a time and is never converted or summed across
 ### 4. Clients & Growth
 
 - **Organizations**: your client portfolio, organizations added in the period, and paid amounts by organization
-- **Proposals**: proposals awaiting a decision, days from sending to acceptance and the proposal creation trend
-- **Client reports**: create a draft report for an organization, review it, then share it with your client. Every report stays in the library
+- **Proposals**: what you win, what you lose and why (see below)
+- **Client reports**: a library of every report you made for your clients, with the ones still in draft (see below)
+
+#### Proposals
+
+The view opens with your win rate, proposals awaiting a decision, the value of the open pipeline and the average days to accept. Under it:
+
+| Section | What It Shows |
+|---------|---------------|
+| **Won and lost** | Proposals that closed in the period, counted by the day they closed: won, lost, win rate and days from sending to signature |
+| **Open pipeline by expiry week** | Open proposals by the week they expire, one bar per currency |
+| **Won and lost in this period** | The latest closed proposals, with their outcome and reason |
+| **By service**, **By owner**, **By template** | Where you win most, by what you sell, who sells it and which template was used |
+| **By reason** | The reasons your team chose, and the reason a client gave when declining |
+| **New and returning clients** | Whether you win more from new clients or existing ones |
+
+**Win rate** is won ÷ (won + declined + expired). Withdrawn proposals are left out, and a rate shows only once at least 5 proposals were answered. Amounts show only to people with financial access.
+
+#### Client Reports
+
+A client report sums up a month, quarter or year for one client: their projects, finished work, hours, support tickets, an invoice snapshot, what comes next and a note from your team. It is a saved snapshot, so it doesn't change after you create it.
+
+<Steps>
+<Step title="Open the client" icon="building">
+Go to the client's record and open **Delivery › Reports**. In the library, **Choose an organization** takes you to your clients.
+</Step>
+<Step title="Generate the report" icon="file-plus">
+Click **Generate New Report**, choose **Monthly**, **Quarterly** or **Yearly** and the period, then click **Generate Report**. It opens as a draft that only your team can see. There is one report per client for each period.
+</Step>
+<Step title="Check it" icon="eye">
+**Client preview** shows the report as the client will see it. If something is wrong, click **Delete Draft** and generate it again.
+</Step>
+<Step title="Send it" icon="send">
+Click **Send to Client**. The client gets an email and a notification, and finds the report under **Your reports** in their portal.
+</Step>
+</Steps>
+
+The library in **Reports › Client reports** lists every report with its status: **Draft**, **Sent** or **Viewed**. Reports are not sent on a schedule; you create and send each one. The invoice snapshot is included only when the person who creates the report can see invoices.
 
 ---
 
@@ -130,10 +168,12 @@ Client portal users see reporting scoped to their own organization:
 - **Projects & tasks**: project stages, task progress and overdue tasks
 - **Team contribution**: the people working on their account and the time they contributed
 
+These two views and the overview show the whole account to date, so they have no period selector.
+
 </Tab>
 <Tab title="Your Reports" icon="file-text">
 
-- Reports your agency shared with them, with the latest one first and unread ones marked
+- Reports your agency shared with them, with the latest one first and unread ones marked. Filter them by **All**, **Unread** or **Viewed**
 
 </Tab>
 </Tabs>
@@ -146,11 +186,11 @@ Client portal users see reporting scoped to their own organization:
 
 Filter reports with the period selector:
 - **Presets**: 7 days, 30 days (default), 90 days, this month, last month, 12 months or all time
-- **Custom range**: pick a start and end date with **Edit dates**
+- **Custom range**: click **Edit dates**, pick a start and end date, then click **Apply dates**
 
 ### Data Tables
 
-Detail tables support search, sorting and pagination.
+Detail tables support search, sorting and pagination. Some long lists show only the latest rows on screen; the CSV export has them all.
 
 ### Export
 
@@ -168,11 +208,11 @@ On **Time & utilization**, filter by team member, organization, project or billa
 
 | Permission | What It Allows | Default Roles |
 |------------|---------------|---------------|
-| **View Reports** | Open the Reports workspace | Owner, Admin, Project Manager, Accountant, and client Org roles (their own organization) |
+| **View Reports** | Open the Reports workspace, and create and send client reports | Owner, Admin, Project Manager, Accountant, and client Org roles (their own organization) |
 | **Financial views** | Revenue, profitability, expenses and time (needs access to invoices) | Owner, Admin, Accountant |
 | **Export Reports** | CSV exports and the print view | Owner, Admin, Accountant |
 
-Team Members don't have access to Reports by default.
+Agency Members don't have access to Reports by default. Project Managers see no money and can't export. In the client portal, Organization Members see the reports without amounts.
 
 ---
 

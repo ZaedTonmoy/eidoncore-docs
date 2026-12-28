@@ -36,7 +36,7 @@ The **Offerings** menu in the sidebar holds four pages:
 | **Cart links** | Ready-made carts you share with a client. See [Cart links](/services/catalog#cart-links) |
 | **Storefront** | Your store's look, sections, contact details and quote settings. See [Storefront settings](/services/catalog#storefront-settings) |
 
-Team members who can view offerings but can't create or edit them see the store the way clients see it (the catalog view) instead of the workspace, and don't get Cart links or Storefront.
+Team members who can view offerings but can't create or edit them see the store the way clients see it (the catalog view) instead of the workspace, and don't get Cart links or Storefront. They can open Sales, without the Quote requests tab.
 
 ---
 
@@ -50,18 +50,34 @@ Team members who can view offerings but can't create or edit them see the store 
 |---------|---------|
 | **Presets** | All, Services, Products, Drafts, Needs attention, Archived |
 | **Layouts** | **Table**, **Cards**, **Store order** (drag sections and offerings into the order clients see, and star up to 6 featured offerings) and **Families** |
-| **Filters** | Category, billing (one-time or recurring), visibility, price model, sort |
+| **Filters** | Category, billing (one-time or recurring), visibility, price model and state |
+| **Sort by** | Last updated, name, price, active clients, MRR, views, conversion or page score |
 | **Saved views** | Save the preset, search, filters, sort and layout. The workspace owner can share a view or make it the default |
 
-The table shows each offering's type, price, state, active clients, views and conversion over 30 days, and its **page score** from the Studio's publish checks. Money columns (MRR, sales) appear only for people with financial access.
+The table shows each offering's type, price, state, active clients, views and conversion over 30 days, and its **page score** from the Studio's publish checks. Money columns (MRR, sales) appear only for people with financial access. You can change an offering's name, category and visibility right in the table.
 
 **Needs attention** flags offerings with failing publish checks, unpublished draft changes, a page score under 60, reviews waiting for approval, or a live cart link holding an offering that can no longer be sold.
 
 ### Creating and Bulk Actions
 
-**+ New** creates a **service**. Its menu also offers **New product**, **Draft with AI**, **Duplicate…** and **From a starter template** (see [Quick create](/services/builder#quick-create)). Select several offerings to publish, unpublish, change visibility or category, or archive them in one step.
+**+ New** creates a **service**. Its menu also offers **New product**, **Draft with AI**, **Duplicate…** and **From a starter template** (see [Quick create](/services/builder#quick-create)). Select several offerings to publish, unpublish, change visibility or category, make a [family](/services/families), or archive them in one step.
 
 **Duplicate** makes a private draft copy with the same page and pricing. Clients, reviews, store figures, project templates and a digital product's file stay with the original.
+
+**Archive** takes an offering out of the store and stops its auto-renewing subscriptions from renewing. Clients keep what they have. An offering with clients or purchases can only be archived, not deleted.
+
+### Keyboard Shortcuts
+
+| Key | What it does |
+|-----|--------------|
+| `/` | Search |
+| `N` | Open the **New** menu |
+| `J` / `K` | Next / previous offering |
+| `X` | Select the offering |
+| `Shift` + `↑` / `↓` | Select several in a row |
+| `E` | Edit in the Studio |
+| `V` | View in the store |
+| `Esc` | Clear the selection |
 
 <Callout kind="tip">
 **Ask AI** is on every Offerings page, with suggested questions such as "Which offerings underperform?" and "Who should upgrade?". AI answers and drafts words; it never sets a price or publishes an offering for you.
@@ -88,7 +104,7 @@ In the Studio's **Delivery** section, a product has:
 
 | Field | Description |
 |-------|-------------|
-| **Delivery file** | Upload a file, pick one from your existing files, or paste an external link |
+| **Delivery file** | Upload a file (up to your plan's file size: 25 MB on Pro, 50 MB on Enterprise) or paste an external link, for example for a bigger file. The Agency Owner can also pick one from your existing files |
 | **Delivery instructions** | Shown to the buyer with the download |
 | **Requires manual fulfillment** | For something you deliver yourself, such as a custom licence key. The order shows **Delivery pending** until you mark it delivered in [Sales](/services/sales#the-order-drawer) |
 

@@ -106,6 +106,10 @@ Add hours, credits or tasks to a contract yourself as a free grant: in the contr
 
 Both sides see the full top-up history: amount, status (waiting, approved, paid, declined) and date.
 
+<Callout kind="info">
+A contract's price, rates and payments show only to team members with financial access. Others, such as Project Managers, see the usage without the amounts.
+</Callout>
+
 ---
 
 ## Contract Statuses
@@ -140,7 +144,7 @@ Recurring contracts renew automatically at the end of each period:
 - Unbilled usage-based and overtime time is gathered into a draft invoice
 - If the payment fails, the contract becomes **Past Due** and both sides are told
 
-Clients in a [family](/services/families#plan-changes) can change tier, switch billing period, pause, or stop renewing at the end of the period from their service page; changes take effect at the next renewal.
+Clients on a [family](/services/families#plan-changes) plan can stop renewing at the end of the period from their service page and, if you allow it, change tier, switch billing period or pause. Changes take effect at the next renewal.
 
 ---
 
@@ -164,4 +168,4 @@ The agency is notified
 
 Clients cancel from their service page (**Cancel service**), which first shows what cancelling means for them. Only people in the client's organization with billing access (by default the Organization Owner and Admin) can cancel or change plans.
 
-> **See also:** [Tasks](../tasks/collaboration#time-tracking) for task-level time tracking · [Projects](../projects#time-tracking) for project-level time tracking · [Tickets](../tickets/features#time-tracking--billing) for ticket-level time tracking · [Clients](../clients/contracts#time--billing) for organization-level time billing · [Invoicing](../invoicing/overview) for invoices · [Reports](../reports) for time reports
+> **See also:** [Tasks](../tasks/collaboration#time-tracking) for task-level time tracking · [Projects](../projects#time-budget) for project-level time tracking · [Tickets](../tickets/features#time-tracking-billing) for ticket-level time tracking · [Clients](../clients/contracts#time-billing) for organization-level time billing · [Invoicing](../invoicing/overview) for invoices · [Reports](../reports) for time reports

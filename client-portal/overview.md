@@ -25,7 +25,9 @@ Clients reach the portal at your workspace address (`yourslug.eidoncore.com`) or
 | **Organization Admin** | Projects, tasks, files, requests and messages. Approves deliverables. Sees and pays invoices |
 | **Organization Member** | Projects, tasks, files, requests and messages. No billing; approves only when asked |
 
-All three roles can see client reports. A person who works with several of your client companies has one login, switches between companies, and has the same role in each.
+All three roles can see client reports. Each person sees their company and role at the bottom of the menu, for example "Owner of Acme". A person who works with several of your client companies has one login and the same role in each.
+
+You can name one contact as the approver or primary contact. That person can answer approvals and proposals even with the Member role.
 
 ---
 
@@ -33,15 +35,24 @@ All three roles can see client reports. A person who works with several of your 
 
 ### Home
 
-**Home** opens with how many things need the client, projects in progress and the next delivery, with buttons to message your team or ask for support. If the account manager left a note, it shows here until the client dismisses it.
+**Home** opens with your announcements, if you have any. Below them it greets the client and shows how many things need them, projects in progress and the next delivery, with the buttons **Message your team** and **Request support**. If you wrote a welcome message, it shows here as a note from the account manager until the client dismisses it.
 
 | Section | What It Shows |
 |---------|--------------|
 | **Needs you** | Approvals, file requests, onboarding forms, overdue tasks, invoices, top-up requests, failed renewals, agreements ending, proposals, tickets and quotes waiting on them, new reports, and conversations waiting on the client |
 | **My projects** | Their projects and progress |
-| **Updates from [agency]** | Project updates you've shared |
+| **Updates from [agency]** | Project updates and reports you've shared. The client can switch to **My notifications** |
 
-A side column shows **Your team**, **Services**, **Billing**, what's **Coming up**, the latest report and announcements. Each item appears only for people who can act on it; for example, invoices show only to Owners and Admins.
+A side column shows **Your team**, **Services**, **Billing**, what's **Coming up** and the latest report. Each item appears only for people who can act on it; for example, invoices show only to Owners and Admins.
+
+### Announcements
+
+Announcements are cards at the top of the client's Home. Use them for news such as holidays or planned maintenance.
+
+- **For every client:** go to **Settings › Branding**, open the **Client Portal** tab and click **New announcement**
+- **For one client:** open the organization's **Settings** tab
+
+Enter a **Title** and a **Message**. You can set **Show until**, or **Pin to the top**. Click **Publish**. Clients can dismiss an announcement, and you see how many people did.
 
 ### Navigation
 
@@ -53,23 +64,23 @@ A side column shows **Your team**, **Services**, **Billing**, what's **Coming up
 | **Projects** | Everyone |
 | **Tasks** | Everyone |
 | **Requests** | Everyone |
-| **My services** | Everyone |
+| **Offerings** | Everyone. The services and products they have with you |
 | **Proposals** | Everyone, once the client has a proposal |
 | **Billing** | Owners and Admins |
 | **Reports** | Everyone |
 | **Company** | Everyone |
 
-On a phone, a bottom bar shows Home, Projects, Requests, Messages, then Billing or Company. Badges count unread messages, file requests, requests waiting on the client, unpaid invoices and new reports.
+The search box at the top finds projects, tasks, requests, invoices and proposals, as far as the person's role lets them see them. On a phone, a bottom bar shows Home, Projects, Requests, Messages, then Billing or Company. Badges count unread messages, file requests, requests waiting on the client, unpaid invoices and new reports.
 
 <Callout kind="tip">
-Hide navigation items in **Settings › Agency › Branding** on the Client Portal tab. Hiding Invoices hides Billing: Owners and Admins then see **My Account** in its place, where they reach their payments, and on a phone the last tab becomes Company.
+Hide navigation items in **Settings › Branding**, on the **Client Portal** tab under **Navigation Visibility**. Hiding Invoices or Billing hides **Billing**: Owners and Admins then see **My Account** in its place, where they reach their payments, and on a phone the last tab becomes Company. On the same tab, **Default Landing Page** sets the page clients see first.
 </Callout>
 
 ---
 
 ## Languages
 
-The portal is available in English, Spanish, German, French, Japanese and Bengali. Client screens and the emails clients receive follow each client's own language. German client screens use the formal *Sie* or neutral wording.
+The portal is available in English, Spanish, German, French, Japanese and Bengali. Client screens and the emails clients receive follow each client's own language, which they choose in **Settings › Profile**. German client screens use the formal *Sie* or neutral wording.
 
 ---
 
@@ -77,17 +88,22 @@ The portal is available in English, Spanish, German, French, Japanese and Bengal
 
 See the portal exactly as a client does before you share something.
 
-- Start from the organization header, its **People** tab, or a project header, and pick a portal user
-- A blue banner reads **Previewing [company] as [name]**. Everything is read-only
+- Click **Preview as client** in the organization's header, on a contact in its **People** tab, or in a project's header, and pick a portal user
+- A blue banner reads **Previewing [company] as [name]**. Everything is read-only. Use **Preview as** in the banner to switch to another person, and **Exit preview** to go back to where you were
 - Only the agency owner can preview, on the **Enterprise** plan. If your workspace requires two-factor sign-in, set it up first
+- The company needs at least one person with a portal login
 - Preview isn't available in the phone app
 
-**View as** on a person is for support work. It shows an amber banner and blocks approving, signing, paying, onboarding forms and file requests.
+**View as** is the older way to see the workspace as one person, and it also works for your own team members. It shows an amber banner, and every change is refused there too. See [View As](../settings/roles#view-as).
 
 ---
 
 ## Client Portal AI
 
-Clients can use AI in the portal: the assistant, help drafting tasks, tickets and messages, Ask AI, and invoice questions. Turn it off in **Settings › Agency › Security** with the **Client portal AI** switch; your team keeps AI either way. Under it, **Invoice questions** lets Organization Owners and Admins ask AI about an invoice.
+Clients can use AI in the portal: the assistant, help drafting tasks, tickets and messages, translating messages, Ask AI, and invoice questions. The AI only sees what that client can see.
+
+Clients can also connect their own AI assistant, such as Claude or ChatGPT, in **Settings › Integrations › AI Connector**. It works in their name and never sees your internal notes. It never pays or signs anything. Answering an approval, or changing the company's people, waits for the client's own OK. This needs the AI Connector to be on for your workspace. See [Clients and the AI Connector](../settings/ai-connector#clients-and-the-ai-connector).
+
+Turn all of this off in **Settings › Agency › Security** with the **Client portal AI** switch; your team keeps AI either way. Under it, **Invoice questions** lets Organization Owners and Admins ask AI about an invoice.
 
 Client AI use comes out of your plan's AI allowance, with clients able to use up to a fifth of it.

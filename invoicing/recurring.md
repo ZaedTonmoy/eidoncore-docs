@@ -1,6 +1,6 @@
 ---
 title: "Recurring Invoices"
-description: "Automate billing with recurring invoice schedules that make, send and charge invoices for you."
+description: "Automate billing with recurring invoice schedules that make and send invoices for you."
 ---
 
 ## Recurring Invoices
@@ -8,7 +8,7 @@ description: "Automate billing with recurring invoice schedules that make, send 
 A recurring schedule makes a new invoice on a regular cycle — as a draft for you to review, or sent automatically. Schedules use the same lines, units, tax and designs as one-off invoices.
 
 <Callout kind="info">
-Recurring invoices are available on **Pro** (up to 20 active schedules) and **Enterprise** (unlimited).
+Recurring invoices are available on **Pro** (up to 20 schedules, counting paused and ended ones) and **Enterprise** (unlimited).
 </Callout>
 
 ### Making an Invoice Recurring
@@ -29,9 +29,9 @@ Open the **Repeat** panel in the invoice editor and click **Make recurring** (sa
 
 Each invoice keeps the template's design, language, tax settings and bill-to details. If the person who set a schedule to send automatically loses the right to send, the next invoice is kept as a draft and they are alerted.
 
-### Charging Automatically
-
-Turn on **Charge the saved card automatically** on a schedule to charge each new invoice to the client's saved card on its issue date, after an email first. Card autopay must be on for the workspace and the client — see [Autopay](./payments#autopay).
+<Callout kind="info">
+A schedule can send invoices on its own, but it can't charge a client's saved card yet. Clients pay each invoice from its pay link or their portal.
+</Callout>
 
 ---
 
@@ -46,7 +46,16 @@ All schedules are listed under **Billing › Recurring invoices**, filtered by *
 | **Next invoice** | The next invoice date |
 | **Each invoice** | The amount of each invoice |
 
-The schedule page shows a preview of the next dates, how invoices are made (draft or sent), what each invoice bills, and **Recent invoices** made from it. Use **Pause** / **Resume** and **Edit** at the top. Upcoming recurring invoices also appear in the Billing Hub's **Upcoming** view.
+The schedule page shows a preview of the next dates, how invoices are made (draft or sent), what each invoice bills, and **Recent invoices** made from it. Use **Pause** / **Resume** and **Edit** at the top. A schedule can be paused or ended, but not deleted, so its past invoices always keep their link to it. Upcoming recurring invoices also appear in the Billing Hub's **Upcoming** view.
+
+Small labels warn you when a schedule needs a look:
+
+| Label | What It Means |
+|-------|---------------|
+| **Client inactive** | The client is archived or no longer active |
+| **Amount changed** | The next total is more than 20% away from the last three invoices |
+| **Contract ending** | The schedule or the client's contract ends soon |
+| **No recipient** | No billing email would receive the next invoice |
 
 <Callout kind="info">
 Recurring schedules are only visible to agency staff with invoice access — client portal users do not see them. On the classic invoice screens, schedules are on the **Recurring** tab of the Invoices page.
@@ -73,4 +82,6 @@ ARR is MRR × 12. MRR is shown per currency on the Billing Hub's **Overview**, t
 
 Invoices for retainers and hourly services use the **Retainer** or **Timesheet** design automatically. A retainer invoice shows the included hours for the period, the hours used, any hours rolled over and any hours billed as overage. Invoices built from tracked time can attach a timesheet appendix listing the entries by date and role.
 
-> **See also:** [Services](../services/pricing) for pricing models and quota management · [Projects](../projects) for project time and budgets · [Clients](../clients/contracts#time--billing) for organization-level time billing · [Reports](../reports) for revenue and time tracking reports
+Clients can follow a retainer themselves. In their portal they open **My services** and pick the service: **Usage** shows what is left and what was used in each period. Organization Members see the usage but not the money.
+
+> **See also:** [Services](../services/pricing) for pricing models and quota management · [Projects](../projects) for project time and budgets · [Clients](../clients/contracts#time-billing) for organization-level time billing · [Reports](../reports) for revenue and time tracking reports

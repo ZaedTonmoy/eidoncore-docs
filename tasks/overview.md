@@ -1,6 +1,6 @@
 ---
 title: "Task Basics"
-description: "View tasks as a list, board, calendar, timeline or workload, create and edit tasks, and manage statuses, lists and labels."
+description: "View tasks as a list, board, calendar, timeline or workload, create and edit tasks, and manage statuses, lists and sections."
 ---
 
 Tasks are the building blocks of project work. Assign them to team members, organize them in lists, schedule them with start and due dates, track time, and collaborate through comments.
@@ -19,22 +19,38 @@ You'll find tasks in two places: the **Tasks** page in the sidebar (all your tas
 | **Timeline** | Tasks as bars from start date to due date |
 | **Workload** | Task distribution, capacity and overdue counts per team member (Tasks page, agency staff only) |
 
-Switch views with the view toggle at the top of the page, or with the number keys. Your choice is remembered.
+Switch views with the view toggle at the top of the page, or with the number keys in the order the views are shown. Your choice is remembered.
+
+In a project, choosing **List** or **Board** while a list is open saves that view on the list for everyone, if you can edit the project. The app tells you which one happened: **This view is saved on the list for everyone** or **This view is saved for you only**.
 
 ### Calendar and Timeline
 
 The **Calendar** and **Timeline** views show tasks by date:
 
 - Move through the dates with **Previous**, **Next** and **Today**. On the Timeline, zoom between **Weeks**, **Months** and **Quarters**
-- **Drag a task** to another day or along the timeline to change its dates, or use **Move to…** and **Set dates…** from the keyboard
+- **Drag a task** to another day or along the timeline to change its dates
+- Click **Move to…** or **Set dates…** on a task to type its **Start** and **Due** dates, or **Clear dates**
 - Tasks without dates wait in the **No dates** rail. Drag one onto a day to give it a due date
 - Overdue tasks are marked, and very busy days show **+N more**
 
 A task's **start date** can't be after its due date.
 
+<Callout kind="tip">
+Start dates are set here, on the Calendar and Timeline. The task panel has only the due date.
+</Callout>
+
+### Workload
+
+The **Workload** view on the Tasks page shows a card for each teammate with their open and overdue tasks, and the hours they logged this week against their weekly capacity. Each card reads **Overloaded**, **Near capacity** or **Has capacity**. People who can't see all tasks see only their own card.
+
+### Finding Tasks
+
+- On the **Tasks** page, switch between **All tasks**, **Overdue**, **Due today** and **Due this week**, search, and filter by status, priority, health or project. **My tasks** shows only your own
+- In a project's **Work** tab, filter by assignee, status, milestone, priority, due date, label (the tags on your tasks) or visibility. The **Status** filter starts on **Open**; click **Show done** at the bottom to see finished tasks
+
 ### Columns (List View)
 
-In List view, click **Columns** to choose which columns are visible, and switch the density between **Compact** and **Comfortable**. In a project, a view saved on a list applies to everyone; your own changes are saved for you only.
+In List view, choose which columns are visible, and click a column heading to sort. In a project's **Work** tab, the **Columns** menu also lets you reorder the columns and switch the density between **Compact** and **Comfortable**.
 
 ### Task Overview
 
@@ -56,27 +72,35 @@ Above the task list on the **Tasks** page, an overview shows your active work an
 | **Project** | Which project the task belongs to |
 | **List** | Which list in the project holds it |
 | **Milestone** | Optional milestone within the project |
-| **Start Date / Due Date** | When work starts and when it is due |
-| **Estimated Hours** | Planned effort |
-| **Labels** | Color-coded tags for categorization |
-| **Tags** | Free-form text tags |
-| **Complexity** | Optional score from 1 to 5 |
-| **Billable** | Whether time logged on this task counts as billable (default: yes) |
-| **Visibility** | **Shared** with the client or **Internal** (see [Permissions](./permissions)) |
+| **Due date** | When the task is due |
+| **Start date** | When work starts. Set it on the Calendar or Timeline view |
+| **Estimate** | Planned hours |
+| **Tags** | Short text tags, shown when the task has any. AI plans and [automations](../automations) add them |
 
 Tasks can also have **subtasks**, checklists, attachments and dependencies.
 
 ### Quick Add
 
-Type a title in **Add a task…** and press **Enter** to save, or **Tab** to add details. On the Tasks page, quick add asks which project the task goes in. Press **Escape** to cancel without creating anything.
+**In a project**, type a title in **Add a task…** and press **Enter** to save it and carry on with the next one, or **Tab** to save it and open its details.
+
+**On the Tasks page**, click **New task** (or press **N**), type a title and choose the project. Press **Enter** to create the task and open its panel.
+
+Press **Escape** to cancel without creating anything.
+
+You can also add a task from a status column on the board, or let AI plan several at once with **Add tasks from a plan** on a project's Work tab.
 
 ### Task Panel
 
-Click any task to open it in a side panel, where you can edit every detail and see comments, attachments, checklists, time entries and the activity log.
+Click any task to open it in a side panel, where you can edit its details and see its checklist, subtasks, attachments, dependencies, linked emails and comments. The **Activity** tab holds the time entries and the activity log.
+
+- Click the title or description to edit it. The description saves when you click away
+- **Mark complete** finishes the task; click it again to reopen it
+- The top of the panel has **Share**, **Ask AI**, **Copy link** and **Full screen**
+- **More actions (⋯)** holds **Add subtask**, **Duplicate task**, **Print** and **Delete task**
 
 ### Bulk Actions
 
-Select several tasks to change their status, priority or assignee, move them, or delete them in one go. Tasks with logged time are archived instead of deleted, so their hours are kept.
+Select several tasks in List view to change their status, priority or assignee, or delete them in one go. In a project's **Work** tab you can also set their milestone and move them to another list. Tasks with logged time are archived instead of deleted, so their hours are kept.
 
 ### Activity Log
 
@@ -97,9 +121,11 @@ By default, tasks flow through four statuses:
 
 Drag tasks between columns on the board, or change the status in the task panel.
 
+Each board column has its own menu (**⋯**) to collapse the column, add a task to it or move all its tasks to another status. A card's menu can move the task, set its priority or delete it.
+
 ### Custom Statuses
 
-Each project, and each list within it, can have its own statuses. Click **Edit statuses** on a project's board to:
+Each project, and each list within it, can have its own statuses. Click **Edit statuses** on the project's **Work** tab, or on the Tasks page when it is filtered to one project, to:
 
 - **Add** a status with a name and colour
 - **Rename** a status or change its colour
@@ -138,14 +164,4 @@ In **All tasks**, you can group by **Status**, **List**, **Milestone** or **Assi
 The number of lists per project depends on your plan: **Free** 3, **Pro** 10, **Enterprise** unlimited.
 </Callout>
 
----
-
-## Labels
-
-Create color-coded **labels** to categorize tasks across projects:
-
-- Labels are shared across your workspace
-- Assign multiple labels to a single task
-- Filter tasks by label in every view
-
-> **See also:** [Projects](../projects#work-lists-tasks-and-milestones) for the Work tab · [Keyboard Shortcuts](../keyboard-shortcuts#tasks-page) for task keyboard shortcuts
+> **See also:** [Projects](../projects#work-lists-tasks-and-milestones) for the Work tab · [Keyboard Shortcuts](../keyboard-shortcuts#page-shortcuts) for task keyboard shortcuts

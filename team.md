@@ -15,13 +15,13 @@ Open **Team** in the sidebar and click **Invite member**.
 
 <Steps>
 <Step title="Enter details" icon="user-plus">
-Enter their **first name**, **last name** and **work email**
+Enter their **First name**, **Last name** and **Work email**. **Department** is optional
 </Step>
 <Step title="Select a role" icon="shield">
-Choose a built-in role (Admin, Project Manager, Accountant or Agency Member) or one of your custom roles
+Under **Workspace role**, choose a built-in role (Admin, Project Manager, Accountant or Agency Member) or one of your custom roles. You only see the roles you're allowed to give: only the owner can invite an **Admin**
 </Step>
 <Step title="Send the invitation" icon="send">
-Click **Send invitation**. They get an email with a link to join your workspace
+Click **Send invitation**. They get an email with a link to join your workspace. The link works for **7 days**
 </Step>
 </Steps>
 
@@ -29,7 +29,7 @@ Click **Send invitation**. They get an email with a link to join your workspace
 
 ### Invitations
 
-The **Invitations** tab lists everyone who hasn't joined yet, with when and by whom they were invited. You can resend an invitation (up to three times a day) or **Cancel invitation**. Each pending invitation holds a seat until it's accepted or cancelled.
+The **Invitations** tab lists everyone who hasn't joined yet, with when and by whom they were invited. You can resend an invitation with a fresh link (up to three times a day) or **Cancel invitation**. Each pending invitation holds a seat until it's accepted or cancelled.
 
 ---
 
@@ -76,18 +76,23 @@ Suspending someone keeps their seat. Only removing a member frees one.
 | Plan & billing | ✓ | ✓ | ✗ | ✓ | ✗ |
 | Manage team | ✓ | ✓ | ✗ | ✗ | ✗ |
 | Settings, branding, roles | ✓ | ✓ | ✗ | ✗ | ✗ |
+| Expenses | ✓ | ✓ | View, create | ✓ | ✗ |
 | Reports | ✓ | ✓ | ✓ | ✓ | ✗ |
 | Automations | ✓ | ✓ | ✗ | ✗ | ✗ |
 | Services | ✓ | ✓ | View | ✗ | ✗ |
 | Proposals | ✓ | ✓ | View, create, edit | ✗ | ✗ |
 | Tickets | ✓ | ✓ | ✓ | ✗ | View, create, reply |
 | Messaging | ✓ | ✓ | ✓ | ✗ | ✓ |
+| Files library | ✓ | ✓ | ✗ | ✗ | ✗ |
+| Bug reports | ✓ | ✓ | ✓ | ✗ | ✗ |
+
+Everyone who works on a project or task can still see and add its files. The **Files library** is the **Files** page, with every file in the workspace.
 
 ---
 
 ## Custom Roles
 
-Create roles that fit your agency in **Settings › Agency › Roles & Permissions**. The page has two parts: **Agency Roles** for your team and **Organization Roles** for client portal users.
+Create roles that fit your agency in **Settings › Team & roles › Roles & Permissions**. The page has two parts: **Agency Roles** for your team and **Organization Roles** for client portal users.
 
 Custom roles are included on **Pro** (up to 5) and **Enterprise** (unlimited).
 
@@ -156,6 +161,7 @@ Custom roles can't be deleted while anyone is assigned to them.
 Everyone on the team, as cards or a list:
 - **Search** by name, email, role or department, and filter by department, role and status
 - **Sort** by Name A–Z, Most active tasks, Most overdue or Recently added
+- See when each person was last active: **Active now**, or for example **Active 2 hours ago**
 - Click a member to open their profile panel
 - A **Team note** for everyone: how your team works, where to find help, or what's important this week
 
@@ -190,14 +196,15 @@ Everyone waiting to join, with resend and cancel. See [Invitations](#invitations
 
 ## Member Profiles
 
-Click a team member to open their profile panel:
+Click a team member to open their profile panel. It has three tabs: **Work**, **Details** and **Access**.
 
 | Section | What It Shows |
 |---------|--------------|
-| **Details** | Name, email, role, department, and employment (Full time, Contractor or Intern) |
-| **Status** | Active, Invited, Suspended or Paused: no seat |
-| **Work** | Completed and overdue tasks, active projects, and recent activity |
-| **Hourly rates** | **Internal cost / hour** and **Billable rate / hour**, in your billing currency |
+| **Status** | At the top: when they were last active, or Invited, Suspended or Paused: no seat |
+| **Work** | Current, completed and overdue tasks, active projects, and recent activity |
+| **Details** | Name, email, role, department, employment (Full time, Contractor or Intern), and when they joined and last signed in |
+| **Hourly rates** | On the **Details** tab: **Internal cost / hour** and **Billable rate / hour**, in your billing currency |
+| **Access** | Their role and membership (see below) |
 
 Hourly rates are only shown to, and set by, people with financial access.
 
@@ -207,14 +214,18 @@ Someone who belongs to several agency workspaces can use a different display nam
 
 ### Managing a Member
 
+These are on the **Access** tab of the profile panel:
+
 | Action | What It Does |
 |--------|-------------|
-| **Update role** | Changes their workspace role; they're notified |
+| **Update role** | Changes their workspace role right away; they're notified |
 | **Suspend access** | They can't sign in until you **Restore access**. Their work stays, and they keep their seat |
 | **Remove member** | Takes away their access and frees their seat. Their work and history are kept |
-| **View as member** | See the workspace with their permissions, read-only |
+| **View as member** | See the workspace with their permissions, read-only. For the workspace owner, on Enterprise |
 
-The owner can't be suspended or removed, and you can't change your own role. Only the owner manages an Admin.
+The owner can't be suspended or removed, and you can't change your own role. Only the owner can make someone an Admin, or change or remove an Admin.
+
+You can also change roles from **Settings › Team & roles › Members**: pick a role next to the person, click **Update role** and confirm. **Profile** opens their panel.
 
 ### Leaving a Workspace
 
@@ -259,4 +270,4 @@ Prompts open in the Copilot for you to review first. Nothing is changed or reass
 | Member removed | The removed member and agency owners |
 | Member asked to delete their account | Agency owners |
 
-> **See also:** [Settings](./settings/overview) for notification preferences · [Projects](./projects#project-team-members) for project team members
+> **See also:** [Settings](./settings/overview) for notification preferences · [Projects](./projects#project-team) for project team members

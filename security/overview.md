@@ -80,16 +80,16 @@ If you lose access to your authenticator app, sign in with one of your recovery 
 
 ### Disabling 2FA
 
-Disable 2FA in **Settings › Account › Security**. You'll need to enter your password and a verification code.
+Disable 2FA in **Settings › Account › Security**. You'll need to enter your password and a code from your authenticator app, or a recovery code.
 
 ### Agency-Wide 2FA
 
 On Enterprise, owners can **require everyone**, including client portal users, to use 2FA:
 
-1. Go to **Settings › Agency › Security**
-2. Turn on **Enforce Two-Factor Authentication**
+1. Go to **Settings › Agency › Security** and stay on the **Policies** tab
+2. Under **Enforce Two-Factor Authentication**, click **Enable**
 
-People without 2FA are asked to set it up before they can continue. The page lists each member's 2FA status.
+People without 2FA are asked to set it up before they can continue. The page shows how many members already use 2FA and lists each member's status.
 
 > Note: You must have 2FA enabled yourself before requiring it for others.
 
@@ -108,7 +108,7 @@ Under **Settings › Account › Security › Active Sessions**, you can see the
 | **Created** | When the session started |
 | **Last Active** | When the session was last used |
 
-Your current session is marked **This device**.
+Your current session is marked **This device**. A session marked **EidonCore support** is a support agent who signed in to help you. It can look but not change anything. Sign it out if you didn't ask for help.
 
 ### Signing Out Sessions
 
@@ -139,7 +139,7 @@ See [Security Policies](./policies).
 
 ## Password Resets
 
-Use **Forgot password** on the sign-in page to get a reset link by email. The link works for **1 hour** and resets your password **for that workspace only**.
+Use **Forgot Password?** on the sign-in page to get a reset link by email. The link works for **1 hour** and resets your password **for that workspace only**.
 
 When you reset your password:
 

@@ -80,7 +80,7 @@ Automations can use **Send Slack Message** as an action. When the automation run
 
 To protect your workspace, each workspace can send up to 200 Slack notifications an hour. Your inbox is never capped.
 
-> **See also:** [Automations](../automations) for automation triggers and actions · [Settings](../settings/roles#integrations) for Slack setup · [Notification Basics](./overview#escalation) for how alerts escalate
+> **See also:** [Automations](../automations) for automation triggers and actions · [Integrations](../settings/integrations) for every connection · [Notification Basics](./overview#escalation) for how alerts escalate
 
 ---
 
@@ -89,7 +89,7 @@ To protect your workspace, each workspace can send up to 200 Slack notifications
 Push notifications reach you even when EidonCore isn't open in a tab:
 
 1. Go to **Settings › Notifications**
-2. Turn on **Push Notifications** and allow notifications when your browser asks
+2. Turn on **Push Notifications** and allow notifications when your browser asks. Client users can also open their account menu and choose **Turn on notifications**
 3. Notifications then appear as your system's own notifications, with **Done** and **Snooze 1 hour** buttons
 
 If you blocked notifications earlier, enable them in your browser settings first. Push works alongside your inbox — it doesn't replace it. Each workspace can send up to 1,000 push notifications an hour.
@@ -103,6 +103,7 @@ EidonCore can be installed on desktop and mobile for an app-like experience. The
 - **Desktop** — use your browser's **Install app** option in the address bar
 - **Android** — use the install banner, or **Add to Home Screen** from the browser menu
 - **iPhone and iPad** — in Safari, tap **Share › Add to Home Screen**
+- **Client portal** — clients can choose **Install this app** in their account menu and follow the steps for their device
 
 The installed app:
 
@@ -134,6 +135,8 @@ Some emails are sent outside the notification inbox:
 | **Invitation email** | When you're invited to join a workspace |
 
 These don't appear in your inbox.
+
+To see every email your workspace sent, or to turn off a kind of email, go to **Settings › Email › Email log**. See [Emails your workspace sends](./config#emails-your-workspace-sends).
 
 ### Daily Chat Digest
 

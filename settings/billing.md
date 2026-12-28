@@ -45,8 +45,8 @@ Today's prices: **Free** is $0. **Pro** is $79 a month, or $799 a year ($67 a mo
 |---------|:----:|:---:|:----------:|
 | **On every plan** | | | |
 | Projects, tasks, time tracking, files and client approvals | ✓ | ✓ | ✓ |
-| Invoices, payments, reminders, payment schedules, early-payment discounts, late fees, expenses and card autopay | ✓ | ✓ | ✓ |
-| Accounting sync (QuickBooks Online or Xero) | ✓ | ✓ | ✓ |
+| Invoices, payments, reminders, payment schedules, early-payment discounts and expenses | ✓ | ✓ | ✓ |
+| Accounting sync (see [Accounting Sync](../invoicing/accounting) for what is available) | ✓ | ✓ | ✓ |
 | CRM: organizations, contacts, notes, tags, health, import/export, merging duplicates, custom fields | ✓ | ✓ | ✓ |
 | Team and client chat; posting to one Slack channel | ✓ | ✓ | ✓ |
 | Tickets | ✓ | ✓ | ✓ |
@@ -68,7 +68,7 @@ Today's prices: **Free** is $0. **Pro** is $79 a month, or $799 a year ($67 a mo
 | Email-to-ticket support mailboxes; clients sending requests by email | ✗ | ✓ | ✓ |
 | Automatic email logging; replying from your own Gmail | ✗ | ✓ | ✓ |
 | Advanced email AI and advanced invoice AI | ✗ | ✓ | ✓ |
-| AI Connector (Claude, Cursor, VS Code and other MCP assistants) | ✗ | Tasks writable | Every module writable |
+| AI Connector (Claude, ChatGPT, Cursor, VS Code and other MCP assistants) | ✗ | Can change tasks | Can change every module except Team, Settings and Expenses |
 | Branded email notifications | ✗ | ✓ | ✓ |
 | Audit log | ✗ | ✓ | ✓ |
 | **Enterprise only** | | | |
@@ -104,7 +104,7 @@ When your plan doesn't include a feature, the button or tab says so where you'd 
 | Custom domains | — | — | 3 |
 | Storage | 500 MB | 10 GB | 100 GB |
 | Largest file | 5 MB | 25 MB | 50 MB |
-| Chat history kept | 30 days | 90 days | Unlimited |
+| Chat history you can open | 30 days | 90 days | Unlimited |
 | Captured email kept | 90 days | 365 days | Unlimited |
 
 **Storage** counts files, chat attachments, project documents, stored invoice PDFs, files sent with invoices, payment proofs and written documents. Captured email doesn't count toward storage.
@@ -213,7 +213,7 @@ A new workspace starts on a **14-day free trial of Pro**, with no credit card re
 
 ### Seats
 
-Team and portal seats follow each person's **role**: members with an agency (staff) role count toward **Team members**, and people with a client portal role count toward **Client portal users** — including the colleagues a client's Organization Owner invites. You're told each time a client invites someone, with the seats in use. Pending invitations don't take a seat until the person first signs in.
+Team and portal seats follow each person's **role**: members with an agency (staff) role count toward **Team members**, and people with a client portal role count toward **Client portal users** — including the colleagues a client's Organization Owner invites. You're told each time a client invites someone, with the seats in use. A pending invitation holds a seat until it's accepted or cancelled.
 
 ---
 
@@ -223,11 +223,11 @@ Report issues directly from your workspace using the built-in **Bug Report** sys
 
 ### Quick Report (Floating Button)
 
-A **Report a bug** button appears on every page. Click it to open the bug report form — the current page is filled in, and you can attach a **screenshot** of what you're seeing:
+A **Report a Bug** button (the bug icon on the right edge) appears on every page for people who can report bugs. Click it to open the bug report form — the current page is filled in, and you can attach a **screenshot** of what you're seeing:
 
-- **Capture screenshot** — captures the current page
-- **Mark / annotate** — highlight the issue on the screenshot before submitting
-- **Upload image** — choose an image (PNG, JPG, GIF, WebP — up to 5 MB) instead
+- **Capture Screenshot** — captures the current page
+- **Mark / Annotate** — highlight the issue on the screenshot before submitting
+- **Upload Image** — choose an image (PNG, JPG, GIF, WebP — up to 5 MB) instead
 
 ### Filing a Report
 
@@ -253,7 +253,7 @@ A **Report a bug** button appears on every page. Click it to open the bug report
 
 Open **Bug Reports** in the sidebar (under Tools) to view reports. You can:
 
-- Filter by **status** and **severity**
+- Filter by **status**
 - Read a report's **comment thread** for replies from the support team, and add your own comments
 - Get **notifications** when a report's status changes or the support team replies
 

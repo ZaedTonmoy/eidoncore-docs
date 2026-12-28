@@ -19,9 +19,25 @@ Since version 9.6.0 every workspace uses the Messages experience described on th
 | **Organization conversation** | Automatically, for each client organization | The organization's members and your team |
 | **Team channel** | **New channel**, by your team | Public channels: anyone on your team can find and join them with **Browse channels**. Private channels: only the people added |
 | **Group message** | **New group message** (three to nine people) | Only the people in it. Use **Make it a channel** when it outgrows a group |
-| **Direct message** | Started from the conversation list | Only the two people in it |
+| **Direct message** | Search for a person's name in the conversation list and pick them under **Start new DM** | Only the two people in it |
 
 Team channels and group messages are for your team only. Project and organization conversations keep their membership in sync with the project or organization.
+
+### Start a team channel or group message
+
+<Steps>
+<Step title="Open the New menu" icon="plus">
+In the conversation list, find the **Team** group and click **New**.
+</Step>
+<Step title="Choose what to start" icon="list">
+Pick **New channel**, **New group message** or **Browse channels**.
+</Step>
+<Step title="Fill in the channel" icon="hash">
+Give a channel a name and, if you like, a topic, and add people. Tick **Private: only the people in it find and read it** to keep it out of **Browse channels**. Then click **Create channel**.
+</Step>
+</Steps>
+
+You can read a public channel before you join it. Click **Join** to write in it. Archived channels move to **Archived** at the end of the Team group, and can be reopened.
 
 > **Note:** Client contacts cannot start direct messages with other client contacts.
 
@@ -42,7 +58,7 @@ The list on the left has four views:
 
 ### Catching up
 
-In **Unreads**, **Catch up** walks you through unread conversations one by one: **Mark read and next**, **Skip**, or **Save the latest**. If AI is available to you, **✨ What did I miss?** summarizes everything unread.
+In **Unreads**, **Catch up** walks you through unread conversations one by one: **Mark read and next**, **Reply**, **Skip**, or **Save the latest**. If AI is available to you, **✨ What did I miss?** summarizes everything unread.
 
 ---
 
@@ -55,7 +71,7 @@ The header of each conversation has:
 - **Search in this conversation**
 - **Conversation details** — the details panel (see [Conversation details](#conversation-details))
 
-In client conversations, your team also sees the segments **All · Client-visible · Internal** to filter what's shown, and a **Waiting [duration]** chip when a client is waiting for a reply.
+In client conversations, your team also sees the segments **All · Client-visible · Internal** to filter what's shown, and a **Waiting [duration]** chip when a client is waiting for a reply. Client contacts never see these segments.
 
 While someone is writing, a typing indicator appears under the messages.
 
@@ -75,7 +91,8 @@ A reply to an internal note stays internal. If you put text from an internal not
 ### Formatting, files and mentions
 
 - Markdown shortcuts work as you type, and the **Formatting** bar has the same options
-- Type `@` to mention someone
+- Type `@` to mention someone. In a team channel, **@channel** notifies everyone in it and **@here** notifies only the people who are active now
+- Press **Enter** to send and **Shift + Enter** for a new line
 - Drag files onto the conversation or use the attach button
 - Drafts are saved for you and follow you to your other devices
 
@@ -85,7 +102,7 @@ If a message can't be sent, it stays in the conversation marked as failed, with 
 
 ### ✨ Writing help
 
-The ✨ menu in the composer can change the tone of your message, make it **Shorter**, **Fix spelling & grammar**, or **Translate to** another language. In client conversations your team also gets **Draft a reply**, which writes a reply in the client's language for you to review. Nothing is sent until you send it.
+The ✨ menu in the composer can change the tone of your message (**Professional**, **Friendly & Warm**, **Short & Concise**, **Urgent Notice** or **Empathetic**), make it **Shorter**, **Fix spelling & grammar**, or **Translate to** another language. Use **Undo last AI polish** to get your own words back. In client conversations your team also gets **Draft a reply**, which writes a reply in the client's language for you to review. Nothing is sent until you send it.
 
 ### Send later
 
@@ -94,9 +111,11 @@ Open the send menu and choose **Send later**:
 - **Later today** at 17:00 (offered before 16:00)
 - **Tomorrow** at 9:00
 - **Monday** at 9:00
-- **Or pick a time**
+- **Or pick a time**, up to 120 days ahead
 
-The message is sent as you, at that time. Scheduled messages wait in a **Scheduled** bar above the composer, where you can **Send now** or **Cancel** each one. If a scheduled message can't be sent, you get a notification and can try again from the bar.
+When a client is in another time zone, the menu shows their local time and offers 9:00 on their next working morning.
+
+The message is sent as you, at that time. Client contacts can use **Send later** too. Scheduled messages wait in a **Scheduled** bar above the composer, where you can **Send now** or **Cancel** each one. If a scheduled message can't be sent, you get a notification and can try again from the bar.
 
 ### The `/` menu
 
@@ -119,21 +138,22 @@ Drag files onto the conversation or use the attach button. Images, documents, PD
 
 ## Message Actions
 
-Open the **⋯** menu on any message:
+Point at a message to see quick reactions, **Reply** and **Reply in thread**. Open its **⋯** menu for everything else:
 
 | Action | What it does |
 |--------|-------------|
 | **React** | Add an emoji. **More emoji** opens the full picker. You can add several different reactions to one message |
+| **Reply** | Quote the message in your answer, in the main conversation |
 | **Reply in thread** | Start or continue a thread (see [Threads](#threads)) |
 | **Edit** | Change your message while the edit window is open. Edited messages show **edited**; click it to see **Earlier versions** |
 | **Delete** | Remove your message. Everyone in the conversation will see that it was deleted. Owners and Admins can delete any message |
 | **Copy link** | Copy a link straight to the message |
 | **Save for later** | Keep the message in **Saved by you** in the details panel |
 | **Remind me…** | In 20 minutes, In 1 hour, In 3 hours, Tomorrow, Next Monday, or pick a time |
-| **Translate** | Show the message in your language, marked **Translated by AI**, with **Hide translation** |
+| **Translate** | Show someone else's message in your language, marked **Translated by AI**, with **Hide translation** |
 | **Mark as decision** | Record the message as a decision (team only) |
 | **Ask to acknowledge** | Ask everyone to confirm they've read it |
-| **Turn into work…** | Create tasks, tickets or next steps from the message |
+| **Turn into work…** | Create tasks, tickets or next steps from the message (team only, when AI is available to you) |
 
 How long you can edit is set in **Settings › Messaging** (see [Messaging settings](#messaging-settings)).
 
@@ -147,25 +167,25 @@ Your team can use **Mark as decision** on any message. It then shows **Marked as
 
 ### Ask for an acknowledgement
 
-Use **Ask to acknowledge** on an important message, such as a change of plan or a deadline. The message shows **Please acknowledge · N acknowledged** with an **Acknowledge** button. Client contacts can acknowledge too. Only your team sees who has acknowledged. Use **Stop asking** to remove the request.
+Use **Ask to acknowledge** on an important message, such as a change of plan or a deadline. The message shows **Please acknowledge · N acknowledged** with an **Acknowledge** button. Client contacts can acknowledge too. Only your team sees who has acknowledged. Use **Stop asking to acknowledge** to remove the request.
 
 ### Turn a message into work
 
-**Turn into work…** opens a dialog where you choose what to create: a **Task**, a **Ticket** or a **Next step**.
+**Turn into work…** opens a dialog where you choose what to create: a **Task**, a **Ticket** or a **Next step** for the organization. It reads the message with AI, so it's shown when your plan and your workspace's AI settings include it.
 
 <Steps>
 <Step title="Review the suggestions" icon="list-checks">
-Items found in the message appear under **From the message**. If AI is available, more ideas appear under **Also suggested**.
+What the message asks for appears under **Requests in the message**. More ideas appear under **Also suggested**.
 </Step>
 <Step title="Edit and choose" icon="pencil">
-Adjust the details and leave out anything you don't want.
+Under **Make it a**, choose what each item becomes. Adjust the details, such as the project, the person and the date, and leave out anything you don't want.
 </Step>
 <Step title="Save" icon="check">
-Nothing is created until you save. Turn on **Tell the client** to post a short note in the conversation, such as "Your request is now tracked as ticket #…".
+Nothing is created until you click **Save selected**. For a ticket made from a client's message, tick **Tell the client** to post a short note in the conversation, such as "Your request is now tracked as ticket #…".
 </Step>
 </Steps>
 
-To use several messages at once, choose **Turn into work from here…** on the first message and **…up to here** on the last.
+To use several messages at once, choose **Turn into work from here…** on the first message and **Turn into work up to here** on the last. You can also start it from a thread, or from an item under **Open loops**.
 
 ---
 
@@ -186,12 +206,14 @@ Click **Conversation details** in the header to open the details panel. Dependin
 | Section | What it contains |
 |---------|-----------------|
 | **Facts** | Key facts about the project, organization or person |
+| **About this channel** or **About this group** | The topic, who made it, and **Add people**, **Edit**, **Leave**, **Archive** and, for a group, **Make it a channel** (team channels and group messages) |
 | **Looking after this** | Who owns the conversation, **Mark handled** and **Waiting on client** (team only — see [Needs reply](#needs-reply)) |
 | **Open loops** | Questions waiting for an answer and promises your team made, with **Find more with AI** (team only) |
 | **Decisions** | Messages marked as decisions |
 | **Pinned** | Pinned messages |
 | **Saved by you** | Messages you saved, with any reminders you set |
 | **Files** | Files shared in the conversation |
+| **Chat members** | Everyone in the conversation |
 | **Notifications** | How much of this conversation notifies you |
 | **Personal notes** | Private notes only you can see |
 
@@ -206,7 +228,7 @@ Choose how much each conversation notifies you:
 - **Mentions only**
 - **Nothing**
 
-Direct messages notify you about every message by default.
+Direct messages and group messages offer **Every message**, **Mentions only** and **Nothing**, and notify you about every message by default.
 
 ---
 
@@ -236,7 +258,7 @@ Each waiting conversation shows what kind of message it is — **Billing**, **Pr
 
 ### Response target
 
-If you set a response target (see [Messaging settings](#messaging-settings)), the owner is told once when a wait gets close to the target and once when it passes it.
+If you set a response target (see [Messaging settings](#messaging-settings)), each waiting conversation shows how long is left, and the owner is told once when a wait gets close to the target and once when it passes it.
 
 ---
 
@@ -277,15 +299,15 @@ Owners and anyone with the **Manage Channels** permission can change how convers
 
 | Card | Setting | Default |
 |------|---------|---------|
-| **Response target** | Off, 30 minutes, 1 hour, 2 hours, 4 hours, 8 hours or 1 day. Measured in the business hours from **Settings › Tickets**. Needs Pro or above | Off |
+| **Response target** | Off, 30 minutes, 1 hour, 2 hours, 4 hours, 8 hours or 1 day. Measured in your [business hours](./tickets/overview#priority-levels), set with **SLA** on the **Tickets** page, or around the clock when none are saved. Needs Pro or above | Off |
 | **What clients see** | **Seen by your team** | On |
 | | **Usual reply time** — your typical reply time over the last 30 days, shown once there are enough replies | Off |
-| | **Office hours** — uses the business hours from **Settings › Tickets** | Off |
+| | **Office hours** — uses the same business hours | Off |
 | | **Away message** — up to 280 characters, shown outside office hours | — |
 | **Chat by email** | **Email unread messages to clients** | Off |
 | **Editing** | How long people can edit **messages clients can read**: 5 minutes, 15 minutes, 1 hour, 24 hours or Always | 15 minutes |
 | | How long people can edit **internal notes and team conversations** (same choices) | 24 hours |
-| | **Who sees edit history**: everyone who reads the message, or your team only | — |
+| | **Who sees edit history**: everyone who reads the message, or your team only. Clients still see that a message was edited | Everyone who reads the message |
 
 ---
 
@@ -313,7 +335,7 @@ A chat bubble in the bottom-right corner of every page (except Messages) gives q
 
 Your conversation history itself is never trimmed. The retention period only applies to messages people deleted.
 
-> **See also:** [Settings](./settings/billing#plans--billing) for plan details
+> **See also:** [Settings](./settings/billing#plans-billing) for plan details
 
 ---
 
@@ -342,8 +364,8 @@ If you have unread messages, a **daily chat digest** email summarizes them. You 
 
 | Permission | What it allows | Default roles |
 |-----------|---------------|---------------|
-| **View Messages** | See conversations you're in | All roles |
-| **Send Messages** | Post messages and attachments | All roles |
+| **View Messages** | See conversations you're in | All roles except Accountant |
+| **Send Messages** | Post messages and attachments | All roles except Accountant |
 | **Delete Any Message** | Delete anyone's messages | Owner, Admin |
 | **Manage Channels** | Create and configure channels, and change **Settings › Messaging** | Owner, Admin |
 | **Browse All Channels** | See every project, organization and public team conversation | Owner, Admin |

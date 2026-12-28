@@ -5,7 +5,7 @@ description: "Control who sees tasks, who can be assigned, and which task notifi
 
 ## Task Visibility
 
-Every task in a project is either **Shared** with the client or **Internal**:
+New tasks in a client's project are **Shared**: the client's portal users can open them in their project. Some older tasks may be marked **Internal**:
 
 | Visibility | Who Can See |
 |-----------|-------------|
@@ -14,13 +14,18 @@ Every task in a project is either **Shared** with the client or **Internal**:
 
 The **Work** tab shows each task's visibility, and you can filter by it. Internal tasks are left out of client-facing places such as the client's project page and project templates.
 
+<Callout kind="alert">
+Write task titles and descriptions as if the client will read them. For anything your client shouldn't see, use an [internal note](./collaboration#comments-collaboration) in the comments, an **Internal** doc in the project's **Files** tab, or a project with no organization.
+</Callout>
+
 ### What Each Role Sees
 
 | Role | Tasks they can see |
 |------|-------------------|
-| **Owner** | Every task |
+| **Agency Owner** | Every task |
 | **Admin** / **Project Manager** | Every task, except Internal tasks they weren't given |
-| **Team Member** | By default, only the tasks assigned to them or created by them. An admin can grant **View All Tasks** in a custom role |
+| **Agency Member** | By default, only the tasks assigned to them or created by them. An admin can grant **View All Tasks** in a custom role |
+| **Accountant** | No tasks |
 | **Client users** | Only Shared tasks in their organization's projects |
 
 > **See also:** [Team](../team#built-in-roles) for roles and custom permissions
@@ -56,7 +61,7 @@ You'll receive automatic notifications for key task events:
 | Due date moved by someone else | Assignee |
 | Task due tomorrow / due today | Assignee |
 | Logged time reaches the estimate | Assignee, creator and project leads |
-| New comment on your task | Assignee |
+| New comment on a task | Assignee, creator and people who commented before |
 | Reply to your comment | Comment author |
 | Reaction on your comment | Comment author |
 | @mentioned in a comment | Mentioned user |

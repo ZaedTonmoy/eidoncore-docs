@@ -1,11 +1,11 @@
 ---
 title: "Payments & Credits"
-description: "Get paid online or by bank, follow up with reminders and late fees, split invoices into payment plans, set up autopay, and handle credit notes and refunds."
+description: "Get paid online or by bank, follow up with reminders, split invoices into payment plans, and handle credit notes and refunds."
 ---
 
 ## Ways to Get Paid
 
-Set up how clients pay you under **Settings › Invoices › Ways to get paid**. Only the owner, Admins and Accountants (anyone with **Manage Billing**) can change these settings.
+Set up how clients pay you under **Settings › Invoices › Ways to get paid**. Only the Owner, Admins and Accountants (anyone with **Manage Billing**) can change these settings.
 
 ### Stripe
 
@@ -27,9 +27,13 @@ To offer bank payments through Stripe, turn on **Bank transfers** and **ACH Dire
 | **Bank first above** | Above this amount the pay panel leads with **Pay by bank** |
 | **Methods offered** | Card, Link, ACH Direct Debit, SEPA Direct Debit, Bank transfer, Bacs, BECS and pre-authorized debit. With none chosen, your Stripe Dashboard decides |
 
+<Callout kind="info">
+If you see only **Bank first above** here, the other options aren't switched on for your workspace yet. Clients then pay through Stripe Checkout, which opens from the invoice's **Pay** button and offers the payment methods you turned on in your Stripe Dashboard.
+</Callout>
+
 ### Bank Accounts, Wallets and Payment Links
 
-Add up to 20 ways to get paid **per currency**, shown on invoices and the pay page with copy buttons and the reference to use:
+Click **Add a way to get paid**. You can add up to 20, each for one currency. They are shown on invoices and the pay page with copy buttons and the reference to use:
 
 - **Bank transfer** — ACH (US), IBAN with BIC/SWIFT (a SEPA QR code is shown for EUR), UK sort code, or a local bank
 - **Wise** and **Payoneer** accounts, or **PayPal**, **Wise** and **Payoneer** payment links
@@ -49,9 +53,11 @@ Every sent invoice has a secure pay link that clients open without logging in. T
 - Pay a deposit or the full amount, take an early-payment discount, or pay the next instalment
 - See your bank and wallet details, and tap **I've already paid** after paying another way
 - Ask a **Question about this invoice** (it becomes a ticket) or **Promise to pay by…** a date
+- **Email me a copy** of the invoice
+- **Request a payment plan**, when you allow it
 - See their payments and receipts once paid
 
-Anyone with the link can pay. Scheduling a later payment, turning on autopay or saving a card for later needs the client to sign in to the portal. Clients' Organization Owners and Admins can also pay from **Billing** in their portal.
+Anyone with the link can pay. Clients' Organization Owners and Admins can also pay from **Billing** in their portal. There they can use **Ask about this invoice**, where AI answers questions about that invoice from the invoice itself. You can turn it off under **Settings › Invoices › Delivery & email**, in **AI voice for client emails**.
 
 | Link State | When |
 |-----------|------|
@@ -74,13 +80,17 @@ Click **Record payment** on an invoice:
 | Field | Description |
 |-------|-------------|
 | **Amount** | Payment amount |
-| **Method** | Cash, Bank transfer, Wise, Stripe, PayPal, Cheque, Manual or Other |
+| **Method** | Bank transfer, Cash, Check / Cheque, Wise, PayPal, Card (Stripe), Other or Manual |
+| **Brand or service** | Shown when you choose Other, for example bKash or Payoneer |
 | **Reference** | Transaction or cheque reference |
 | **Date received** | When the payment arrived — can't be in the future |
 | **Notes** | Payment notes |
+| **Email the client a receipt** | Tick it to send a receipt for this payment |
 
 - A payment that covers the amount due marks the invoice **Paid**; less marks it **Partially paid**
 - If a payment is more than the amount due, keep the difference as **client credit** or reduce the payment
+- Recording a payment on a draft asks you to confirm first, because it issues the invoice
+- **Details** beside a payment on the **Payments** tab shows who recorded it, how it was paid, the receipt, and refunds. Finance roles also see the Stripe fee and net amount
 - Online payments are recorded automatically, with the Stripe fee and net amount shown on the payment
 - A **receipt** is emailed to the client automatically when an invoice is paid (and retried if sending fails). **Send receipt** sends it again
 
@@ -92,13 +102,28 @@ When a client taps **I've already paid**, they add the method, date, transaction
 
 ## Reminders & Collections
 
+### Turn On Automatic Reminders
+
+Automatic reminders are **off until someone turns them on**.
+
+<Steps>
+<Step title="Preview" icon="eye">
+Go to **Settings › Invoices › Reminders & late fees** and click **Preview next 7 days** to see who would be emailed. Choose a row to read the email.
+</Step>
+<Step title="Turn on" icon="bell">
+Click **Turn on reminders**. They go out in your name.
+</Step>
+</Steps>
+
+If the person who turned reminders on can no longer send invoices, reminders pause for the whole workspace. Someone who can send clicks **Turn on as me** to start them again.
+
 ### Reminder Policies
 
-Reminders follow a **policy** set under **Settings › Invoices › Reminders & late fees**. Start from a preset — **Gentle**, **Standard** or **Firm** — or duplicate one to customise it.
+Reminders follow a **policy** set under **Settings › Invoices › Reminders & late fees**. Start from a preset — **Gentle**, **Standard**, **Firm** or **Standard (classic)** — or click **Duplicate to customise** to make your own.
 
 | Policy Setting | Description |
 |---------------|-------------|
-| **Steps** | Days before or after the due date, each with a tone (Friendly to Final), an email and options: attach the PDF, Cc, tell the invoice owner, include the late-fee notice |
+| **Steps** | Up to 10 steps, from 30 days before to 120 days after the due date, each with a tone (Friendly to Final), an email and options: attach the PDF, Cc, tell the invoice owner, include the late-fee notice |
 | **Minimum amount due** | Invoices with less due get no reminders |
 | **Send at** | The hour, in each client's time zone |
 | **Repeat the last step** | Keep reminding every *N* days until paid |
@@ -107,17 +132,35 @@ Reminders follow a **policy** set under **Settings › Invoices › Reminders & 
 
 The workspace default applies to every client and invoice without its own policy. Set a client's policy (or pause their reminders) on the client record under **Commercial › Time & billing**, and skip, pause, resume or **Send now** from the invoice's **Reminders** card.
 
-Reminders also pause on their own while something is pending: a payment claim, a promise to pay, an open question, a payment plan request or a client-chosen payment date.
+Reminders also pause on their own while something is pending: a payment claim, a promise to pay, an open question or a payment plan request.
+
+To change what a step says, open its **Wording**. You can write it per language or start with AI, preview it, and click **Send test to me**. New wording is a draft until an Owner or Admin approves it.
+
+### Send a Reminder Yourself
+
+Click **Send reminder** on an invoice (or press **R** on the work list). The message starts from the reminder the invoice is due for:
+
+- Pick a **Tone** — Friendly, Neutral, Polite or Firm — or click **Draft with AI**
+- Change the subject and message as you like, and check the recipients
+- Click **Send reminder**
+
+Short codes such as `{{amount_due}}`, `{{due_date}}` and `{{pay_link}}` stand for the real figures and are filled in when the reminder is sent. The composer lists each code with the value it will show, and flags any code it doesn't know.
+
+A reminder you send yourself appears in the reminder history. Automatic and bulk reminders then leave that client alone for 48 hours, so nobody is chased twice in a row.
 
 ### Client Replies
 
-If you capture email with the Gmail integration, a client's reply to an invoice email becomes a suggestion on the invoice — a promise to pay, "already paid", a dispute (turned into a ticket) or a question. Accept it in one click or dismiss it.
+If you capture email with the Gmail integration, a client's reply to an invoice email becomes a suggestion on the invoice — a promise to pay, "already paid", a dispute (turned into a ticket) or a question. Accept it, edit it or dismiss it, and use **Draft a reply** to answer.
 
 > **See also:** [Reports](../reports) for collections metrics (collected after reminders, reminder coverage, dispute rate and Stripe fees)
 
 ---
 
 ## Late Fees
+
+<Callout kind="info">
+If **Reminders & late fees** shows only a **Late fee policy** text box, charging late fees isn't switched on for your workspace yet. The text is printed on your invoices and nothing is charged automatically.
+</Callout>
 
 Late fees are **opt-in**. Create policies under **Settings › Invoices › Reminders & late fees**:
 
@@ -155,7 +198,7 @@ In the editor's **Payment** section, choose how the client pays: **Pay in full**
 
 To give a client more time on a sent invoice, click **Set up a payment plan…** (needs **Record Payment**). Choose the number of payments, how often (weekly, every two weeks, monthly) and the first date. Paid amounts stay as they are, reminders follow the plan, and the invoice and its PDF don't change.
 
-Turn on **Payment plan requests** in **Ways to get paid** to let clients ask for a plan from the pay page or portal (2 to 12 payments, the first within 30 days of the due date). A request pauses reminders (at most 10 business days) and holds late fees until you **accept** or **decline** it.
+Turn on **Payment plan requests** in **Ways to get paid** to let clients ask for a plan from the pay page or portal (2 to 12 payments, the first within 30 days of the due date). A request pauses reminders (at most 10 business days) until you **Accept…** or **Decline…** it on the invoice. Declining needs a reason, and you choose whether to email it to the client.
 
 ### Early-Payment Discounts
 
@@ -165,21 +208,9 @@ Reward clients who pay in full by a date: in the editor's **Payment** section, t
 
 ## Autopay
 
-Autopay charges a client's saved payment method automatically, with an email before each charge.
-
-1. Turn on **Card autopay** in **Settings › Invoices › Ways to get paid** and choose how many days before each charge the client is emailed
-2. Turn it on for each client on their record under **Commercial › Time & billing**
-3. The client saves a card when paying an invoice or from their portal (or use **Copy a link for the client to save a card**)
-
-Autopay charges sent, unpaid invoices of clients with a saved card: recurring invoices whose schedule has **Charge the saved card automatically** on, and retainer invoices. A declined card is retried after 1, 3 and 7 days. **Charge saved card now** charges one invoice on the spot.
-
-More options in **Ways to get paid**:
-
-- **Collect each instalment automatically** — charge each instalment of a payment schedule on its due date
-- **Client-chosen payment dates** — clients pick the day they're charged, up to the due date plus 0–30 grace days; reminders pause until then
-- **Bank-debit autopay** — clients pay from a US bank account (ACH, USD invoices) or by SEPA Direct Debit (EUR invoices), or save Link details
-
-Turning autopay on or changing its settings asks for your password, and every owner is told.
+<Callout kind="info">
+Charging a client's saved card automatically isn't available yet. Until it is, clients pay each invoice themselves from its pay link or their portal, and [automatic reminders](#turn-on-automatic-reminders) do the follow-up for you.
+</Callout>
 
 ---
 
@@ -229,9 +260,9 @@ Credit notes and client credit are available on **Pro** plans and above.
 
 ## Refunds
 
-Open **Refund…** on a paid or partly paid invoice:
+On a paid or partly paid invoice, choose **Record refund** under **More actions**, or open a payment's **Details** and click **Refund…**:
 
-- **Refund via Stripe** — sends money back to the card or bank account the client paid with, fully or in part. You confirm the amount, method and client first; it can take 5–10 business days to arrive and can't be undone
+- **Refund via Stripe** — when it's switched on for your workspace, sends money back to the card or bank account the client paid with, fully or in part. You confirm the amount, method and client first; it can take 5–10 business days to arrive and can't be undone
 - **Record refund (already refunded elsewhere)** — records money you already returned yourself. Choose how it went back: **Through Stripe** (a refund made in your Stripe Dashboard), **Bank transfer**, **Cash** or **Other**
 
 A refund made in your Stripe Dashboard and the same refund recorded here count once, in either order, and the client is told once. Amounts are rounded the way the invoice's currency does; an amount too small to pay back is refused. A fully refunded invoice becomes **Refunded**; a partly refunded invoice becomes due again while money is still owed.
@@ -246,21 +277,27 @@ The invoice page shows the next action as its main button and the rest under **M
 
 | Action | When Available | Required Permission |
 |--------|---------------|:-------------------:|
-| **Review & send** / **Schedule** | Drafts | Send Invoices (own invoices for PMs and Team Members) |
+| **Review & send** / **Schedule** | Drafts | Send Invoices (own invoices for PMs and Agency Members) |
 | **Submit for approval** / **Approve & send** | When approvals are on | Creator / Send Invoices |
-| **Edit** | Drafts | Edit Invoices |
+| **Edit** | Drafts and scheduled invoices | Edit Invoices |
 | **Send reminder** | Open invoices | Send Invoices |
+| **Send again** | An email that didn't arrive | Send Invoices |
+| **Copy pay link** / **Share on WhatsApp** | Sent, unpaid invoices | View Invoices |
+| **Replace pay link** | Sent invoices | Edit Invoices |
+| **Send receipt** | Paid invoices | Send Invoices |
+| **Duplicate** | Any invoice | Create Invoices |
+| **Print** / **Download PDF** / **Document versions** | Any invoice | View Invoices |
 | **Record payment** / **Confirm payment** | Open invoices | Record Payment |
 | **Apply credit** | Balance due and client credit available | Record Payment |
 | **Set up a payment plan…** | Sent, unpaid invoices | Record Payment |
-| **Charge saved card now** | Autopay set up for the client | Record Payment |
 | **Adjust…** | Sent invoices | Issue Refunds |
-| **Refund…** | Paid or partly paid | Issue Refunds |
-| **Revise…** / **Compare versions** | Sent, before money moves | Edit and Send Invoices |
-| **Convert to invoice…** / **Create final invoice…** | Pro formas and deposits | See [Tax & Compliance](./tax-compliance#document-types) |
+| **Record refund** / **Refund…** | Paid or partly paid | Issue Refunds |
+| **Revise…** | Sent, before money moves (after that it points you to Adjust) | Edit and Send Invoices |
+| **Compare versions** | Invoices that were revised | View Invoices |
+| **Convert to invoice…** / **Create final invoice…** | Pro formas and advance invoices | See [Tax & Compliance](./tax-compliance#document-types) |
 | **Write off** | Unpaid invoices | Mark Bad Debt |
 | **Void** | Not paid | Void Invoice |
-| **Delete** | Drafts only | Delete Invoices |
+| **Delete** | Drafts and scheduled invoices with nothing paid | Delete Invoices |
 
 <Callout kind="info">
 Buttons you don't have permission for are hidden — you'll never see a button that would fail when clicked. Money actions are also unavailable while you're viewing as another member.

@@ -9,22 +9,22 @@ EidonCore connects to payments, chat, email, accounting and AI tools. Most conne
 
 ## Settings › Integrations
 
-Open **Settings › Integrations** to see each connection with its status (**Connected**, **Not connected**, **Enabled** or **Not enabled**). Click a row to open its page. A lock means your plan doesn't include it.
+Open **Settings › Integrations** to see each connection with its status (**Connected**, **Not Connected**, **Enabled** or **Not Enabled**). Click a row to open its page. A lock means your plan doesn't include it.
 
 | Integration | What it does | Who sets it up | Plans | Guide |
 |-------------|--------------|----------------|-------|-------|
 | **Stripe** | Take card, wallet and bank payments on invoices, store purchases and subscriptions | Owner and Admins | All plans | [Payments](../invoicing/payments#stripe) |
 | **Slack** | Post workspace notifications to your Slack channels | Owner and Admins | All plans. Channel routing and digests: Pro+ | [Slack](../notifications/integrations#slack-integration) |
 | **Gmail & email** | Turn emails into tasks, tickets and CRM notes; let clients send requests and replies by email | Each person sets up their own capture; members with **Manage Integrations** set up support mailboxes and workspace options | All plans. Some features Pro+ | [Email & Gmail](../email-integration) |
-| **Accounting** (QuickBooks Online or Xero) | Send invoices, payments, credit notes, refunds and Stripe fees to your books | Owner and Admins | All plans | [Accounting Sync](../invoicing/accounting) |
-| **AI Connector** | Let Claude, Cursor and other AI assistants work in your workspace through MCP | Owner and Admins enable it; each person connects their own tool | Pro, Enterprise and lifetime plans | [AI Connector](./ai-connector) |
+| **QuickBooks** | Send invoices, payments, credit notes, refunds and Stripe fees to your books | Owner and Admins | All plans | [Accounting Sync](../invoicing/accounting) |
+| **AI Connector** | Let Claude, ChatGPT, Cursor and other AI assistants work in your workspace through MCP | Owner and Admins enable it; each person connects their own tool, and clients can too if you allow it | Pro, Enterprise and lifetime plans | [AI Connector](./ai-connector) |
 
 **Who sees what:**
 
 - **Stripe** and **Slack** appear for the owner and members who can manage agency settings.
-- **Accounting** appears for the owner, admins and members who can view invoices (Accountants, for example), who see the connection's status and sync log.
+- **QuickBooks** appears for the owner, admins and members who can view invoices (Accountants, for example), who see the connection's status and sync log.
 - **AI Connector** appears for every agency team member; members who can't manage settings see whether it's enabled.
-- **Client users** see one entry, **Send requests by email**, where they find their own request address.
+- **Client users** see **Send requests by email**, where they find their own request address. They also see **AI Connector** when your workspace lets clients connect their own AI assistant to the portal (see [Clients and the AI Connector](./ai-connector#clients-and-the-ai-connector)).
 
 > **See also:** [Roles & Security](./roles#integrations) for the Stripe and Slack setup steps
 
