@@ -68,6 +68,8 @@ Manage roles under **Settings › Team & roles › Roles & Permissions**. The pa
 - The **Agency Owner** role is read-only
 - A custom role can be deleted once nobody has it
 
+<Image src="https://eidoncore.com/images/docs/roles-create-role.webp" alt="The Create Role page with the name Contractor, a permission search for task, and three of the eight task permissions switched on." width="1600" height="900" caption="Search to find a permission faster" />
+
 To change the role a person has, use the **Members** tab next to it: pick the new role, click **Update role** and confirm. Their access changes right away and they're notified. **Invite member** on the same tab adds someone new. See [Team](../team#managing-a-member).
 
 ### Agency Roles
@@ -98,7 +100,7 @@ Custom client roles hold client portal permissions only, so only those are liste
 
 On Enterprise, the workspace owner can **view as** a team member or a client to see the workspace exactly as they see it. It is read-only: every change is refused while you view as someone, and opening their conversations doesn't mark anything as read for them.
 
-To start, open a team member's profile, go to the **Access** tab and click **View as member**. For a client contact, open their organization's **People** tab, select the person and click **View as** under **Portal access**. A bar at the top shows who you're viewing as; click **Exit View** to go back to yourself.
+To start, open a team member's profile, go to the **Role & access** tab and click **View as member**. For a client contact, open their organization's **People** tab, select the person and click **View as** under **Portal access**. A bar at the top shows who you're viewing as; click **Exit View** to go back to yourself.
 
 ### Preview as Client
 

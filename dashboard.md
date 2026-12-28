@@ -27,6 +27,8 @@ Project Managers with access to reports can open **Management overview** from My
 
 Mission Control is a compact, live command deck that shows the health of the agency at a glance and points you to anything that needs attention.
 
+<Image src="https://eidoncore.com/images/docs/dashboard-mission-control.webp" alt="Mission Control with five status cells for finance, delivery, clients, support and automation, the Overview tab, the period This Month, and the revenue panels below." width="1600" height="900" />
+
 ### The Top Band
 
 - **Greeting**: the **Executive Workspace** eyebrow (or **Delivery overview** for people without financial access), the **Mission Control** title and a greeting for the time of day.

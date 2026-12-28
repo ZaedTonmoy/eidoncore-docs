@@ -7,6 +7,8 @@ Configure your account, brand your workspace, set up email delivery, connect int
 
 The first page has shortcuts to your **Profile**, **Security** and **Notifications**, and to the **Changelog**. If your plan includes the audit log, agency staff also see **Recent Settings Changes**: who changed what, and when.
 
+<Image src="https://eidoncore.com/images/docs/settings-overview.webp" alt="The first Settings page with the settings list on the left, shortcuts to Profile, Security, Notifications and Changelog, and a table of recent settings changes." width="1600" height="900" />
+
 ---
 
 ## How Settings Is Organized

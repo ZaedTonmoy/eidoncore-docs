@@ -161,6 +161,8 @@ These are your own choices. They don't change what anyone else sees.
 | **Bell** | Your notifications |
 | **Account menu** (your name) | Profile, appearance, language, setup guide, keyboard shortcuts, help and sign out |
 
+<Image src="https://eidoncore.com/images/docs/setup-guide.webp" alt="The dashboard with the setup guide open on the right: 11 of 17 steps done, the next step, and the steps grouped under Your account and Make it yours." width="1600" height="900" caption="Get started in the header opens your setup guide" />
+
 On a phone, open the sidebar with the menu button or by swiping from the left edge. The most used areas are also in the bar at the bottom.
 
 > **See also:** [Keyboard Shortcuts](./keyboard-shortcuts) for the command palette and every shortcut

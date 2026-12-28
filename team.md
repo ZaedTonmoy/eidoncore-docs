@@ -196,7 +196,7 @@ Everyone waiting to join, with resend and cancel. See [Invitations](#invitations
 
 ## Member Profiles
 
-Click a team member to open their profile panel. It has three tabs: **Work**, **Details** and **Access**.
+Click a team member to open their profile panel. It has three tabs: **Work**, **Details** and **Role & access**.
 
 | Section | What It Shows |
 |---------|--------------|
@@ -204,7 +204,7 @@ Click a team member to open their profile panel. It has three tabs: **Work**, **
 | **Work** | Current, completed and overdue tasks, active projects, and recent activity |
 | **Details** | Name, email, role, department, employment (Full time, Contractor or Intern), and when they joined and last signed in |
 | **Hourly rates** | On the **Details** tab: **Internal cost / hour** and **Billable rate / hour**, in your billing currency |
-| **Access** | Their role and membership (see below) |
+| **Role & access** | Their role and membership (see below) |
 
 Hourly rates are only shown to, and set by, people with financial access.
 
@@ -214,7 +214,7 @@ Someone who belongs to several agency workspaces can use a different display nam
 
 ### Managing a Member
 
-These are on the **Access** tab of the profile panel:
+These are on the **Role & access** tab of the profile panel:
 
 | Action | What It Does |
 |--------|-------------|
@@ -222,6 +222,8 @@ These are on the **Access** tab of the profile panel:
 | **Suspend access** | They can't sign in until you **Restore access**. Their work stays, and they keep their seat |
 | **Remove member** | Takes away their access and frees their seat. Their work and history are kept |
 | **View as member** | See the workspace with their permissions, read-only. For the workspace owner, on Enterprise |
+
+<Image src="https://eidoncore.com/images/docs/team-member-access.webp" alt="A team member's profile panel on the Role & access tab, with the workspace role, Suspend access, View as member and Remove member." width="1600" height="900" />
 
 The owner can't be suspended or removed, and you can't change your own role. Only the owner can make someone an Admin, or change or remove an Admin.
 

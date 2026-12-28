@@ -26,6 +26,10 @@ Some branding options need a plan that includes **full branding** (Enterprise). 
 | **Font Family** | System Default, Inter, Poppins, Roboto or Outfit | Full branding |
 | **Border Radius** | Sharp, Medium or Rounded corners on buttons, cards and inputs | Full branding |
 
+<Image src="https://eidoncore.com/images/docs/settings-branding-colors.webp" alt="The Colors card on the Brand Identity tab with a teal primary color and an orange secondary color, and the Save Changes button." width="1600" height="900" />
+
+<Image src="https://eidoncore.com/images/docs/settings-branding-preview.webp" alt="The Preview card showing a menu, buttons, badges and a table in the chosen colors, with a switch between light and dark mode." width="1600" height="1008" caption="Nothing changes for others until you save" />
+
 If a color you pick would make text hard to read, the page warns you next to it. A color that's too hard to read in light or dark mode isn't used in that mode.
 
 The workspace's **Default Language** is in **Settings › Agency profile**.
@@ -114,6 +118,8 @@ Branded email notifications (your logo, colors and signature) are included from 
 ### See Your Emails Before They Go Out
 
 **Email designs**, further down the same page, shows every kind of email with your saved branding: conversations, hand-offs, decisions, money in, deadlines, daily summaries and more, plus your invoice, receipt, reminder, overdue and credit note emails.
+
+<Image src="https://eidoncore.com/images/docs/settings-email-design.webp" alt="The Email designs card with the Decision email picked, shown in light mode at desktop size, and the Send me a test button." width="1600" height="900" />
 
 1. Pick an email type.
 2. Switch between **Light** and **Dark**, and between **Desktop** and **Phone**.

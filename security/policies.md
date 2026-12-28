@@ -55,6 +55,8 @@ Open the audit log under **Settings › Agency › Security › Audit Log** (you
 
 Control how AI is used in your workspace under **Settings › Agency › Security › Policies**, in the **AI features** card. AI features send only the workspace content a request needs to the AI provider (Google Gemini, OpenAI or Anthropic), under terms that don't let them train on it.
 
+<Image src="https://eidoncore.com/images/docs/settings-ai-features.webp" alt="The AI features card with Allow AI features, Client portal AI and Invoice questions switched on, and Help improve EidonCore AI switched off." width="1600" height="756" />
+
 | Setting | What It Does |
 |---------|-------------|
 | **Allow AI features** | Copilot, drafting tools, email summaries and the [AI Connector](../settings/ai-connector). On by default. When off, no workspace data is sent to an AI provider |
