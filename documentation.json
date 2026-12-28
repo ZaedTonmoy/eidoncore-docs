@@ -14,8 +14,8 @@
     }
   },
   "name": "EidonCore Docs",
-  "logo-light": "https://eidoncore.com/images/logo.png",
-  "logo-dark": "https://eidoncore.com/images/logo.png",
+  "logo-light": "https://eidoncore.com/images/docs/logo-light.png",
+  "logo-dark": "https://eidoncore.com/images/docs/logo-dark.png",
   "logo-small-light": "https://eidoncore.com/images/favicon-32.png",
   "logo-small-dark": "https://eidoncore.com/images/favicon-32.png",
   "header": {
