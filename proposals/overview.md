@@ -25,6 +25,8 @@ Go to **Proposals** in the sidebar. The strip at the top shows your pipeline at 
 - **Needs attention**: how many proposals need you, and why
 - **Won this month**: what clients accepted. Your **Win rate** appears next to it once you have at least 5 answers
 
+<Image src="https://eidoncore.com/images/docs/proposals-list.webp" alt="The Proposals page with the open pipeline total, tiles for awaiting answer, needs attention and won this month, and a table of proposals with their status, total and next step." width="1600" height="900" />
+
 **Chase today** opens a short list of what to do now (see [Chase Today](#chase-today)). **Ask about the pipeline** lets you ask AI a question about the proposals you see.
 
 ### Tabs
@@ -84,6 +86,8 @@ Tick the rows, then choose **Remind**, **Extend…**, **Change owner**, **Archiv
 
 Click **Chase today** to see up to 25 proposals that need a push, in order. Fixed rules make the list, not AI: a proposal is on it when, for example, it expires within 3 days, the client opened it twice or more without answering, or it was sent 3 days ago and nobody opened it. The most urgent come first, then the oldest, then the largest.
 
+<Image src="https://eidoncore.com/images/docs/proposals-chase-today.webp" alt="The Chase today panel under the proposals table with three proposals, each with the rule that put it there and one button: Extend, Remind, or approve more time." width="1600" height="900" caption="Each row says why it's on the list" />
+
 Each row has one action, such as **Remind**, **Extend…**, **Give more time…**, **Reply** or **Send payment reminder**. **Draft a follow-up** writes a message with AI. You edit it, and nothing goes out until you send it.
 
 ---
@@ -126,6 +130,8 @@ Use **reusable public packages** for standard packages, discovery audits, or ret
 ## Proposal Builder
 
 You write on the page your client will read. The **Outline** on the left lists your blocks, and the panel on the right holds the settings of whatever you select. Changes are **saved automatically**. If a teammate has the same draft open, you see that they're editing too.
+
+<Image src="https://eidoncore.com/images/docs/proposal-builder.webp" alt="A draft proposal in the builder with the Outline on the left, the Pricing block selected on the page, and the proposal settings on the right." width="1600" height="900" />
 
 ### Block Types
 

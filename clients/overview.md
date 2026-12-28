@@ -154,6 +154,8 @@ Moving an organization to Lost, Churned or Archived asks for an optional reason,
 
 Click an organization to open its record.
 
+<Image src="https://eidoncore.com/images/docs/organization-record.webp" alt="The Overview tab of a healthy, active client with its health score, project and invoice tiles, next steps, and key people on the right." width="1600" height="900" />
+
 ### Header
 
 - **Logo and name**: editors can upload a logo and rename the organization in place

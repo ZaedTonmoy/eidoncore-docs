@@ -27,6 +27,8 @@ The store lives at `/catalog/offerings`. Two shortcut views list only one kind o
 
 ### The Store Home
 
+<Image src="https://eidoncore.com/images/docs/store-home.webp" alt="The store home page for a visitor who isn't signed in, with a headline, Browse offerings and Request a quote buttons, and the first two design services." width="1600" height="900" />
+
 - **Hero** with your headline, subtext, image and up to two buttons
 - **Trust lines** — short reassurance lines under the hero
 - **Featured** — up to 6 offerings you pick

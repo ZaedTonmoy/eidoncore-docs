@@ -145,6 +145,8 @@ A sent proposal opens with four tabs: **Document**, **Activity**, **Engagement**
 | Declined | **Reopen as new version** |
 | Accepted | **Convert to project**, **Issue invoice**, **Send payment reminder** or **Download signed PDF** |
 
+<Image src="https://eidoncore.com/images/docs/proposal-page.webp" alt="A sent proposal with status Viewed, its document on the left, and the Next step and Client link cards on the right." width="1600" height="900" />
+
 The ⋯ menu has the rest: **Duplicate**, **Save as template**, **Archive** and **Withdraw**.
 
 ### Withdraw and reactivate

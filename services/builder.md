@@ -26,6 +26,8 @@ Every new offering starts as a **private draft**. Nothing is in the store until 
 
 ## Studio Sections
 
+<Image src="https://eidoncore.com/images/docs/offering-studio.webp" alt="The Offering Studio with the Page section open on the left, a live preview of the store page on the right, and a page score of 100 below it." width="1600" height="900" caption="The live page changes only when you publish" />
+
 | Section | What you set |
 |---------|--------------|
 | **Basics** | Name, type (fixed after creation) and category (**+ New category**) |
@@ -97,6 +99,8 @@ AI writes words; prices, allowances and visibility always stay yours, and nothin
 ### Write with AI
 
 One draft fills the whole offering, not only its text.
+
+<Image src="https://eidoncore.com/images/docs/offering-write-with-ai.webp" alt="A finished AI draft in the Offering Studio with a tick box for the summary, the description and what's included, and an Apply 7 selected button." width="1600" height="900" caption="Untick the parts you don't want" />
 
 <Steps>
 <Step title="Describe the offering" icon="pencil">

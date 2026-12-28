@@ -34,6 +34,8 @@ The table shows **Date**, **Buyer**, **Offerings**, **Source**, **Amount** and *
 
 Click an order to see the buyer (with **Open client**), where the sale came from (with a link to the cart link, proposal or quote request), the total, and each line with links to its project and invoice, or **Open in Billing**. It also shows who sent the onboarding form and when.
 
+<Image src="https://eidoncore.com/images/docs/sales-order-drawer.webp" alt="The order drawer for a digital product whose delivery is pending, with the buyer, the total, a Mark delivered button and a box for internal notes." width="1600" height="900" />
+
 Team members with **Edit services** can:
 
 - **Mark delivered** — the client is told their download is ready
