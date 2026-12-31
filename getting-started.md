@@ -9,12 +9,26 @@ Get your agency workspace up and running in minutes. This guide walks you throug
 
 ## Try the Demo First
 
-Want to look around before you sign up? Open the public demo at [lumenlane.sandbox.eidoncore.com](https://lumenlane.sandbox.eidoncore.com) and click **Enter demo**. There's no sign-up and no card.
+Want to look around before you sign up? Open the public demo at [lumenlane.sandbox.eidoncore.com](https://lumenlane.sandbox.eidoncore.com), or click **Try sandbox** on [eidoncore.com](https://eidoncore.com). There's no sign-up and no card.
+
+The demo opens on **Who do you want to be today?**, with a card for each of EidonCore's eight roles. Pick a person to see EidonCore the way they do:
+
+| Role | You'll be | Try this |
+|------|-----------|----------|
+| **Agency Owner** | Maya Okafor | See every client, project and invoice, and watch revenue and reports |
+| **Admin** | Daniel Reyes | Run clients, projects and tickets, and send proposals and invoices |
+| **Project Manager** | Priya Nair | Plan projects, assign tasks and draft proposals |
+| **Accountant** | Tom Becker | Send invoices, record payments and track expenses |
+| **Agency Member** | Lena Fischer | Work through your own tasks, share files and chat |
+| **Organization Owner** (client) | Rosa Delgado | Approve finished work, see invoices and manage your company's people |
+| **Organization Admin** (client) | Ben Archer | Follow projects, approve work and open tickets |
+| **Organization Member** (client) | Nora Lind | Follow projects and tasks, share files and read reports |
 
 - You get your **own private copy** of a sample agency, **Lumen Lane Studio**, filled with made-up clients, projects, tasks, invoices, proposals and tickets. Nobody else can see your copy.
-- You explore it as a **Project Manager**. Try anything that role can do.
+- While your copy opens, you can leave your **email address** to get emails from us about EidonCore, or click **Skip**. You're asked once per browser.
+- To see another role, click **Try another role** in the bar at the top. It starts a new copy, so changes you made in the last one are gone.
 - Your copy is deleted when you log out, close the tab or stop using it for 30 minutes, so don't enter real client data.
-- Passwords, invitations, domains, email setup and billing are turned off in the demo.
+- Passwords, invitations, domains, email setup and billing are turned off in the demo, and no real email is sent.
 
 When you're ready, click **Start your own workspace** in the bar at the top.
 

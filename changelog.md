@@ -5,6 +5,22 @@ description: "All notable changes, new features, improvements, and bug fixes acr
 
 All notable changes to the EidonCore platform.
 
+<Update label="2026-12-29" description="Pick a Role in the Demo & Safer Client Updates" tags={["Projects", "Invoicing"]}>
+
+> The public demo now opens as any of the eight roles, and clients never see the team version of a project update.
+
+### ✨ Improved
+- Public demo: choose who you want to be, from Agency Owner to a client's team member, and switch roles at any time ([Try the Demo First](./getting-started#try-the-demo-first))
+- Project updates: sharing with a client needs a client version. An older update shared without one is hidden from the client ([Status Updates](./projects#status-updates-and-health))
+
+### 🐛 Fixed
+- Recurring revenue: a recurring invoice's interval is counted, so invoices sent every two weeks or every six months add the right amount
+- Invoices: lines added from **To bill** show straight away
+- Proposals: descriptions from your catalog are added as plain text
+- Dates: calendar days show as the day they were set, and years are written without a comma
+
+</Update>
+
 <Update label="2026-12-28" description="A Simpler Settings Menu & a Demo You Can Try" tags={["Settings", "Email"]}>
 
 > Related settings now sit together, and anyone can try EidonCore in a private copy of a sample agency before signing up.
